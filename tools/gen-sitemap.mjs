@@ -58,7 +58,7 @@ function gitLastModifiedDate(filePath) {
 function listHtmlFiles(dir) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir)
-    .filter(f => f.endsWith('.html'))
+    .filter(f => f.endsWith('.html') && !f.startsWith('_'))  // exclude internal partials
     .map(f => path.join(dir, f))
     .sort();
 }
