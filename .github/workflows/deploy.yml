@@ -31,6 +31,18 @@ jobs:
       - name: Build monorepo
         run: node tools/build.mjs
 
+      # —— 门禁：全绿才继续部署（失败则本 job 中止，不部署）——
+      # 背景：原 deploy.yml 构建完直接部署，无任何校验，11-25 上新的
+      #       out-of-pocket-max-calculator 曾带死链上线。以下为补救。
+      - name: Gate 1 — Deadlink check
+        run: node tools/check-deadlinks.mjs
+
+      # 回归测试退出码语义正确（fail 时 exitCode=1），可直接依赖。
+      # 注意：不要用 tools/test-all-tools.mjs —— 其 NO_CALC_FN 正则误报严重
+      #（currency-converter 等明明有逻辑也被判红），现有主线就 exit 1，不能当门禁。
+      - name: Gate 2 — Regression test
+        run: node tools/test-regressions.mjs
+
       - name: Setup Wrangler
         run: npm install -g wrangler@latest
 
