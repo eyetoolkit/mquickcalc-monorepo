@@ -323,19 +323,14 @@ console.log('\n[8] cache-bust integrity');
     'packages/site-main/compare/bmi-calculator/index.html',
     'packages/site-main/compare/percentage-calculator/index.html',
     'packages/site-main/compare/unit-converter/index.html',
-    // 2026-11-17: 补全历史合法独立模板（这些页面本就不注入 site-core.js，
-    // 早前白名单漏列导致每周门禁恒定 1 fail）。新页面若漏注入仍会在 unexpected 中报错。
+    // 2026-12-08 (P1-2a): all-tools / editorial-policy 已从本表移除。
+    // 它们此前在表里并非因为「本就不注入 site-core.js」，而是因为 p0-growth.mjs
+    // 在 cacheBustSite() 之后整页重写、导致 ?v= 丢失 —— 白名单把这个 bug 掩盖了。
+    // 修复后它们正常带上 site-core.js?v=，必须移出；将来若再丢版本串会在
+    // unexpected 中报错（门禁更强）。
     'packages/brand-kit/_generated/footer-chips.html',
     'packages/site-finance/_footer-chips.html',
-    'packages/site-finance/all-tools.html',
-    'packages/site-finance/editorial-policy.html',
     'packages/site-health/_footer-chips.html',
-    'packages/site-health/all-tools.html',
-    'packages/site-health/editorial-policy.html',
-    'packages/site-insurance/all-tools.html',
-    'packages/site-insurance/editorial-policy.html',
-    'packages/site-main/all-tools.html',
-    'packages/site-main/editorial-policy.html',
   ];
   const noRef = allHtml.filter(abs => !/site-core\.js\?v=/.test(fs.readFileSync(abs, 'utf8'))).map(relOf);
   const unexpected = noRef.filter(p => !STANDALONE.includes(p));
