@@ -125,24 +125,28 @@
 <script>
 (function () {
   function $(id){return document.getElementById(id);}
-  function isoWeek(date){
-    var d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
-    var dn=d.getUTCDay()||7;
-    d.setUTCDate(d.getUTCDate()+4-dn);
-    var ys=new Date(Date.UTC(d.getUTCFullYear(),0,1));
-    return Math.ceil((((d-ys)/86400000)+1)/7);
+  function isoWeekYMD(y,m,d){
+    var t=new Date(Date.UTC(y,m,d));
+    var dn=t.getUTCDay()||7;
+    t.setUTCDate(t.getUTCDate()+4-dn);
+    var ys=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+    return {week:Math.ceil((((t-ys)/86400000)+1)/7),year:t.getUTCFullYear()};
   }
+  function isoWeek(date){return isoWeekYMD(date.getFullYear(),date.getMonth(),date.getDate()).week;}
   function usWeek(date){
-    var s=new Date(date.getFullYear(),0,1);
-    return Math.ceil(((date-s)/86400000+s.getDay()+1)/7);
+    var y=date.getFullYear();
+    var doy=(Date.UTC(y,date.getMonth(),date.getDate())-Date.UTC(y,0,1))/86400000;
+    var jan1=new Date(Date.UTC(y,0,1)).getUTCDay();
+    return Math.floor((doy+jan1)/7)+1;
   }
-  function weeksInISO(year){return isoWeek(new Date(Date.UTC(year,11,28)).getUTCFullYear()===year?new Date(Date.UTC(year,11,28)):new Date(Date.UTC(year+1,0,4)));}
+  function weeksInISO(year){return isoWeekYMD(year,11,28).week;}
   function calc(){
     var d=new Date($('date').value+'T00:00:00');
     if(isNaN(d.getTime())){$('bigVal').textContent='--';return;}
-    var iso=isoWeek(d), us=usWeek(d), year=d.getFullYear(), totalIso=weeksInISO(year);
+    var iw=isoWeekYMD(d.getFullYear(),d.getMonth(),d.getDate());
+    var iso=iw.week, isoYear=iw.year, us=usWeek(d), totalIso=weeksInISO(isoYear);
     $('bigVal').textContent='ISO Week '+iso;
-    $('dimVal').textContent=d.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})+' ('+year+')';
+    $('dimVal').textContent=d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+' (ISO week-year '+isoYear+')';
     $('isoVal').textContent=iso+' / '+totalIso;
     $('usVal').textContent=us;
     $('remainVal').textContent=Math.max(0,totalIso-iso)+' weeks';
