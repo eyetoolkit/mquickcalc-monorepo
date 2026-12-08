@@ -268,8 +268,10 @@
 
     // Summary: first 3, mid, last
     var summary=[];
+    var seenIdx={};
     [0,1,2,Math.floor(years/2),years-1].forEach(function(idx){
-      if(idx>=schedule.length)return;
+      if(idx<0||idx>=schedule.length||seenIdx[idx])return;
+      seenIdx[idx]=1;
       var s=schedule[idx];
       var rowClass=idx===years-1?'style="font-weight:700"':'';
       summary.push('<tr '+rowClass+'><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:left">Year '+s.yr+'</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:right">'+fmt(s.balance)+'</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:right">'+fmtShort(s.contributed)+'</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--ok)">'+fmtShort(s.interest)+'</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:right">'+fmt(realFinal>0?s.real:'—')+'</td></tr>');

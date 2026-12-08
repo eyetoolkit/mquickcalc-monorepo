@@ -198,9 +198,10 @@
   ];
 
   function fmtTime(totalSec){
-    var h=Math.floor(totalSec/3600);
-    var m=Math.floor((totalSec%3600)/60);
-    var s=Math.round(totalSec%60);
+    var t=Math.round(totalSec);
+    var h=Math.floor(t/3600);
+    var m=Math.floor((t%3600)/60);
+    var s=t%60;
     var parts=[];
     if(h>0)parts.push(h+':');
     parts.push(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'));
@@ -208,8 +209,9 @@
   }
 
   function fmtPace(secPerUnit){
-    var m=Math.floor(secPerUnit/60);
-    var s=Math.round(secPerUnit%60);
+    var t=Math.round(secPerUnit);
+    var m=Math.floor(t/60);
+    var s=t%60;
     return m+':'+String(s).padStart(2,'0')+' '+(isKm?'/km':'/mi');
   }
 
