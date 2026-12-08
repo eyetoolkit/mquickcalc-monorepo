@@ -82,25 +82,37 @@
     
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
 <h2>How 1RM is estimated</h2><p>Epley: weight×(1+reps/30) — used for the headline estimate. Lander: weight×1.0278^(reps−1). Brzycki: weight×36/(37−reps). Both validated for 3-10 rep sub-maximal lifts. Most reliable with 5RM or 10RM choices. Very high reps (>15) produce unreliable predictions.</p>
-    <h2>Frequently asked questions</h2>
-<div class="faq-list">
-<h3>How accurate are the results?</h3>
-<p>Formulas used here are validated in population studies but cannot account for individual genetics, body composition, or medical conditions. Treat results as a starting point, not a medical diagnosis.</p>
-<h3>Should I consult a professional?</h3>
-<p>If you have specific health concerns, existing conditions, or are planning significant lifestyle changes, consult a qualified healthcare provider (doctor, dietitian, physiologist).</p>
-<h3>How often should I recalculate?</h3>
-<p>Recalculate when your weight changes more than 5%, activity level shifts significantly, or every 3-6 months for routine monitoring. Results are snapshots — your body changes daily.</p>
-</div>
-<div class="prose">
-<h2>About the One Rep Max (1RM)</h2>
-<p>Free one rep max (1RM) calculator. Enter a weight you lifted and how many reps you did to estimate your theoretical 1RM. Supports multiple formulas. The tool runs entirely in your browser, so nothing you enter is uploaded or stored.</p>
-<h2>How to use the One Rep Max (1RM)</h2>
-<ol>
-<li><strong>Weight lifted (kg)</strong> — your weight lifted in kg.</li>
-<li><strong>Reps performed (reps)</strong> — enter your reps performed.</li>
-</ol>
+    <div class="prose">
+    <h2>What the three estimates mean</h2>
+    <p>The calculator runs three published equations on your submaximal set and shows all of them. Epley is weight times one plus reps divided by 30. Brzycki is 36 times weight divided by 37 minus reps. Lander is weight times 1.0278 raised to the power of reps minus one. For a heavy set they diverge, and the spread between them is a better guide than any single number.</p>
+    <p>With the defaults — 80 kg for 8 reps — Epley gives about 101 kg, Brzycki about 99 kg, and Lander about 97 kg. A spread of four kilos on a hundred-kilo estimate is normal, and it reflects the fact that these are regression fits to different datasets rather than physical laws. When your three numbers are close together, the estimate is on firmer ground than when they are far apart.</p>
+    <p>The reps input is clamped between 1 and 36. Above roughly 10 to 12 reps, all three equations degrade quickly, because the relationship between reps and percentage of maximum stops being linear and becomes highly individual — endurance, fibre composition, and the specific lift all matter. Estimates from a 20-rep set are a rough guide; estimates from a 5-rep set are considerably more trustworthy.</p>
+
+    <h2>Why the estimate is lift-specific</h2>
+    <p>A one-rep max is not a property of your body in general — it is a property of a specific movement. Your squat, bench press, deadlift, and overhead press have different maxima, different ratios to each other, and different responses to training. Carrying a number from one lift to another produces nonsense, and the calculator deliberately does not ask which lift you are doing because it makes no difference to the arithmetic while inviting the error.</p>
+    <p>The equations also assume you are lifting to genuine failure. A set of 8 reps taken to failure and a set of 8 reps stopped with two in reserve give the same input and very different true maxima. If you stop sets early, which is good practice for most training, your estimated 1RM will be low — which is arguably the safer direction to err in.</p>
+    <p>Technique and range of motion matter too. A partial squat and a full squat are different lifts; a bench press with a pause and one without are different lifts. Consistency in how you execute the movement is what makes the number comparable over time, and it matters more for tracking progress than for estimating an absolute maximum.</p>
+
+    <h2>Using the number without getting hurt</h2>
+    <p>The most common use of an estimated 1RM is choosing working weights for a programme, and that is exactly where the estimate is most useful — not as a number to attempt. Programming percentages off an estimated maximum keeps you working at a sensible relative intensity without the injury risk and CNS fatigue of actually testing a true single.</p>
+    <p>If you do want to test a true one-rep max, treat the estimate as a starting point for attempts rather than a target. Work up in small increments, use a spotter or safety pins, and stop if technique breaks down. Most lifters find their true maximum is within a few percent of a well-estimated one from a hard 3 to 5 rep set.</p>
+    <p>Finally, remember that a maximum is a snapshot, not a fixed property. It changes with training, fatigue, sleep, nutrition, and time of day. Re-estimate every few weeks rather than treating an old number as current, and expect it to drop when you are run down — that drop is information about your recovery, not a failure of the arithmetic.</p>
 </div>
 
+    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h3>Which formula is most accurate?</h3>
+    <p>No single formula wins across the board. Epley tends to run slightly high at moderate rep ranges, Brzycki is widely used in strength programmes, and Lander tends to be more conservative. With the default 80 kg for 8 reps, Epley gives about 101 kg, Brzycki about 99 kg, and Lander about 97 kg. Showing all three is more honest than picking one, and the spread tells you how much confidence to place in the result.</p>
+    <h3>How many reps should I use for the best estimate?</h3>
+    <p>Fewer is better. Sets of 3 to 5 reps give the most reliable estimates, and accuracy degrades noticeably above about 10 reps. The relationship between reps and percentage of maximum becomes individual and non-linear at higher rep ranges, and endurance plays a growing role. The calculator clamps the input between 1 and 36, but treat anything above 12 reps as a rough guide.</p>
+    <h3>Do I need to lift to failure for this to work?</h3>
+    <p>Yes, the equations assume it. A set of 8 reps taken to genuine failure and a set of 8 reps stopped with two reps in reserve give identical inputs and different true maxima. If you habitually stop early — which is good practice — your estimate will run low, which is the safer direction to err in.</p>
+    <h3>Can I use this for squats, deadlifts, and overhead press?</h3>
+    <p>The arithmetic is the same, but the number is lift-specific. Your squat, bench press, deadlift, and overhead press have different maxima and different ratios to each other, so an estimate from one lift tells you nothing reliable about another. Calculate each lift separately.</p>
+    <h3>Should I actually try my estimated 1RM?</h3>
+    <p>No — use it to programme working weights instead. Percentages derived from an estimated maximum give you sensible relative intensity without the injury risk and nervous-system fatigue of a true single. If you do want to test a maximum, treat the estimate as a starting point, work up in small increments with a spotter or safety pins, and stop when technique breaks down.</p>
+    <h3>How often should I recalculate?</h3>
+    <p>Every few weeks, or whenever your training block changes. A one-rep max is a snapshot that moves with training, fatigue, sleep, and nutrition, and an old number is often a wrong number. If the estimate drops unexpectedly, treat it as information about your recovery rather than a failure of the formula.</p>
+</div>
 <div class="related-section">
       <h2>Related calculators</h2>
       <div class="tool-grid">
@@ -145,9 +157,7 @@
   <script src="/js/site-meters.js?v=3b464033" defer></script>
 <script>!function(){function t(t){return document.getElementById(t)}function e(){var e=parseFloat(t("weight").value)||0,n=Math.min(36,Math.max(1,parseInt(t("reps").value)||1)),a=e*Math.pow(1.0278,n-1),r=e*(1+n/30),o=36*e/(37-n);t("ormVal").textContent=Math.round(r),t("landerVal").textContent=Math.round(a),t("brzyckiVal").textContent=Math.round(o),t("result").classList.add("show")}["reps","weight"].forEach(function(n){var a=t(n);a&&a.addEventListener("input",e)});var n=t("calcBtn");n&&n.addEventListener("click",e);var a=t("resetBtn");a&&a.addEventListener("click",function(){var n={reps:"8",weight:"80"};Object.keys(n).forEach(function(e){var a=t(e);a&&(a.value=n[e])}),e()}),e()}();
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate are the results?","acceptedAnswer":{"@type":"Answer","text":"Formulas here are population estimates validated in studies. Individual genetics, body composition, and conditions affect accuracy."}},{"@type":"Question","name":"Should I consult a professional?","acceptedAnswer":{"@type":"Answer","text":"If you have specific health concerns or plan significant changes, consult a qualified healthcare provider."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"Recalculate when weight changes 5%, activity shifts, or every 3-6 months for routine monitoring."}}]}
-</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which formula is most accurate?","acceptedAnswer":{"@type":"Answer","text":"No single formula wins across the board. Epley tends to run slightly high at moderate rep ranges, Brzycki is widely used in strength programmes, and Lander tends to be more conservative. With the default 80 kg for 8 reps, Epley gives about 101 kg, Brzycki about 99 kg, and Lander about 97 kg. Showing all three is more honest than picking one, and the spread tells you how much confidence to place in the result."}},{"@type":"Question","name":"How many reps should I use for the best estimate?","acceptedAnswer":{"@type":"Answer","text":"Fewer is better. Sets of 3 to 5 reps give the most reliable estimates, and accuracy degrades noticeably above about 10 reps. The relationship between reps and percentage of maximum becomes individual and non-linear at higher rep ranges, and endurance plays a growing role. The calculator clamps the input between 1 and 36, but treat anything above 12 reps as a rough guide."}},{"@type":"Question","name":"Do I need to lift to failure for this to work?","acceptedAnswer":{"@type":"Answer","text":"Yes, the equations assume it. A set of 8 reps taken to genuine failure and a set of 8 reps stopped with two reps in reserve give identical inputs and different true maxima. If you habitually stop early — which is good practice — your estimate will run low, which is the safer direction to err in."}},{"@type":"Question","name":"Can I use this for squats, deadlifts, and overhead press?","acceptedAnswer":{"@type":"Answer","text":"The arithmetic is the same, but the number is lift-specific. Your squat, bench press, deadlift, and overhead press have different maxima and different ratios to each other, so an estimate from one lift tells you nothing reliable about another. Calculate each lift separately."}},{"@type":"Question","name":"Should I actually try my estimated 1RM?","acceptedAnswer":{"@type":"Answer","text":"No — use it to programme working weights instead. Percentages derived from an estimated maximum give you sensible relative intensity without the injury risk and nervous-system fatigue of a true single. If you do want to test a maximum, treat the estimate as a starting point, work up in small increments with a spotter or safety pins, and stop when technique breaks down."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"Every few weeks, or whenever your training block changes. A one-rep max is a snapshot that moves with training, fatigue, sleep, and nutrition, and an old number is often a wrong number. If the estimate drops unexpectedly, treat it as information about your recovery rather than a failure of the formula."}}]}</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 </body>
 </html>

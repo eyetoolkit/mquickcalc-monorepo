@@ -87,26 +87,37 @@
     
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
 <h2>How lean body mass is estimated</h2><p>Uses the Boer formula — a population-validated LBM regression developed against DEXA scan data. Male: <strong>0.407 × weight(kg) + 0.267 × height(cm) − 19.2</strong>. Female: <strong>0.252 × weight(kg) + 0.473 × height(cm) − 48.3</strong>. Fat mass = total weight − LBM.</p>
-    <h2>Frequently asked questions</h2>
-<div class="faq-list">
-<h3>How accurate are the results?</h3>
-<p>This calculator uses the Boer formula, one of the most accurate LBM estimates validated against DEXA scans. It requires sex, weight, and height — no skinfold measurements needed. Results are population-validated estimates, not medical measurements.</p>
-<h3>Should I consult a professional?</h3>
-<p>If you have specific health concerns, existing conditions, or are planning significant lifestyle changes, consult a qualified healthcare provider (doctor, dietitian, physiologist).</p>
-<h3>How often should I recalculate?</h3>
-<p>Recalculate when your weight changes more than 5%, activity level shifts significantly, or every 3-6 months for routine monitoring. Results are snapshots — your body changes daily.</p>
-</div>
-<div class="prose">
-<h2>About the Lean Body Mass</h2>
-<p>Free lean body mass calculator using the Boer formula. Enter sex, weight, and height to estimate your lean body mass — muscle, bone, and organs. The tool runs entirely in your browser, so nothing you enter is uploaded or stored.</p>
-<h2>How to use the Lean Body Mass</h2>
-<ol>
-<li><strong>Biological sex</strong> — enter your biological sex.</li>
-<li><strong>Body weight (kg)</strong> — your body weight in kg.</li>
-<li><strong>Height (cm)</strong> — your height in cm.</li>
-</ol>
+    <div class="prose">
+    <h2>What lean body mass includes</h2>
+    <p>Lean body mass is everything in your body that is not fat: muscle, bone, organs, connective tissue, and — importantly — body water. That last component is the one people forget, and it is the largest single contributor to the total. Lean mass is therefore not the same thing as muscle mass, and a number that says 58 kg of lean mass does not mean you have 58 kg of muscle.</p>
+    <p>Because water is included, lean mass fluctuates with hydration, glycogen stores, and sodium intake. A high-carbohydrate diet with full glycogen stores can add a couple of kilos of water to the lean compartment; dehydration can remove them. If you track lean mass over time, measure under consistent conditions or you will be reading fluid changes rather than tissue changes.</p>
+    <p>The practical use of the number is as a denominator. Fat mass is simply body weight minus lean mass, and body fat percentage is fat mass divided by body weight. Because lean mass is more metabolically active than fat, it is also the better basis for setting protein targets and for judging whether weight change is coming from the right compartment.</p>
+
+    <h2>Why this estimate needs a caveat</h2>
+    <p>The calculator uses the Boer formula: 0.407 times weight in kilograms plus 0.267 times height in centimetres minus 19.2 for males, and 0.252 times weight plus 0.473 times height minus 48.3 for females. It is a regression equation fitted to measured data, and like all such equations it is most accurate near the middle of the population it was derived from.</p>
+    <p>The assumption baked in is that the ratio of muscle to bone to organ mass is roughly constant for a given height and sex. That breaks down at the extremes: someone with substantially more muscle than average will have their lean mass underestimated, and someone who has lost muscle through ageing or illness will have it overestimated. The formula has no way to see your training history.</p>
+    <p>With the defaults — 75 kg at 175 cm, male — the formula gives about 58 kg of lean mass, 17 kg of fat, and a lean mass percentage near 77 percent. That is a plausible figure for an average adult, and it is the kind of ballpark this tool is good for. If you need a real measurement, DEXA is the reference standard; bioelectrical impedance scales are convenient but vary with hydration, and skinfold calipers are accurate only in trained hands.</p>
+
+    <h2>Using lean mass without over-interpreting it</h2>
+    <p>The most valuable thing lean mass gives you is a better protein target. Setting protein from total body weight overestimates for people carrying substantial excess fat and is roughly right for lean people. Scaling by lean mass and then adding a margin — around 1.6 to 2.2 grams per kilogram of lean mass for active people — produces a target that matches your actual metabolically active tissue.</p>
+    <p>The second use is tracking recomposition. If your weight is stable but your waist is shrinking and your strength is rising, you are almost certainly losing fat and gaining muscle, and the scale cannot see it. An estimate of lean mass taken under consistent conditions will show the trend over months, even though any single reading is too noisy to trust on its own.</p>
+    <p>What it should not be used for is judgement. A lean mass figure is not a measure of health, attractiveness, or athletic worth, and the formula's error is larger than the week-to-week changes most people hope to detect. Treat it as one input among several — alongside strength numbers, waist measurement, energy levels, and how your training is going — and never as a target in itself.</p>
 </div>
 
+    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h3>What is lean body mass?</h3>
+    <p>Everything in your body that is not fat: muscle, bone, organs, connective tissue, and body water. Water is the largest single component, which is why lean mass is not the same as muscle mass and why it fluctuates with hydration and glycogen stores. It is useful as a denominator for body fat percentage and as a basis for protein targets.</p>
+    <h3>How is lean body mass calculated here?</h3>
+    <p>The calculator uses the Boer formula. For males it is 0.407 times weight in kilograms plus 0.267 times height in centimetres minus 19.2. For females it is 0.252 times weight plus 0.473 times height minus 48.3. With the defaults of 75 kg at 175 cm, male, that gives about 58 kg of lean mass and 17 kg of fat.</p>
+    <h3>Is lean body mass the same as muscle mass?</h3>
+    <p>No. Lean mass includes bone, organs, connective tissue, and a large amount of body water, all of which dwarf skeletal muscle in total mass. A figure of 58 kg of lean mass does not mean 58 kg of muscle. If you want skeletal muscle specifically, DEXA is the measurement that reports it separately.</p>
+    <h3>How accurate is the Boer formula?</h3>
+    <p>It is a regression fit that works well near the middle of the population it was derived from and degrades at the extremes. It assumes a roughly constant ratio of muscle to bone to organ mass for a given height and sex, so it underestimates lean mass in highly muscular people and overestimates it in people who have lost muscle through ageing or illness. It cannot see your training history.</p>
+    <h3>Should I set my protein target from lean mass or total weight?</h3>
+    <p>Lean mass, if you know it. Setting protein from total body weight overestimates for people carrying substantial excess fat, since fat tissue does not need protein for maintenance. Scaling by lean mass and adding a margin of about 1.6 to 2.2 grams per kilogram for active people matches your actual metabolically active tissue more closely.</p>
+    <h3>How can I measure lean mass accurately?</h3>
+    <p>DEXA is the reference standard and is the only common method that separates skeletal muscle from other lean tissue. Bioelectrical impedance scales are convenient but vary considerably with hydration and meal timing. Skinfold calipers can be accurate in trained hands. The formula here is a free estimate — good for a ballpark and for tracking a trend over months, not for a precise reading.</p>
+</div>
 <div class="related-section">
       <h2>Related calculators</h2>
       <div class="tool-grid">
@@ -151,9 +162,7 @@
   <script src="/js/site-meters.js?v=3b464033" defer></script>
 <script>!function(){function t(t){return document.getElementById(t)}function e(){var e=parseFloat(t("weight").value)||0,a=parseFloat(t("height").value)||0,n=t("sex").value;if(!(e<=0||a<=0)){var i="male"==n?.407*e+.267*a-19.2:.252*e+.473*a-48.3,l=Math.max(0,i),c=Math.max(0,e-l),o=(l/e*100).toFixed(1);t("lbmVal").textContent=l.toFixed(1)+" kg",t("fatVal").textContent=c.toFixed(1)+" kg",t("lbmPctVal").textContent=o+"%",t("result").classList.add("show")}}["height","sex","weight"].forEach(function(a){var n=t(a);n&&n.addEventListener("input",e)});var a=t("calcBtn");a&&a.addEventListener("click",e);var n=t("resetBtn");n&&n.addEventListener("click",function(){var a={height:"175",sex:"male",weight:"75"};Object.keys(a).forEach(function(e){var n=t(e);n&&(n.value=a[e])}),e()}),e()}();
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate are the results?","acceptedAnswer":{"@type":"Answer","text":"Formulas here are population estimates validated in studies. Individual genetics, body composition, and conditions affect accuracy."}},{"@type":"Question","name":"Should I consult a professional?","acceptedAnswer":{"@type":"Answer","text":"If you have specific health concerns or plan significant changes, consult a qualified healthcare provider."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"Recalculate when weight changes 5%, activity shifts, or every 3-6 months for routine monitoring."}}]}
-</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is lean body mass?","acceptedAnswer":{"@type":"Answer","text":"Everything in your body that is not fat: muscle, bone, organs, connective tissue, and body water. Water is the largest single component, which is why lean mass is not the same as muscle mass and why it fluctuates with hydration and glycogen stores. It is useful as a denominator for body fat percentage and as a basis for protein targets."}},{"@type":"Question","name":"How is lean body mass calculated here?","acceptedAnswer":{"@type":"Answer","text":"The calculator uses the Boer formula. For males it is 0.407 times weight in kilograms plus 0.267 times height in centimetres minus 19.2. For females it is 0.252 times weight plus 0.473 times height minus 48.3. With the defaults of 75 kg at 175 cm, male, that gives about 58 kg of lean mass and 17 kg of fat."}},{"@type":"Question","name":"Is lean body mass the same as muscle mass?","acceptedAnswer":{"@type":"Answer","text":"No. Lean mass includes bone, organs, connective tissue, and a large amount of body water, all of which dwarf skeletal muscle in total mass. A figure of 58 kg of lean mass does not mean 58 kg of muscle. If you want skeletal muscle specifically, DEXA is the measurement that reports it separately."}},{"@type":"Question","name":"How accurate is the Boer formula?","acceptedAnswer":{"@type":"Answer","text":"It is a regression fit that works well near the middle of the population it was derived from and degrades at the extremes. It assumes a roughly constant ratio of muscle to bone to organ mass for a given height and sex, so it underestimates lean mass in highly muscular people and overestimates it in people who have lost muscle through ageing or illness. It cannot see your training history."}},{"@type":"Question","name":"Should I set my protein target from lean mass or total weight?","acceptedAnswer":{"@type":"Answer","text":"Lean mass, if you know it. Setting protein from total body weight overestimates for people carrying substantial excess fat, since fat tissue does not need protein for maintenance. Scaling by lean mass and adding a margin of about 1.6 to 2.2 grams per kilogram for active people matches your actual metabolically active tissue more closely."}},{"@type":"Question","name":"How can I measure lean mass accurately?","acceptedAnswer":{"@type":"Answer","text":"DEXA is the reference standard and is the only common method that separates skeletal muscle from other lean tissue. Bioelectrical impedance scales are convenient but vary considerably with hydration and meal timing. Skinfold calipers can be accurate in trained hands. The formula here is a free estimate — good for a ballpark and for tracking a trend over months, not for a precise reading."}}]}</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 </body>
 </html>

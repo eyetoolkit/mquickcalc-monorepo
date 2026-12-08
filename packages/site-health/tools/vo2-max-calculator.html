@@ -133,31 +133,37 @@
 <p><strong>Rockport one-mile walk:</strong> VO2max = 132.853 − 0.0769 × weight(lb) − 0.3877 × age + 6.315 × gender(male=1, female=0) − 3.2649 × walk time(min) − 0.1565 × heart rate.</p>
 <p><strong>Resting HR method (Uth-Sørensen-Overgaard-Pedersen):</strong> VO2max = 15.3 × (max-HR ÷ resting-HR) for men and 14.5 × (max-HR ÷ resting-HR) for women, where max-HR = 208 − 0.7 × age.</p>
 <p>Percentiles are looked up from The Cooper Institute age-and-sex norms for healthy US adults. VO2 max = maximum oxygen consumption. Elite endurance: 60-80 ml/kg/min. Sedentary: 30-45.</p>
-    <h2>Frequently asked questions</h2>
-<div class="faq-list">
-<h3>How accurate are the results?</h3>
-<p>Formulas used here are validated in population studies but cannot account for individual genetics, body composition, or medical conditions. Treat results as a starting point, not a medical diagnosis.</p>
-<h3>Should I consult a professional?</h3>
-<p>If you have specific health concerns, existing conditions, or are planning significant lifestyle changes, consult a qualified healthcare provider (doctor, dietitian, physiologist).</p>
-<h3>How often should I recalculate?</h3>
-<p>Recalculate when your weight changes more than 5%, activity level shifts significantly, or every 3-6 months for routine monitoring. Results are snapshots — your body changes daily.</p>
-</div>
-<div class="prose">
-<h2>About the VO2 Max</h2>
-<p>Estimate your VO2 max (maximal oxygen uptake) from age, resting heart rate, or distance performance. Cardiovascular fitness indicator. The tool runs entirely in your browser, so nothing you enter is uploaded or stored.</p>
-<h2>How to use the VO2 Max</h2>
-<ol>
-<li><strong>Estimation method</strong> — enter your estimation method.</li>
-<li><strong>Distance covered in 12 minutes (meters)</strong> — enter your distance covered in 12 minutes.</li>
-<li><strong>Body weight (lb)</strong> — needed for the Rockport formula; every 10 lb shifts the result by roughly 0.8 ml/kg/min.</li>
-<li><strong>Age (years)</strong> — your age in years.</li>
-<li><strong>Gender</strong> — select male or female.</li>
-<li><strong>Time to walk 1 mile (minutes, e.g. 13:30 = 13.5)</strong> — your time to walk 1 mile in minutes, e.g. 13:30 = 13.5.</li>
-<li><strong>Heart rate at end of 1-mile walk (bpm)</strong> — your heart rate at end of 1-mile walk in bpm.</li>
-<li><strong>Resting heart rate (bpm)</strong> — your resting heart rate in bpm.</li>
-</ol>
+    <div class="prose">
+    <h2>What VO2 max is measuring</h2>
+    <p>VO2 max is the maximum rate at which your body can take up and use oxygen during maximal exercise, expressed in millilitres per kilogram of body weight per minute. It reflects the combined capacity of your lungs to deliver air, your cardiovascular system to transport oxygen, and your muscles to use it. It is one of the strongest single predictors of cardiovascular fitness and of all-cause mortality in adults.</p>
+    <p>The per-kilogram normalisation matters. Absolute oxygen uptake rises with body size, so expressing it per kilogram of body weight makes the number comparable between people of different sizes. It also means the figure improves when you lose fat, because you are carrying less non-metabolically-active mass, which is one reason weight loss and fitness improvements often show up in VO2 max together.</p>
+    <p>Because a true VO2 max requires a graded exercise test with gas exchange measurement, this calculator estimates it from three field methods. Each has a different accuracy profile, and the result is best read as a rough percentile placement rather than a precise value.</p>
+
+    <h2>How the three estimation methods differ</h2>
+    <p>The Cooper test uses the distance you cover in 12 minutes and computes VO2 max as distance in metres minus 504.9, divided by 44.73. It is the simplest to perform and needs only a track, but it is sensitive to pacing — going out too hard costs more than it gains, and the estimate is poor if you are not used to running at high intensity.</p>
+    <p>The Rockport test is a one-mile walk with heart rate measured at the end. The formula subtracts terms for body weight in pounds, age, walk time in minutes, and ending heart rate, and adds 6.315 for males. It is gentler and more accessible than the Cooper test, which makes it better for beginners and for people who should not be running hard, but it depends heavily on an accurate heart-rate reading taken immediately at the end of the walk.</p>
+    <p>The resting-heart-rate method is the least accurate of the three and requires no exercise at all. It computes VO2 max as 15.3 for males or 14.5 for females, multiplied by 208 minus 0.7 times age, divided by resting heart rate. It is convenient for a quick ballpark, but resting heart rate varies with fitness, stress, caffeine, illness, and medication, so a single reading can shift the estimate considerably.</p>
+
+    <h2>Reading the percentile and the grade</h2>
+    <p>The percentile compares your result against reference norms by age band and sex, using the 5th, 10th, 25th, 50th, 75th, 90th, and 95th percentiles for six age bands from 20 to 79. The interpolation between those points is linear, so the percentile is a smooth estimate rather than a lookup. Age is clamped between 10 and 80 for the purposes of the comparison.</p>
+    <p>The grade is derived from the percentile rather than from the absolute number: below the 20th percentile reads Poor, below the 40th Below average, below the 60th Average, below the 80th Good, below the 95th Excellent, and at or above the 95th Superior. That is deliberate — a VO2 max of 35 mL/kg/min is average for a 55-year-old and poor for a 25-year-old, and a single absolute threshold would misclassify half the population.</p>
+    <p>Two caveats on interpretation. First, VO2 max is partly genetic — studies of twins suggest a substantial heritable component — so a low percentile is not a personal failing, and training improves the number within a range your genetics set. Second, the estimate methods here all have error of several mL/kg/min, which is wider than the difference between adjacent percentile bands. Use the result to track your own trend over months, not to compare yourself with other people.</p>
 </div>
 
+    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h3>What is a good VO2 max?</h3>
+    <p>It depends on age and sex, which is why this calculator reports a percentile rather than a fixed threshold. The grade bands are based on the percentile: below the 20th reads Poor, below the 40th Below average, below the 60th Average, below the 80th Good, below the 95th Excellent, and at or above the 95th Superior. A VO2 max of 35 mL/kg/min is average for a 55-year-old and poor for a 25-year-old.</p>
+    <h3>How is VO2 max estimated without a lab test?</h3>
+    <p>Three field methods are available. The Cooper test uses your 12-minute run distance: distance in metres minus 504.9, divided by 44.73. The Rockport test uses a one-mile walk with heart rate at the end, subtracting terms for body weight in pounds, age, walk time, and ending heart rate. The resting-heart-rate method multiplies 15.3 for males or 14.5 for females by 208 minus 0.7 times age, divided by resting heart rate.</p>
+    <h3>Which estimation method is most accurate?</h3>
+    <p>None is as accurate as a graded exercise test with gas exchange measurement, and all three have errors of several mL/kg/min. The Cooper test is sensitive to pacing and requires comfort with hard running. The Rockport test is gentler and better for beginners but depends on an accurate heart-rate reading taken immediately at the end. The resting-heart-rate method requires no exercise but is the least reliable, since resting heart rate varies with stress, caffeine, illness, and medication.</p>
+    <h3>Can I improve my VO2 max?</h3>
+    <p>Yes, substantially, though the ceiling is partly genetic. High-intensity interval training produces the largest improvements in the shortest time, while sustained moderate-intensity aerobic training builds the base that supports them. Losing excess body fat also improves the per-kilogram figure, since you are carrying less non-metabolically-active mass. Most people see meaningful changes over 8 to 12 weeks of consistent training.</p>
+    <h3>Why does the calculator use percentiles by age and sex?</h3>
+    <p>Because absolute VO2 max declines with age and differs between sexes, so a single threshold would misclassify most of the population. The comparison uses reference norms at the 5th, 10th, 25th, 50th, 75th, 90th, and 95th percentiles across six age bands from 20 to 79, with linear interpolation between the points. Age is clamped between 10 and 80 for the comparison.</p>
+    <h3>How reliable is the result for tracking progress?</h3>
+    <p>Reliable enough to track your own trend over months, not reliable enough to compare with other people. The field methods have errors of several mL/kg/min, which is wider than the gap between adjacent percentile bands, and the resting-heart-rate method in particular can shift considerably from a single reading. Use a consistent method and consistent conditions, and look at the direction of change rather than the absolute number.</p>
+</div>
 <div class="related-section">
       <h2>Related calculators</h2>
       <div class="tool-grid">
@@ -224,9 +230,7 @@ $("resetBtn").addEventListener("click",function(){$("method").value="cooper",$("
 $("method").addEventListener("input",function(){clearTimeout(window._t),window._t=setTimeout(calc,500)});
 calc()}();
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate are the results?","acceptedAnswer":{"@type":"Answer","text":"Formulas here are population estimates validated in studies. Individual genetics, body composition, and conditions affect accuracy."}},{"@type":"Question","name":"Should I consult a professional?","acceptedAnswer":{"@type":"Answer","text":"If you have specific health concerns or plan significant changes, consult a qualified healthcare provider."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"Recalculate when weight changes 5%, activity shifts, or every 3-6 months for routine monitoring."}}]}
-</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good VO2 max?","acceptedAnswer":{"@type":"Answer","text":"It depends on age and sex, which is why this calculator reports a percentile rather than a fixed threshold. The grade bands are based on the percentile: below the 20th reads Poor, below the 40th Below average, below the 60th Average, below the 80th Good, below the 95th Excellent, and at or above the 95th Superior. A VO2 max of 35 mL/kg/min is average for a 55-year-old and poor for a 25-year-old."}},{"@type":"Question","name":"How is VO2 max estimated without a lab test?","acceptedAnswer":{"@type":"Answer","text":"Three field methods are available. The Cooper test uses your 12-minute run distance: distance in metres minus 504.9, divided by 44.73. The Rockport test uses a one-mile walk with heart rate at the end, subtracting terms for body weight in pounds, age, walk time, and ending heart rate. The resting-heart-rate method multiplies 15.3 for males or 14.5 for females by 208 minus 0.7 times age, divided by resting heart rate."}},{"@type":"Question","name":"Which estimation method is most accurate?","acceptedAnswer":{"@type":"Answer","text":"None is as accurate as a graded exercise test with gas exchange measurement, and all three have errors of several mL/kg/min. The Cooper test is sensitive to pacing and requires comfort with hard running. The Rockport test is gentler and better for beginners but depends on an accurate heart-rate reading taken immediately at the end. The resting-heart-rate method requires no exercise but is the least reliable, since resting heart rate varies with stress, caffeine, illness, and medication."}},{"@type":"Question","name":"Can I improve my VO2 max?","acceptedAnswer":{"@type":"Answer","text":"Yes, substantially, though the ceiling is partly genetic. High-intensity interval training produces the largest improvements in the shortest time, while sustained moderate-intensity aerobic training builds the base that supports them. Losing excess body fat also improves the per-kilogram figure, since you are carrying less non-metabolically-active mass. Most people see meaningful changes over 8 to 12 weeks of consistent training."}},{"@type":"Question","name":"Why does the calculator use percentiles by age and sex?","acceptedAnswer":{"@type":"Answer","text":"Because absolute VO2 max declines with age and differs between sexes, so a single threshold would misclassify most of the population. The comparison uses reference norms at the 5th, 10th, 25th, 50th, 75th, 90th, and 95th percentiles across six age bands from 20 to 79, with linear interpolation between the points. Age is clamped between 10 and 80 for the comparison."}},{"@type":"Question","name":"How reliable is the result for tracking progress?","acceptedAnswer":{"@type":"Answer","text":"Reliable enough to track your own trend over months, not reliable enough to compare with other people. The field methods have errors of several mL/kg/min, which is wider than the gap between adjacent percentile bands, and the resting-heart-rate method in particular can shift considerably from a single reading. Use a consistent method and consistent conditions, and look at the direction of change rather than the absolute number."}}]}</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 </body>
 </html>

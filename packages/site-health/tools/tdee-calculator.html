@@ -91,28 +91,37 @@
     
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
 <h2>How TDEE works</h2><p>TDEE = BMR × activity factor. Sedentary 1.2, Light 1.375, Moderate 1.55, Very active 1.725, Extremely active 1.9. For accuracy: track weight + intake 2-3 weeks. Stable weight = TDEE equals average daily intake.</p>
-    <h2>Frequently asked questions</h2>
-<div class="faq-list">
-<h3>How accurate are the results?</h3>
-<p>Formulas used here are validated in population studies but cannot account for individual genetics, body composition, or medical conditions. Treat results as a starting point, not a medical diagnosis.</p>
-<h3>Should I consult a professional?</h3>
-<p>If you have specific health concerns, existing conditions, or are planning significant lifestyle changes, consult a qualified healthcare provider (doctor, dietitian, physiologist).</p>
-<h3>How often should I recalculate?</h3>
-<p>Recalculate when your weight changes more than 5%, activity level shifts significantly, or every 3-6 months for routine monitoring. Results are snapshots — your body changes daily.</p>
-</div>
-<div class="prose">
-<h2>About the TDEE</h2>
-<p>Free TDEE calculator. Estimate daily calorie burn including exercise and activity levels — the key number for weight loss and muscle gain planning. The tool runs entirely in your browser, so nothing you enter is uploaded or stored.</p>
-<h2>How to use the TDEE</h2>
-<ol>
-<li><strong>Weight (kg)</strong> — your weight in kg.</li>
-<li><strong>Height (cm)</strong> — your height in cm.</li>
-<li><strong>Age (years)</strong> — your age in years.</li>
-<li><strong>Sex</strong> — select male or female.</li>
-<li><strong>Activity level</strong> — choose the option that matches your situation.</li>
-</ol>
+    <div class="prose">
+    <h2>How the activity factor changes the answer</h2>
+    <p>The calculator computes your basal metabolic rate with the Mifflin-St Jeor equation and multiplies it by an activity factor. The five options are 1.2 for sedentary, 1.375 for lightly active, 1.55 for moderately active, 1.725 for very active, and 1.9 for extra active. The label shown alongside the result is derived from the factor you selected, not from an independent assessment.</p>
+    <p>The spread is large. With the defaults — 70 kg, 175 cm, 30 years old, male — the BMR is about 1,649 kilocalories. Multiplied by 1.2 that gives 1,978; multiplied by 1.9 it gives 3,132. The same person, the same body, and a range of more than 1,150 kilocalories a day, decided entirely by which dropdown option you pick.</p>
+    <p>This is the single biggest source of error in any TDEE estimate, and it is unavoidable. The activity factor has to absorb everything the equation cannot see: your job, your commute, how much you fidget, how often you train, how intensely you train, and how active your weekends are. Choosing honestly matters more than choosing precisely, and if you are genuinely unsure, start at the lower option and adjust upward.</p>
+
+    <h2>Why the estimate needs calibrating against reality</h2>
+    <p>Mifflin-St Jeor is the best-validated of the common BMR prediction equations for the general adult population, and it is more accurate than the older Harris-Benedict. But its error is still measured in hundreds of kilocalories a day, which is larger than the 500-calorie deficit most people plan around. Prediction equations estimate a population average; your body is not the population average.</p>
+    <p>The reliable way to find your real TDEE is empirical. Track your food intake accurately for two to three weeks while keeping your weight stable, and the average daily intake is your actual expenditure. If your weight drifts up, your TDEE is lower than your intake; if it drifts down, your TDEE is higher. This is more work than entering four numbers into a form, and it is the only method that accounts for your individual metabolism.</p>
+    <p>Once you have a measured figure, treat the calculator as a maintenance tool rather than a source of truth. Use it to re-estimate when your weight or activity changes by a meaningful amount, and expect it to be a few hundred calories off in either direction even when your inputs are accurate.</p>
+
+    <h2>What TDEE is and is not good for</h2>
+    <p>TDEE is the right number for planning calorie intake, because it represents what you actually burn rather than your resting floor. BMR is what your body needs at complete rest, and eating below it for extended periods without clinical supervision is a bad idea regardless of what the scale says. The gap between the two is the energy your activity accounts for.</p>
+    <p>The number is not a target to hit exactly, and it is not a measure of metabolic health. A low TDEE is not a broken metabolism, and a high one is not a superior one — they mostly reflect body size, muscle mass, and activity. Two healthy people of the same height can have TDEEs that differ by a thousand calories without either being abnormal.</p>
+    <p>The most useful application is setting a starting point and then iterating. Pick the activity level honestly, note the TDEE, eat at that level for two to three weeks while tracking your weight, and adjust from what actually happens. That feedback loop beats any formula, and it is the only approach that stays accurate as your body and your training change.</p>
 </div>
 
+    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h3>How is TDEE calculated?</h3>
+    <p>The calculator first estimates your basal metabolic rate with the Mifflin-St Jeor equation: 10 times weight in kilograms plus 6.25 times height in centimetres minus 5 times age, plus 5 for males or minus 161 for females. It then multiplies that by your activity factor, which runs from 1.2 for sedentary to 1.9 for extra active. With the defaults of 70 kg, 175 cm, 30 years, male, the BMR is about 1,649 kilocalories.</p>
+    <h3>Which activity level should I choose?</h3>
+    <p>Choose honestly rather than aspirationally. The factor has to absorb your job, your commute, how much you fidget, and how often and how hard you train, and the difference between sedentary and extra active is over a thousand calories a day for the same person. If you are genuinely unsure between two options, start at the lower one and adjust upward after tracking your weight for a couple of weeks.</p>
+    <h3>How accurate is the TDEE estimate?</h3>
+    <p>Mifflin-St Jeor is the best-validated common BMR equation, but its error is still measured in hundreds of kilocalories a day — larger than the 500-calorie deficit most people plan around. The most reliable method is empirical: track your intake accurately for two to three weeks while your weight is stable, and the average is your real expenditure.</p>
+    <h3>What is the difference between BMR and TDEE?</h3>
+    <p>BMR is the calories your body burns at complete rest, just to keep organs functioning. TDEE multiplies BMR by an activity factor to account for exercise, walking, and daily movement, so it estimates what you actually burn in a day. TDEE is the number to use for planning intake; BMR is a floor you should not eat below for extended periods without clinical supervision.</p>
+    <h3>Does a low TDEE mean my metabolism is broken?</h3>
+    <p>No. TDEE mostly reflects body size, muscle mass, and activity level, and two healthy people of the same height can differ by a thousand calories without either being abnormal. What people usually mean by a broken metabolism is a TDEE lower than they expected, which is generally a misjudged activity level or a change in body composition, not a physiological defect.</p>
+    <h3>How often should I recalculate?</h3>
+    <p>Whenever your weight changes by more than about 5 percent, your activity level shifts significantly, or every three to six months for routine monitoring. Both inputs to the equation move over time, and a stale estimate is often a wrong one. If you are tracking weight anyway, recalculating costs nothing.</p>
+</div>
 <div class="related-section">
       <h2>Related calculators</h2>
       <div class="tool-grid">
@@ -158,9 +167,7 @@
   <script src="/js/site-meters.js?v=3b464033" defer></script>
 <script>!function(){function t(t){return document.getElementById(t)}function e(){var e=parseFloat(t("weight").value),a=parseFloat(t("height").value),n=parseInt(t("age").value,10),i=t("sex").value,r=parseFloat(t("activity").value);if(!(e>0&&a>0&&n>0&&r>0)){t("result").classList.remove("show");return}var c="male"==i?10*e+6.25*a-5*n+5:10*e+6.25*a-5*n-161,l=c*r,v=r<1.3?"Sedentary":r<1.5?"Lightly active":r<1.7?"Moderately active":r<1.9?"Very active":"Extra active";t("tdeeVal").textContent=Math.round(l),t("bmrVal").textContent=Math.round(c),t("catVal").textContent=v,t("result").classList.add("show")}["activity","age","height","sex","weight"].forEach(function(a){var n=t(a);n&&n.addEventListener("input",e)});var a=t("calcBtn");a&&a.addEventListener("click",e);var n=t("resetBtn");n&&n.addEventListener("click",function(){var a={weight:"70",sex:"male",age:"30",height:"175",activity:"1.55"};Object.keys(a).forEach(function(e){var n=t(e);n&&(n.value=a[e])}),e()}),e()}();
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate are the results?","acceptedAnswer":{"@type":"Answer","text":"Formulas here are population estimates validated in studies. Individual genetics, body composition, and conditions affect accuracy."}},{"@type":"Question","name":"Should I consult a professional?","acceptedAnswer":{"@type":"Answer","text":"If you have specific health concerns or plan significant changes, consult a qualified healthcare provider."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"Recalculate when weight changes 5%, activity shifts, or every 3-6 months for routine monitoring."}}]}
-</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is TDEE calculated?","acceptedAnswer":{"@type":"Answer","text":"The calculator first estimates your basal metabolic rate with the Mifflin-St Jeor equation: 10 times weight in kilograms plus 6.25 times height in centimetres minus 5 times age, plus 5 for males or minus 161 for females. It then multiplies that by your activity factor, which runs from 1.2 for sedentary to 1.9 for extra active. With the defaults of 70 kg, 175 cm, 30 years, male, the BMR is about 1,649 kilocalories."}},{"@type":"Question","name":"Which activity level should I choose?","acceptedAnswer":{"@type":"Answer","text":"Choose honestly rather than aspirationally. The factor has to absorb your job, your commute, how much you fidget, and how often and how hard you train, and the difference between sedentary and extra active is over a thousand calories a day for the same person. If you are genuinely unsure between two options, start at the lower one and adjust upward after tracking your weight for a couple of weeks."}},{"@type":"Question","name":"How accurate is the TDEE estimate?","acceptedAnswer":{"@type":"Answer","text":"Mifflin-St Jeor is the best-validated common BMR equation, but its error is still measured in hundreds of kilocalories a day — larger than the 500-calorie deficit most people plan around. The most reliable method is empirical: track your intake accurately for two to three weeks while your weight is stable, and the average is your real expenditure."}},{"@type":"Question","name":"What is the difference between BMR and TDEE?","acceptedAnswer":{"@type":"Answer","text":"BMR is the calories your body burns at complete rest, just to keep organs functioning. TDEE multiplies BMR by an activity factor to account for exercise, walking, and daily movement, so it estimates what you actually burn in a day. TDEE is the number to use for planning intake; BMR is a floor you should not eat below for extended periods without clinical supervision."}},{"@type":"Question","name":"Does a low TDEE mean my metabolism is broken?","acceptedAnswer":{"@type":"Answer","text":"No. TDEE mostly reflects body size, muscle mass, and activity level, and two healthy people of the same height can differ by a thousand calories without either being abnormal. What people usually mean by a broken metabolism is a TDEE lower than they expected, which is generally a misjudged activity level or a change in body composition, not a physiological defect."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"Whenever your weight changes by more than about 5 percent, your activity level shifts significantly, or every three to six months for routine monitoring. Both inputs to the equation move over time, and a stale estimate is often a wrong one. If you are tracking weight anyway, recalculating costs nothing."}}]}</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 </body>
 </html>

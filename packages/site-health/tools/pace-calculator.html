@@ -71,27 +71,37 @@
     
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
 <h2>How pace conversion works</h2><p>All pace units interconvert via simple math: pace-min/unit = 60 / speed-unit/hour. Handles min/mile, min/km, mph, km/h. Pace = time per distance; speed = distance per time. Runners think in pace, non-runners in speed.</p>
-    <h2>Frequently asked questions</h2>
-<div class="faq-list">
-<h3>How accurate are the results?</h3>
-<p>Formulas used here are validated in population studies but cannot account for individual genetics, body composition, or medical conditions. Treat results as a starting point, not a medical diagnosis.</p>
-<h3>Should I consult a professional?</h3>
-<p>If you have specific health concerns, existing conditions, or are planning significant lifestyle changes, consult a qualified healthcare provider (doctor, dietitian, physiologist).</p>
-<h3>How often should I recalculate?</h3>
-<p>Recalculate when your weight changes more than 5%, activity level shifts significantly, or every 3-6 months for routine monitoring. Results are snapshots — your body changes daily.</p>
-</div>
-<div class="prose">
-<h2>About the Pace</h2>
-<p>Instantly convert running pace between minutes per mile, minutes per kilometer, miles per hour, and kilometers per hour. Perfect for runners and cyclists. The tool runs entirely in your browser, so nothing you enter is uploaded or stored.</p>
-<h2>How to use the Pace</h2>
-<ol>
-<li><strong>Minutes per mile (min/mile)</strong> — your minutes per mile in min/mile.</li>
-<li><strong>Minutes per kilometer (min/km)</strong> — your minutes per kilometer in min/km.</li>
-<li><strong>Miles per hour (mph)</strong> — enter your miles per hour.</li>
-<li><strong>Kilometers per hour (km/h)</strong> — your kilometers per hour in km/h.</li>
-</ol>
+    <div class="prose">
+    <h2>Reading the effort bands</h2>
+    <p>The effort label at the bottom is based on your pace in minutes per mile, and it is a plain description of what that pace usually means rather than a training prescription. Under 5 minutes per mile reads Elite, under 6 Very fast for an experienced runner, under 7 Fast for a regular runner, under 9 Moderate for a casual runner, under 11 Easy walk-jog, and anything slower is Brisk walking pace.</p>
+    <p>The bands are deliberately coarse, because pace alone does not describe effort. A 7-minute mile is a hard threshold effort for a beginner and an easy recovery jog for a competitive runner. The same number means completely different things depending on your fitness, your distance, the terrain, and the weather, which is why heart-rate zones and perceived exertion are better guides for training decisions.</p>
+    <p>What the conversion is genuinely useful for is translating between contexts. A pace set on a treadmill in kilometres per hour, a race plan in minutes per kilometre, and a training partner's minutes-per-mile are all the same speed expressed differently, and getting the conversion wrong by a few percent is the difference between hitting a goal and missing it.</p>
+
+    <h2>Why the race times look slower than you expect</h2>
+    <p>The calculator takes your current pace and holds it constant across every distance. That is a pure unit conversion, not a prediction, and it is why the marathon time from a 5-minute-mile pace looks unrealistically fast to anyone who has raced. Nobody sustains their 5 km pace for 42 kilometres.</p>
+    <p>Real race times follow a fatigue curve, which is exactly what the race time predictor on this site models with the Riegel formula. If you want to know what your 5 km time implies for a marathon, use that tool. This one answers a simpler question: if you held this exact pace, how long would each distance take?</p>
+    <p>Holding the pace constant is still useful. It gives you a clean baseline for planning splits, for comparing training paces across sessions, and for checking whether a target time is even plausible before you commit to it. A marathon goal that requires holding your 10 km race pace for four hours is a goal to reconsider, and this calculator makes that obvious.</p>
+
+    <h2>Practical pace arithmetic</h2>
+    <p>The four fields are all views of the same number, and typing into any one updates the others. Minutes per mile, minutes per kilometre, miles per hour, and kilometres per hour are connected by a single conversion factor of 1.60934 kilometres per mile, so a pace of 8:30 per mile is about 5:17 per kilometre, 7.06 miles per hour, and 11.36 kilometres per hour.</p>
+    <p>Two rules of thumb make this quick without a calculator. To convert minutes per mile to minutes per kilometre, divide by 1.609. To convert a pace in seconds to a speed, divide 3600 by the pace in seconds. The second one is useful for treadmill settings, which are almost always in speed rather than pace.</p>
+    <p>One caveat on treadmill running: the displayed speed assumes no air resistance and no gradient. Outdoor pace at the same speed feels harder, and a treadmill set to a one-percent incline roughly approximates the energy cost of flat outdoor running. If you are converting treadmill sessions to outdoor targets, expect the outdoor pace to feel noticeably harder at the same number.</p>
 </div>
 
+    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h3>How do I convert minutes per mile to minutes per kilometre?</h3>
+    <p>Divide the pace in minutes per mile by 1.60934. A pace of 8:30 per mile is 8.5 divided by 1.60934, which is about 5:17 per kilometre. The calculator does this automatically when you type into any of the four fields, and it uses the same 1.60934 conversion factor for speeds.</p>
+    <h3>What pace is considered fast?</h3>
+    <p>The effort bands are based on minutes per mile: under 5 is Elite, under 6 very fast for an experienced runner, under 7 fast for a regular runner, under 9 moderate for a casual runner, under 11 an easy walk-jog, and slower than that is brisk walking pace. These are descriptions of what a pace usually means, not training prescriptions — the same pace is a hard effort for a beginner and a recovery jog for a competitor.</p>
+    <h3>Are the race times a prediction of what I can run?</h3>
+    <p>No. The calculator holds your pace constant across every distance, which is a unit conversion rather than a prediction. Nobody sustains their 5 km pace for 42 kilometres. For a real prediction that accounts for fatigue, use the race time predictor on this site, which applies the Riegel formula.</p>
+    <h3>How do I convert pace to treadmill speed?</h3>
+    <p>Divide 3600 by your pace in seconds. A 9-minute mile is 540 seconds, and 3600 divided by 540 is 6.67 miles per hour. For kilometres, divide 3600 by your pace in seconds per kilometre. Note that a treadmill at a given speed feels easier than outdoor running at the same speed, because there is no air resistance; a one-percent incline roughly compensates.</p>
+    <h3>What is a good marathon pace if I run 5 km in 25 minutes?</h3>
+    <p>Not 5-minute kilometres. Holding your 5 km pace for a marathon is not realistic, which is exactly what the constant-pace race times here will show you. Use the race time predictor for a fatigue-adjusted estimate, and then train at that pace rather than at your 5 km pace.</p>
+    <h3>Should I train by pace or by heart rate?</h3>
+    <p>Both have uses. Pace is precise and reproducible, which makes it good for race planning, interval targets, and comparing sessions over time. Heart rate reflects internal effort and adapts to fatigue, heat, and altitude, which makes it better for judging whether an easy day is actually easy. Most runners use pace for structured sessions and heart rate or perceived exertion for easy and long runs.</p>
+</div>
 <div class="related-section">
       <h2>Related calculators</h2>
       <div class="tool-grid">
@@ -130,9 +140,7 @@
   <script src="/js/site-enhance.js?v=65faf024" defer></script>
 <script>!function(){var t=function(t){return document.getElementById(t)},a=!1;function e(t){if(!t)return NaN;var a=(t=t.trim()).split(":");return 2===a.length?parseFloat(a[0])+parseFloat(a[1])/60:parseFloat(t)}function n(e){var n=60/e,r=1.60934*n,i=e/1.60934,f=function(t){if(isNaN(t)||!isFinite(t))return"--";var a=Math.floor(t),e=Math.round(60*(t-a));return 60===e&&(a++,e=0),a+":"+(e<10?"0":"")+e};a=!0,t("mpm").value=f(e),t("mpk").value=f(i),t("mph").value=n.toFixed(2),t("kmh").value=r.toFixed(2),a=!1;var o="";[["1 km",1*i],["1 mile",1*e],["5 km",5*i],["10 km",10*i],["Half marathon (21.1 km)",21.1*i],["Marathon (42.2 km)",42.2*i]].forEach(function(t){var a=t[1],e=Math.floor(a/60),n=Math.floor(a%60),r=Math.round(60*(a-60*e-n));60===r&&(r=0,n++,60===n&&(n=0,e++));o+=e>0?t[0]+": "+e+"h "+n+"m "+(r<10?"0":"")+r+"s | ":t[0]+": "+n+":"+(r<10?"0":"")+r+" | "}),t("raceTimes").textContent=o;var u="";u=e<5?"Elite pace":e<6?"Very fast — experienced runner":e<7?"Fast — regular runner":e<9?"Moderate — casual runner":e<11?"Easy walk-jog":"Brisk walking pace",t("effort").textContent="Effort level: "+u,t("result").classList.add("show")}t("mpm").addEventListener("input",function(){if(!a){var t=e(this.value);!isNaN(t)&&t>0&&n(t)}}),t("mpk").addEventListener("input",function(){if(!a){var t=e(this.value);!isNaN(t)&&t>0&&n(1.60934*t)}}),t("mph").addEventListener("input",function(){if(!a){var t=parseFloat(this.value);!isNaN(t)&&t>0&&n(60/t)}}),t("kmh").addEventListener("input",function(){if(!a){var t=parseFloat(this.value);!isNaN(t)&&t>0&&n(60/(t/1.60934))}}),n(e("8:30"))}();
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate are the results?","acceptedAnswer":{"@type":"Answer","text":"Formulas here are population estimates validated in studies. Individual genetics, body composition, and conditions affect accuracy."}},{"@type":"Question","name":"Should I consult a professional?","acceptedAnswer":{"@type":"Answer","text":"If you have specific health concerns or plan significant changes, consult a qualified healthcare provider."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"Recalculate when weight changes 5%, activity shifts, or every 3-6 months for routine monitoring."}}]}
-</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert minutes per mile to minutes per kilometre?","acceptedAnswer":{"@type":"Answer","text":"Divide the pace in minutes per mile by 1.60934. A pace of 8:30 per mile is 8.5 divided by 1.60934, which is about 5:17 per kilometre. The calculator does this automatically when you type into any of the four fields, and it uses the same 1.60934 conversion factor for speeds."}},{"@type":"Question","name":"What pace is considered fast?","acceptedAnswer":{"@type":"Answer","text":"The effort bands are based on minutes per mile: under 5 is Elite, under 6 very fast for an experienced runner, under 7 fast for a regular runner, under 9 moderate for a casual runner, under 11 an easy walk-jog, and slower than that is brisk walking pace. These are descriptions of what a pace usually means, not training prescriptions — the same pace is a hard effort for a beginner and a recovery jog for a competitor."}},{"@type":"Question","name":"Are the race times a prediction of what I can run?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator holds your pace constant across every distance, which is a unit conversion rather than a prediction. Nobody sustains their 5 km pace for 42 kilometres. For a real prediction that accounts for fatigue, use the race time predictor on this site, which applies the Riegel formula."}},{"@type":"Question","name":"How do I convert pace to treadmill speed?","acceptedAnswer":{"@type":"Answer","text":"Divide 3600 by your pace in seconds. A 9-minute mile is 540 seconds, and 3600 divided by 540 is 6.67 miles per hour. For kilometres, divide 3600 by your pace in seconds per kilometre. Note that a treadmill at a given speed feels easier than outdoor running at the same speed, because there is no air resistance; a one-percent incline roughly compensates."}},{"@type":"Question","name":"What is a good marathon pace if I run 5 km in 25 minutes?","acceptedAnswer":{"@type":"Answer","text":"Not 5-minute kilometres. Holding your 5 km pace for a marathon is not realistic, which is exactly what the constant-pace race times here will show you. Use the race time predictor for a fatigue-adjusted estimate, and then train at that pace rather than at your 5 km pace."}},{"@type":"Question","name":"Should I train by pace or by heart rate?","acceptedAnswer":{"@type":"Answer","text":"Both have uses. Pace is precise and reproducible, which makes it good for race planning, interval targets, and comparing sessions over time. Heart rate reflects internal effort and adapts to fatigue, heat, and altitude, which makes it better for judging whether an easy day is actually easy. Most runners use pace for structured sessions and heart rate or perceived exertion for easy and long runs."}}]}</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 </body>
 </html>

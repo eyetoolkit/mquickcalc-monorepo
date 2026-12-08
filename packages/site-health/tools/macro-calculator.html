@@ -90,27 +90,37 @@
     
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
 <h2>How macro targets are set</h2><p>Split your calorie target into protein/carbs/fat ratios. Protein prioritized first (0.8-2.2g/kg body weight). Standard splits: Fat loss 40/30/30, Muscle 45/25/30, Low-carb 20/35/45, Keto 5/25/70.</p>
-    <h2>Frequently asked questions</h2>
-<div class="faq-list">
-<h3>How accurate are the results?</h3>
-<p>Formulas used here are validated in population studies but cannot account for individual genetics, body composition, or medical conditions. Treat results as a starting point, not a medical diagnosis.</p>
-<h3>Should I consult a professional?</h3>
-<p>If you have specific health concerns, existing conditions, or are planning significant lifestyle changes, consult a qualified healthcare provider (doctor, dietitian, physiologist).</p>
-<h3>How often should I recalculate?</h3>
-<p>Recalculate when your weight changes more than 5%, activity level shifts significantly, or every 3-6 months for routine monitoring. Results are snapshots — your body changes daily.</p>
-</div>
-<div class="prose">
-<h2>About the Macro</h2>
-<p>Free macro calculator. Enter your daily calorie goal and preferred macro split to calculate your daily protein, carbohydrate, and fat targets in grams. The tool runs entirely in your browser, so nothing you enter is uploaded or stored.</p>
-<h2>How to use the Macro</h2>
-<ol>
-<li><strong>Daily calorie target (kcal)</strong> — enter your daily calorie target.</li>
-<li><strong>Protein ratio (%)</strong> — your protein ratio in %.</li>
-<li><strong>Carbs ratio (%)</strong> — your carbs ratio in %.</li>
-<li><strong>Fat ratio (%)</strong> — your fat ratio in %.</li>
-</ol>
+    <div class="prose">
+    <h2>Why protein, carbs, and fat use different divisors</h2>
+    <p>The calculator converts each macronutrient percentage into grams using its own energy density: protein at 4 kilocalories per gram, carbohydrate at 4, and fat at 9. That asymmetry is the whole reason macro targets are not simply proportional to percentages. At 2,000 kilocalories with a 30/40/30 split, protein is 150 grams, carbohydrate is 200 grams, and fat is about 67 grams — the fat number looks small because each gram carries more than twice the energy.</p>
+    <p>The percentages you enter do not have to add up to 100. If they do not, the calculator normalises them proportionally so they do, which means a 30/40/30 input and a 60/80/60 input produce identical gram targets. This is a convenience rather than a correction, and it is worth checking that your intended split is what is actually being used.</p>
+    <p>The defaults of 30 percent protein, 40 percent carbohydrate, and 30 percent fat are a reasonable general-purpose split for an active adult, and they are close to what most sports-nutrition guidance lands on. They are not optimal for everyone. A higher protein split suits someone in a calorie deficit or training for strength, and a higher carbohydrate split suits endurance training.</p>
+
+    <h2>Choosing a split that matches your goal</h2>
+    <p>For fat loss, protein should be the priority. A split in the region of 35 to 40 percent protein, 30 to 35 percent carbohydrate, and 25 to 30 percent fat keeps protein high enough to protect muscle in a deficit, keeps carbohydrate high enough to support training, and leaves fat at a level that covers essential fatty acid needs and hormone production.</p>
+    <p>For muscle gain, the split matters less than the total calorie surplus and the protein floor. Something around 25 to 30 percent protein, 45 to 50 percent carbohydrate, and 20 to 25 percent fat supports training volume while keeping fat gain modest. Pushing protein much higher in a surplus mostly displaces carbohydrate, which is the fuel your training actually runs on.</p>
+    <p>For endurance training, carbohydrate is the priority, and splits of 50 to 60 percent carbohydrate with 20 to 25 percent protein are common. Whatever split you choose, the absolute protein target in grams per kilogram of body weight matters more than its percentage — aim for roughly 1.6 to 2.2 g/kg if you are active, and use the percentage to allocate the rest.</p>
+
+    <h2>What macro tracking does and does not give you</h2>
+    <p>The genuine benefit of macro targets is portion control with flexibility. Because you are counting three numbers rather than following a fixed meal list, you can eat a wide range of foods and still hit your targets, which makes the approach far easier to sustain than a restrictive diet. Hitting protein consistently is also the single most reliable dietary predictor of whether weight loss comes from fat rather than muscle.</p>
+    <p>The limitation is that grams tell you nothing about food quality. A 40 percent carbohydrate target can be met with whole oats and fruit or with refined sugar, and the health outcomes differ enormously. Fibre, micronutrients, and food matrix effects are invisible to macro arithmetic, and a diet that hits every macro perfectly while being made entirely of processed food is not a healthy diet.</p>
+    <p>There is also a real cost in precision. Weighing food and logging every ingredient is tedious, and the accuracy of the numbers is often lower than people assume — label values vary by batch, cooking changes water content, and restaurant meals are estimates. Most people get most of the benefit from tracking protein and total calories, and treating carbohydrate and fat as flexible ranges rather than exact targets.</p>
 </div>
 
+    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h3>How are macros converted from percentages to grams?</h3>
+    <p>Each macronutrient uses its own energy density: protein and carbohydrate are 4 kilocalories per gram, and fat is 9. So at 2,000 kilocalories with a 30/40/30 split, protein is 2,000 times 0.30 divided by 4, which is 150 grams; carbohydrate is 200 grams; and fat is about 67 grams. The fat number looks small because each gram carries more than twice the energy.</p>
+    <h3>What macro split should I use for fat loss?</h3>
+    <p>Something in the region of 35 to 40 percent protein, 30 to 35 percent carbohydrate, and 25 to 30 percent fat works well for most people. The priority is keeping protein high enough to protect muscle in a deficit — roughly 1.6 to 2.2 grams per kilogram of body weight if you are active — while leaving enough carbohydrate to support training. The percentage matters less than the absolute protein target.</p>
+    <h3>Do my percentages have to add up to 100?</h3>
+    <p>No. If they do not, the calculator normalises them proportionally so they do. That means a 30/40/30 input and a 60/80/60 input produce identical gram targets. It is a convenience rather than a correction, so check that the split you intended is the one actually being used.</p>
+    <h3>Why is the fat target so much smaller than the others?</h3>
+    <p>Because fat carries 9 kilocalories per gram against 4 for protein and carbohydrate. At 30 percent of 2,000 kilocalories, fat is 600 kilocalories, which is 67 grams — less than half the gram weight of the carbohydrate target at the same percentage. It is not a lower priority; it is a more energy-dense nutrient.</p>
+    <h3>Is a 30/40/30 split optimal?</h3>
+    <p>It is a reasonable general-purpose default for an active adult and close to what most sports-nutrition guidance lands on, but it is not optimal for everyone. A higher protein split suits a calorie deficit or strength training, and a higher carbohydrate split suits endurance work. The absolute protein target in grams per kilogram matters more than its percentage, so set protein first and allocate the remainder.</p>
+    <h3>Is tracking macros better than tracking calories?</h3>
+    <p>For most people, tracking protein and total calories captures most of the benefit at a fraction of the effort. Macro tracking adds flexibility in food choice and makes it easier to protect muscle during weight loss, but it also adds precision burden — label values vary by batch, cooking changes water content, and restaurant meals are estimates. Many people do best with protein and calories as targets and carbohydrate and fat as flexible ranges.</p>
+</div>
 <div class="related-section">
       <h2>Related calculators</h2>
       <div class="tool-grid">
@@ -156,9 +166,7 @@
   <script src="/js/site-meters.js?v=3b464033" defer></script>
 <script>!function(){function t(t){return document.getElementById(t)}function a(){var a=parseFloat(t("calories").value)||2e3,e=parseFloat(t("protein").value)||30,n=parseFloat(t("carbs").value)||40,r=parseFloat(t("fat").value)||30,o=e+n+r;100!==o&&(e=e/o*100,n=n/o*100,r=r/o*100),t("proVal").textContent=Math.round(a*e/100/4)+"g ("+e+"%)",t("carbVal").textContent=Math.round(a*n/100/4)+"g ("+n+"%)",t("fatVal").textContent=Math.round(a*r/100/9)+"g ("+r+"%)",t("result").classList.add("show")}["calories","carbs","fat","protein"].forEach(function(e){var n=t(e);n&&n.addEventListener("input",a)});var e=t("calcBtn");e&&e.addEventListener("click",a);var n=t("resetBtn");n&&n.addEventListener("click",function(){var e={calories:"2000",protein:"30",carbs:"40",fat:"30"};Object.keys(e).forEach(function(a){var n=t(a);n&&(n.value=e[a])}),a()}),a()}();
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate are the results?","acceptedAnswer":{"@type":"Answer","text":"Formulas here are population estimates validated in studies. Individual genetics, body composition, and conditions affect accuracy."}},{"@type":"Question","name":"Should I consult a professional?","acceptedAnswer":{"@type":"Answer","text":"If you have specific health concerns or plan significant changes, consult a qualified healthcare provider."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"Recalculate when weight changes 5%, activity shifts, or every 3-6 months for routine monitoring."}}]}
-</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are macros converted from percentages to grams?","acceptedAnswer":{"@type":"Answer","text":"Each macronutrient uses its own energy density: protein and carbohydrate are 4 kilocalories per gram, and fat is 9. So at 2,000 kilocalories with a 30/40/30 split, protein is 2,000 times 0.30 divided by 4, which is 150 grams; carbohydrate is 200 grams; and fat is about 67 grams. The fat number looks small because each gram carries more than twice the energy."}},{"@type":"Question","name":"What macro split should I use for fat loss?","acceptedAnswer":{"@type":"Answer","text":"Something in the region of 35 to 40 percent protein, 30 to 35 percent carbohydrate, and 25 to 30 percent fat works well for most people. The priority is keeping protein high enough to protect muscle in a deficit — roughly 1.6 to 2.2 grams per kilogram of body weight if you are active — while leaving enough carbohydrate to support training. The percentage matters less than the absolute protein target."}},{"@type":"Question","name":"Do my percentages have to add up to 100?","acceptedAnswer":{"@type":"Answer","text":"No. If they do not, the calculator normalises them proportionally so they do. That means a 30/40/30 input and a 60/80/60 input produce identical gram targets. It is a convenience rather than a correction, so check that the split you intended is the one actually being used."}},{"@type":"Question","name":"Why is the fat target so much smaller than the others?","acceptedAnswer":{"@type":"Answer","text":"Because fat carries 9 kilocalories per gram against 4 for protein and carbohydrate. At 30 percent of 2,000 kilocalories, fat is 600 kilocalories, which is 67 grams — less than half the gram weight of the carbohydrate target at the same percentage. It is not a lower priority; it is a more energy-dense nutrient."}},{"@type":"Question","name":"Is a 30/40/30 split optimal?","acceptedAnswer":{"@type":"Answer","text":"It is a reasonable general-purpose default for an active adult and close to what most sports-nutrition guidance lands on, but it is not optimal for everyone. A higher protein split suits a calorie deficit or strength training, and a higher carbohydrate split suits endurance work. The absolute protein target in grams per kilogram matters more than its percentage, so set protein first and allocate the remainder."}},{"@type":"Question","name":"Is tracking macros better than tracking calories?","acceptedAnswer":{"@type":"Answer","text":"For most people, tracking protein and total calories captures most of the benefit at a fraction of the effort. Macro tracking adds flexibility in food choice and makes it easier to protect muscle during weight loss, but it also adds precision burden — label values vary by batch, cooking changes water content, and restaurant meals are estimates. Many people do best with protein and calories as targets and carbohydrate and fat as flexible ranges."}}]}</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 </body>
 </html>
