@@ -125,18 +125,21 @@
   function $(id){return document.getElementById(id);}
   var count=0,step=1;
   function render(){$('bigVal').textContent=count.toLocaleString();}
-  $('plusBtn').addEventListener('click',function(){count+=step;render();});
-  $('minusBtn').addEventListener('click',function(){count-=step;render();});
+  // click 只兜键盘激活（Enter/Space 的 e.detail===0）；鼠标点击由下方 mousedown 负责，
+  // 否则 mousedown 与 click 各加一次，桌面端每次点击会多计一个 step。
+  $('plusBtn').addEventListener('click',function(e){if(e.detail===0){count+=step;render();}});
+  $('minusBtn').addEventListener('click',function(e){if(e.detail===0){count-=step;render();}});
   $('resetBtn').addEventListener('click',function(){count=0;render();});
   $('step').addEventListener('input',function(){var v=+ $('step').value;step=(isNaN(v)||v<1)?1:v;});
   // long press repeat
   ['plusBtn','minusBtn'].forEach(function(id){
-    var el=$(id),t=null,r=null;
-    function start(fn){fn();t=setTimeout(function(){r=setInterval(fn,80);},350);}
-    function stop(){clearTimeout(t);clearInterval(r);}
-    el.addEventListener('mousedown',function(){if(id==='plusBtn')start(function(){count+=step;render();});else start(function(){count-=step;render();});});
+    var el=$(id),t=null,r=null,dir=id==='plusBtn'?1:-1;
+    function tick(){count+=dir*step;render();}
+    function start(){tick();t=setTimeout(function(){r=setInterval(tick,80);},350);}
+    function stop(){clearTimeout(t);clearInterval(r);t=r=null;}
+    el.addEventListener('mousedown',start);
     el.addEventListener('mouseup',stop);el.addEventListener('mouseleave',stop);
-    el.addEventListener('touchstart',function(e){e.preventDefault();if(id==='plusBtn')start(function(){count+=step;render();});else start(function(){count-=step;render();});});
+    el.addEventListener('touchstart',function(e){e.preventDefault();start();});
     el.addEventListener('touchend',stop);el.addEventListener('touchcancel',stop);
   });
   render();
