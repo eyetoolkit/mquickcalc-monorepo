@@ -134,7 +134,15 @@
     var decimals=Math.max(0,Math.min(10,+ $('decimals').value||0));
     if(isNaN(min)||isNaN(max)||min>=max){$('out').value='Enter min < max.';return;}
     var out=[];
-    for(var i=0;i<count;i++){var raw=sr(1000000)/1000000;var n=min+raw*(max-min);out.push(Number(n.toFixed(decimals)));}
+    // 在可表示网格上均匀采样：raw∈[0,1) 是半开区间，再 toFixed 四舍五入，会让两端
+    // 各只占半个桶（decimals=0、min=1 max=6 时 1 和 6 约 10%，2-5 约 20%）。
+    // 改为直接对网格整数做拒绝采样，span<=2^32-1 时 sr() 无偏；超出则退回连续采样。
+    var scale=Math.pow(10,decimals);
+    var lo=Math.ceil(min*scale-1e-9),hi=Math.floor(max*scale+1e-9),span=hi-lo+1;
+    for(var i=0;i<count;i++){
+      if(span>=1&&span<=0xFFFFFFFF){out.push(Number(((lo+sr(span))/scale).toFixed(decimals)));}
+      else{var raw=sr(1000000)/1000000;out.push(Number((min+raw*(max-min)).toFixed(decimals)));}
+    }
     if($('sort').checked)out.sort(function(a,b){return a-b;});
     $('out').value=out.join('\n');
     $('result').classList.add('show');
