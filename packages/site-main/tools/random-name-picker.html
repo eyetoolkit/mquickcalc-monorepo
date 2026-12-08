@@ -31,9 +31,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HowTo","name":"How to use the Random Name Picker","step":[{"@type":"HowToStep","name":"Enter names","text":"Type or paste a list of names, one per line or separated by commas."},{"@type":"HowToStep","name":"Choose how many","text":"Set how many winners you want to draw and whether to remove them from the pool."},{"@type":"HowToStep","name":"Spin","text":"Press Spin to reveal a random winner."}]}
   </script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the name picker pick randomly?","acceptedAnswer":{"@type":"Answer","text":"It uses the browser's cryptographically secure random API (crypto.getRandomValues), not Math.random(). For each winner it picks a random index from the remaining pool, so every unused name has an equal chance."}},{"@type":"Question","name":"Does it save my names?","acceptedAnswer":{"@type":"Answer","text":"No. The list lives only in your browser tab. Nothing is sent to a server; clear the page and it is gone."}},{"@type":"Question","name":"Can I remove a name once it is picked?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn on 'Remove picked' and each winner is dropped from the pool so the same name cannot appear twice. Turn it off to allow repeats."}},{"@type":"Question","name":"Is it fair for a group decision?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each draw is uniform over the remaining options, so no name is favored. It is the same logic as shaking a hat of folded-up slips."}}]}
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the draw really random?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each winner is selected by drawing a random index into the remaining pool using crypto.getRandomValues, the browser's cryptographically secure random source, not Math.random. The index is uniform over whatever names are left, so no name is favoured at any step."}},{"@type":"Question","name":"Can the same name be picked twice?","acceptedAnswer":{"@type":"Answer","text":"Not within a single draw. Winners are removed from the working pool as they are chosen, so drawing five winners from ten names always returns five different names. Across separate spins, names can repeat only if Remove picked is unticked."}},{"@type":"Question","name":"What if I ask for more winners than I have names?","acceptedAnswer":{"@type":"Answer","text":"The count is clamped to the size of your list, so you get every name rather than an error. With four names and a request for ten winners, the result is four winners. An empty list produces a message asking you to add at least one name first."}},{"@type":"Question","name":"Can a name contain a comma?","acceptedAnswer":{"@type":"Answer","text":"No. The list is split on newlines and commas alike, so a comma inside a name splits it into two separate entries, and Last, First becomes two names. Enter one name per line and keep commas out of the names themselves."}},{"@type":"Question","name":"Does it save my list?","acceptedAnswer":{"@type":"Answer","text":"No. The list lives only in the text box on the page. Nothing is sent to a server, nothing is written to storage, and closing or reloading the tab discards it. Copy your list somewhere else if you need it again."}},{"@type":"Question","name":"How do I reset between rounds?","acceptedAnswer":{"@type":"Answer","text":"The Clear button empties the winners line and hides the results panel without touching your list. If you want everyone back in the pool for the next round, leave Remove picked unticked. If you ticked it, the picked names have already been removed from the text box and you would need to paste them back in."}}]}</script>
   <link rel="stylesheet" href="/css/ui-fix.css?v=f2eb918b">
 </head>
 <body data-site="main">
@@ -83,7 +81,38 @@ Taylor</textarea>
 <p>Each draw reads a secure random number from your browser via <code>crypto.getRandomValues</code> and picks one name uniformly from the options still in the pool. If "remove picked" is on, winners are taken out so nobody appears twice; if it is off, every draw is independent and the same name can come up again.</p>
 <h2>What to use it for</h2>
 <p>Pick who takes out the trash, split a gift-buying group, choose a presentation speaker, draw the first prize, or settle a "we can't decide" between two options. It is the same result as folding the names into slips and shaking a hat.</p>
-    <div class="related-section">
+        <div class="prose">
+      <h2>How the draw stays fair</h2>
+      <p>Each winner is chosen by taking a random index into the list of names that have not yet been picked, using crypto.getRandomValues rather than Math.random. The chosen name is then removed from the working copy of the pool before the next index is drawn, so a single draw of several winners can never return the same name twice.</p>
+      <p>Because the index is drawn uniformly from whatever is left, every remaining name has an equal chance at each step. This is the same logic as shaking a hat of folded slips and drawing without looking, except that the slips are not folded back in between picks.</p>
+      <p>The reduction from a 32-bit random integer to a pool index uses a modulo, which leaves a vanishingly small residual bias for any realistic list size. For a list of a hundred names the skew is on the order of one part in a hundred million, far below anything that could be noticed or exploited in a group draw.</p>
+
+      <h2>What happens to names after they are picked</h2>
+      <p>That depends entirely on the Remove picked checkbox. With it ticked, the winners are filtered out of your list and the text box is rewritten with only the names that remain, one per line. The next spin therefore draws from a smaller pool, and the draw continues until everyone has been called. This is the mode you want for assigning roles or handing out tasks without repeats.</p>
+      <p>With it unticked, the list is left exactly as you typed it. The same name can come up again on the next spin, and again after that. This is the mode you want for a recurring raffle where everyone stays in every round.</p>
+      <p>The Clear button only resets the results panel. It empties the winners line and hides the result box; it does not touch your list, so you can clear the outcome without losing the names you entered.</p>
+
+      <h2>Limits worth knowing before you run a draw</h2>
+      <p>The list is split on both newlines and commas, and empty entries are discarded. That means a name containing a comma will be cut in two, and a name written as Last, First will become two separate entries. Put one name per line and avoid commas inside names.</p>
+      <p>This matters more once Remove picked is on, because the text box is rewritten with newline separators after each draw. Any comma-separated formatting you started with is converted to one-per-line the first time a winner is removed, so it is cleaner to start in that format.</p>
+      <p>If you ask for more winners than you have names, the count is clamped to the size of the pool rather than throwing an error or looping. With four names and a request for ten winners, you get all four. With an empty list you get a message telling you to add at least one name first.</p>
+    </div>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+    <h3>Is the draw really random?</h3>
+    <p>Yes. Each winner is selected by drawing a random index into the remaining pool using crypto.getRandomValues, the browser's cryptographically secure random source, not Math.random. The index is uniform over whatever names are left, so no name is favoured at any step.</p>
+    <h3>Can the same name be picked twice?</h3>
+    <p>Not within a single draw. Winners are removed from the working pool as they are chosen, so drawing five winners from ten names always returns five different names. Across separate spins, names can repeat only if Remove picked is unticked.</p>
+    <h3>What if I ask for more winners than I have names?</h3>
+    <p>The count is clamped to the size of your list, so you get every name rather than an error. With four names and a request for ten winners, the result is four winners. An empty list produces a message asking you to add at least one name first.</p>
+    <h3>Can a name contain a comma?</h3>
+    <p>No. The list is split on newlines and commas alike, so a comma inside a name splits it into two separate entries, and Last, First becomes two names. Enter one name per line and keep commas out of the names themselves.</p>
+    <h3>Does it save my list?</h3>
+    <p>No. The list lives only in the text box on the page. Nothing is sent to a server, nothing is written to storage, and closing or reloading the tab discards it. Copy your list somewhere else if you need it again.</p>
+    <h3>How do I reset between rounds?</h3>
+    <p>The Clear button empties the winners line and hides the results panel without touching your list. If you want everyone back in the pool for the next round, leave Remove picked unticked. If you ticked it, the picked names have already been removed from the text box and you would need to paste them back in.</p>
+    </div>
+<div class="related-section">
       <h2>Related tools</h2>
       <div class="tool-grid">
         <a href="/tools/coin-flip" class="tool-card"><div class="icon-row"><span class="emoji">🪙</span><div class="tc-title">Coin Flip</div></div><div class="tc-desc">Heads or tails, logged.</div></a>
