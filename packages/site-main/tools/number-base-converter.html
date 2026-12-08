@@ -60,6 +60,7 @@
           </select>
         </div>
       </div>
+      <p id="err" class="note" role="alert" style="display:none;margin:8px 0 0;color:#b91c1c;"></p>
       <div class="result" id="result">
         <div class="grid">
           <div class="cell"><div class="lbl">Binary (2)</div><input id="bin" class="input" readonly value="--" style="font-family:ui-monospace,Menlo,monospace;"></div>
@@ -85,11 +86,11 @@
     <h3>Negative numbers?</h3>
     <p>JavaScript handles signed integers — yes, enter -42 decimal and we show it everywhere. Some languages use two's complement for negative binary.</p>
     <h3>What is base 36?</h3>
-    <p>Uses 0–9 + A–Z, so every number maps to digits and letters. Great for URL shorteners and compressing IDs: &quot;HELLO&quot; base 36 = 2.17 billion decimal.</p>
+    <p>Uses 0–9 + A–Z, so every number maps to digits and letters. Great for URL shorteners and compressing IDs: &quot;HELLO&quot; base 36 = 29,234,652 decimal (about 29.2 million).</p>
     <h3>How does conversion work?</h3>
     <p>JS &lt;code&gt;parseInt(str,base)&lt;/code&gt; parses base 2–36; &lt;code&gt;n.toString(base)&lt;/code&gt; converts back. We just wire both directions.</p>
     <h3>Fractions?</h3>
-    <p>Not in this version — integers only. Fractional bases get complicated (how do you write 0.1 in binary?). Stick to integers.</p>
+    <p>Not in this version — integers only. Fractional bases get complicated (how do you write 0.1 in binary?). Stick to integers, and stay under 2^53 (9,007,199,254,740,991) — larger values lose precision in JavaScript.</p>
     </div>
     <div class="related-section">
       <h2>Related calculators</h2>
@@ -138,11 +139,28 @@
 <script>
 (function () {
   function $(id){return document.getElementById(id);}
+  var DIGITS='0123456789abcdefghijklmnopqrstuvwxyz';
+  function showErr(msg){['bin','oct','dec','hex','custom'].forEach(function(id){$(id).value='--';});
+    var e=$('err');e.textContent=msg;e.style.display=msg?'':'none';}
   function convert(){
     var input=$('input').value.trim();var base=+ $('base').value;
-    if(!input||isNaN(base))return;
-    var n=parseInt(input,base);
-    if(isNaN(n)){['bin','oct','dec','hex','custom'].forEach(function(id){$(id).value='--';});return;}
+    if(!input||isNaN(base)){showErr('');return;}
+    // parseInt 遇到非法字符会静默截断（"1012" base 2 → 5、"1G" base 16 → 1），
+    // 给出貌似合理的错答案。改为逐位校验，非法字符直接报错。
+    var body=input,neg=false;
+    if(body.charAt(0)==='-'||body.charAt(0)==='+'){neg=body.charAt(0)==='-';body=body.slice(1);}
+    if(!body){showErr('Enter at least one digit.');return;}
+    var allowed=DIGITS.slice(0,base);
+    for(var i=0;i<body.length;i++){
+      if(allowed.indexOf(body.charAt(i).toLowerCase())<0){
+        showErr('"'+body.charAt(i)+'" is not a valid base-'+base+' digit. Base '+base+' uses '+allowed.charAt(0).toUpperCase()+'–'+allowed.charAt(allowed.length-1).toUpperCase()+'.');
+        return;
+      }
+    }
+    var n=parseInt(body,base);
+    if(isNaN(n)){showErr('Could not parse that number.');return;}
+    n=neg?-n:n;
+    showErr(Math.abs(n)>Number.MAX_SAFE_INTEGER?'Above 2^53 — values this large lose precision in JavaScript.':'');
     $('bin').value=n.toString(2);
     $('oct').value=n.toString(8);
     $('dec').value=n.toString(10);
@@ -160,5 +178,5 @@
 </body>
 </html>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does 0xFF mean?","acceptedAnswer":{"@type":"Answer","text":"Hex for 255 decimal, or 11111111 binary — one full byte. The 0x prefix marks hex; just type FF and set base to 16."}},{"@type":"Question","name":"Negative numbers?","acceptedAnswer":{"@type":"Answer","text":"JavaScript handles signed integers — yes, enter -42 decimal and we show it everywhere. Some languages use two's complement for negative binary."}},{"@type":"Question","name":"What is base 36?","acceptedAnswer":{"@type":"Answer","text":"Uses 0–9 + A–Z, so every number maps to digits and letters. Great for URL shorteners and compressing IDs: \"HELLO\" base 36 = 2.17 billion decimal."}},{"@type":"Question","name":"How does conversion work?","acceptedAnswer":{"@type":"Answer","text":"JS <code>parseInt(str,base)</code> parses base 2–36; <code>n.toString(base)</code> converts back. We just wire both directions."}},{"@type":"Question","name":"Fractions?","acceptedAnswer":{"@type":"Answer","text":"Not in this version — integers only. Fractional bases get complicated (how do you write 0.1 in binary?). Stick to integers."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does 0xFF mean?","acceptedAnswer":{"@type":"Answer","text":"Hex for 255 decimal, or 11111111 binary — one full byte. The 0x prefix marks hex; just type FF and set base to 16."}},{"@type":"Question","name":"Negative numbers?","acceptedAnswer":{"@type":"Answer","text":"JavaScript handles signed integers — yes, enter -42 decimal and we show it everywhere. Some languages use two's complement for negative binary."}},{"@type":"Question","name":"What is base 36?","acceptedAnswer":{"@type":"Answer","text":"Uses 0–9 + A–Z, so every number maps to digits and letters. Great for URL shorteners and compressing IDs: \"HELLO\" base 36 = 29,234,652 decimal (about 29.2 million)."}},{"@type":"Question","name":"How does conversion work?","acceptedAnswer":{"@type":"Answer","text":"JS <code>parseInt(str,base)</code> parses base 2–36; <code>n.toString(base)</code> converts back. We just wire both directions."}},{"@type":"Question","name":"Fractions?","acceptedAnswer":{"@type":"Answer","text":"Not in this version — integers only. Fractional bases get complicated (how do you write 0.1 in binary?). Stick to integers, and stay under 2^53 (9,007,199,254,740,991) — larger values lose precision in JavaScript."}}]}
 </script>
