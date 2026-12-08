@@ -130,18 +130,22 @@
   function pad(n){return String(Math.max(0,Math.floor(n))).padStart(2,'0');}
   function fmt(ms){if(ms<0)ms=0;var h=Math.floor(ms/3600000);ms-=h*3600000;var m=Math.floor(ms/60000);ms-=m*60000;var s=Math.floor(ms/1000);return pad(h)+':'+pad(m)+':'+pad(s);}
   function beep(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(0.2,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.6);o.start();o.stop(audioCtx.currentTime+0.6);}catch(e){}}
-  function tick(){var r=endTime-Date.now();$('bigVal').textContent=fmt(r);$('dimVal').textContent=r>0?'Running...':'⏰ Time up!';if(r<=0){running=false;clearInterval(tickId);for(var i=0;i<3;i++)setTimeout(beep,i*900);try{$('bigVal').style.color='#dc2626';}catch(e){}return;}}
+  function halt(){running=false;if(tickId!==null){clearInterval(tickId);tickId=null;}}
+  function tick(){var r=endTime-Date.now();$('bigVal').textContent=fmt(r);$('dimVal').textContent=r>0?'Running...':'⏰ Time up!';if(r<=0){halt();$('calcBtn').textContent='Start';for(var i=0;i<3;i++)setTimeout(beep,i*900);try{$('bigVal').style.color='#dc2626';}catch(e){}return;}}
   function readInputs(){var h=+ $('hours').value||0, m=+ $('minutes').value||0, s=+ $('seconds').value||0;return(h*3600+m*60+s)*1000;}
   $('calcBtn').addEventListener('click',function(){
-    if(running){savedMs=Math.max(0,endTime-Date.now());running=false;clearInterval(tickId);$('calcBtn').textContent='Resume';}
+    if(running){savedMs=Math.max(0,endTime-Date.now());halt();$('calcBtn').textContent='Resume';}
     else{
       if(savedMs>0){endTime=Date.now()+savedMs;savedMs=0;}
       else{endTime=Date.now()+readInputs();}
-      running=true;$('calcBtn').textContent='Pause';tick();tickId=setInterval(tick,250);
+      running=true;$('calcBtn').textContent='Pause';try{$('bigVal').style.color='';}catch(e){}tick();tickId=setInterval(tick,250);
     }
   });
-  $('resetBtn').addEventListener('click',function(){running=false;clearInterval(tickId);endTime=0;savedMs=0;$('calcBtn').textContent='Start';try{$('bigVal').style.color='';}catch(e){}$('bigVal').textContent=fmt(readInputs());$('dimVal').textContent='Not running';});
-  $('presetBtn').addEventListener('click',function(){$('hours').value=0;$('minutes').value=25;$('seconds').value=0;$('bigVal').textContent='00:25:00';$('calcBtn').textContent='Start';running=false;savedMs=0;});
+  function idle(){halt();endTime=0;savedMs=0;$('calcBtn').textContent='Start';try{$('bigVal').style.color='';}catch(e){}$('bigVal').textContent=fmt(readInputs());$('dimVal').textContent='Not running';}
+  $('resetBtn').addEventListener('click',idle);
+  // preset 必须先 halt()：原实现只置 running=false 不 clearInterval，旧 interval 仍活着，
+  // 250ms 内的下一次 tick 会用旧 endTime 覆盖 00:25:00，跑到点还会响铃。
+  $('presetBtn').addEventListener('click',function(){$('hours').value=0;$('minutes').value=25;$('seconds').value=0;idle();});
   ['hours','minutes','seconds'].forEach(function(id){$(id).addEventListener('input',function(){if(!running&&savedMs===0){$('bigVal').textContent=fmt(readInputs());}});});
 })();
 </script>
