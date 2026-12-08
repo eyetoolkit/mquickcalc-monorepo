@@ -144,8 +144,9 @@
     $('bPer').textContent=fmt(bPer)+' / '+unit;
     var cheaper=aPer<=bPer?'A':'B';
     var diff=Math.abs(aPer-bPer);
-    var min=Math.min(aPer,bPer);
-    var pct=min>0?(diff/min*100):0;
+    // "便宜 X%" 的分母是较贵那一方：$10 vs $8 是便宜 20%，不是 25%。
+    var base=Math.max(aPer,bPer);
+    var pct=base>0?(diff/base*100):0;
     $('bigVal').textContent='Product '+cheaper+' is cheaper';
     $('dimVal').textContent='Saves '+fmt(diff)+' / '+unit+' ('+pct.toFixed(1)+'%)';
     $('result').classList.add('show');
