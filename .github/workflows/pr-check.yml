@@ -30,6 +30,9 @@ jobs:
       - name: Gate 4 — Author entity & dates
         run: node tools/check-author.mjs
 
+      - name: Gate 5 — Asset versioning (all /css/ /js/ refs carry ?v=)
+        run: node tools/check-asset-versioning.mjs
+
       - name: Verify file counts
         run: |
           for pkg in site-main site-finance site-health site-insurance; do

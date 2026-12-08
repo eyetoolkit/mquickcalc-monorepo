@@ -54,6 +54,9 @@ jobs:
       - name: Gate 4 — Author entity & dates
         run: node tools/check-author.mjs
 
+      - name: Gate 5 — Asset versioning (all /css/ /js/ refs carry ?v=)
+        run: node tools/check-asset-versioning.mjs
+
       - name: Setup Wrangler
         run: npm install -g wrangler@latest
 

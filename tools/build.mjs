@@ -420,7 +420,6 @@ for (const site of sites) {
   syncBrandKit(siteDir);
   const replaced = replaceLegacySiteJs(siteDir);
   const uifix = injectUiFix(siteDir);
-  const busted = cacheBustSite(siteDir);
   const ads = injectAdSlots(siteDir);
   const brands = injectBrandMatrix(siteDir);
   const p0 = injectP0Growth(site.pkg);
@@ -428,6 +427,10 @@ for (const site of sites) {
   const p1author = injectAuthor(site.pkg);
   const verified = site.pkg === 'site-finance' ? injectVerification(siteDir) : 0;
   const llms = genLlmstxt();
+  // cache-bust 必须最后跑：p0-growth.mjs 会整页重写 all-tools.html / editorial-policy.html，
+  // 若在其之前版本化，这两页的 /css/* /js/* 引用会退回无 ?v= 形态，而 _headers 里
+  // /css/* 是 max-age=31536000 immutable —— 样式更新一年内不会生效（2026-12-08 线上实测）。
+  const busted = cacheBustSite(siteDir);
   const r = reportSite(site);
   console.log(`   ✅ ${site.pkg.padEnd(15)} ${r.files} 文件, ${(r.bytes/1024).toFixed(1)} KB  ${replaced ? `(replaced ${replaced} site.js refs)` : ''}  (ui-fix ${uifix} html)  (cache-busted ${busted} html)  (ad-slots ${ads}) (brand-matrix ${brands})  (p0-growth ${p0})  (p1-engage ${p1})  (p1-author ${p1author})  (verify-panels ${verified})  (llms.txt ×${llms})  → deploy: wrangler pages deploy packages/${site.pkg} --project-name=${site.cfProject}`);
 }
