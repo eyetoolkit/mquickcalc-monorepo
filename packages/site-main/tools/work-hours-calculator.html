@@ -124,7 +124,7 @@
 (function () {
   function $(id){return document.getElementById(id);}
   function toMin(t){if(!t)return null;var p=t.split(':').map(Number);if(p.length<2)return null;return p[0]*60+p[1];}
-  function fmt(m){var h=Math.floor(m/60),mm=Math.round(m%60);return h+'h '+String(mm).padStart(2,'0')+'m';}
+  function fmt(m){var t=Math.round(m),h=Math.floor(t/60),mm=t%60;return h+'h '+String(mm).padStart(2,'0')+'m';}
   function addRow(day,inT,outT,brk){
     var w=document.createElement('div');w.className='row wh-row';w.style.marginBottom='6px';
     w.innerHTML='<div class="field" style="min-width:70px;"><label>Day</label><input class="input wh-day" type="text" value="'+(day||'')+'"></div>'
