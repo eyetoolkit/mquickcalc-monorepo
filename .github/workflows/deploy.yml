@@ -43,6 +43,9 @@ jobs:
       - name: Gate 2 — Regression test
         run: node tools/test-regressions.mjs
 
+      - name: Gate 3 — Clean-URL check (no internal .html links)
+        run: node tools/check-clean-urls.mjs
+
       - name: Setup Wrangler
         run: npm install -g wrangler@latest
 

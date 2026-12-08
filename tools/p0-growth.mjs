@@ -40,6 +40,7 @@ function walk(dir, acc = []) {
   }
   return acc;
 }
+const unesc = s => String(s || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function meta(html, attr, key) {
@@ -55,9 +56,9 @@ function toolRecords(siteDir) {
     .map(p => {
       const html = fs.readFileSync(p, 'utf8');
       const tm = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-      const title = tm ? tm[1].replace(/\s*\|\s*mQuickCalc.*$/, '').trim() : path.basename(p, '.html');
-      const desc = meta(html, 'name', 'description') || meta(html, 'property', 'og:description') || '';
-      return { slug: path.basename(p, '.html'), title, desc, href: '/tools/' + path.basename(p) };
+      const title = tm ? unesc(tm[1].replace(/\s*\|\s*mQuickCalc.*$/, '').trim()) : path.basename(p, '.html');
+      const desc = unesc(meta(html, 'name', 'description') || meta(html, 'property', 'og:description') || '');
+      return { slug: path.basename(p, '.html'), title, desc, href: '/tools/' + path.basename(p, '.html') };
     })
     .sort((a, b) => a.title.localeCompare(b.title));
 }

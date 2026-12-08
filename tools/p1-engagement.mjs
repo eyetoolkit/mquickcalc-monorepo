@@ -46,6 +46,7 @@ function walk(dir, acc = []) {
   }
   return acc;
 }
+const unesc = s => String(s || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function meta(html, key) {
@@ -61,9 +62,9 @@ function toolRecords(siteDir) {
       const tm = html.match(/<title[^>]*>([^<]+)<\/title>/i);
       return {
         slug: path.basename(p, '.html'),
-        title: tm ? tm[1].replace(/\s*\|\s*mQuickCalc.*$/, '').trim() : path.basename(p, '.html'),
-        desc: meta(html, 'description'),
-        href: '/tools/' + path.basename(p),
+        title: tm ? unesc(tm[1].replace(/\s*\|\s*mQuickCalc.*$/, '').trim()) : path.basename(p, '.html'),
+        desc: unesc(meta(html, 'description')),
+        href: '/tools/' + path.basename(p, '.html'),
       };
     });
 }
