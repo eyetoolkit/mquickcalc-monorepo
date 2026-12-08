@@ -27,6 +27,9 @@ jobs:
       - name: Gate 3 — Clean-URL check (no internal .html links)
         run: node tools/check-clean-urls.mjs
 
+      - name: Gate 4 — Author entity & dates
+        run: node tools/check-author.mjs
+
       - name: Verify file counts
         run: |
           for pkg in site-main site-finance site-health site-insurance; do

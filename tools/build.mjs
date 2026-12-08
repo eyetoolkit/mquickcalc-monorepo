@@ -309,6 +309,23 @@ function injectBrandMatrix(siteDir) {
   return touched;
 }
 
+/**
+ * P1-1：为工具实体注入 Person 作者 + Organization 发布方 + 逐页真实日期。
+ * 日期取自 git 历史，因此 deploy.yml 必须 fetch-depth: 0，否则会塌缩成同一天。
+ */
+function injectAuthor(pkg) {
+  const gen = path.join(__dirname, 'inject-author.mjs');
+  if (!exists(gen)) return 0;
+  try {
+    const out = execFileSync(process.execPath, [gen, pkg], { stdio: 'pipe', encoding: 'utf8' });
+    process.stdout.write(out);
+    return 1;
+  } catch (e) {
+    console.error('   ❌ inject-author 失败:', e.message);
+    process.exit(1);
+  }
+}
+
 function injectVerification(siteDir) {
   const dir = path.join(siteDir, 'tools');
   if (!exists(dir)) return 0;
@@ -408,10 +425,11 @@ for (const site of sites) {
   const brands = injectBrandMatrix(siteDir);
   const p0 = injectP0Growth(site.pkg);
   const p1 = injectP1Engagement(site.pkg);
+  const p1author = injectAuthor(site.pkg);
   const verified = site.pkg === 'site-finance' ? injectVerification(siteDir) : 0;
   const llms = genLlmstxt();
   const r = reportSite(site);
-  console.log(`   ✅ ${site.pkg.padEnd(15)} ${r.files} 文件, ${(r.bytes/1024).toFixed(1)} KB  ${replaced ? `(replaced ${replaced} site.js refs)` : ''}  (ui-fix ${uifix} html)  (cache-busted ${busted} html)  (ad-slots ${ads}) (brand-matrix ${brands})  (p0-growth ${p0})  (p1-engage ${p1})  (verify-panels ${verified})  (llms.txt ×${llms})  → deploy: wrangler pages deploy packages/${site.pkg} --project-name=${site.cfProject}`);
+  console.log(`   ✅ ${site.pkg.padEnd(15)} ${r.files} 文件, ${(r.bytes/1024).toFixed(1)} KB  ${replaced ? `(replaced ${replaced} site.js refs)` : ''}  (ui-fix ${uifix} html)  (cache-busted ${busted} html)  (ad-slots ${ads}) (brand-matrix ${brands})  (p0-growth ${p0})  (p1-engage ${p1})  (p1-author ${p1author})  (verify-panels ${verified})  (llms.txt ×${llms})  → deploy: wrangler pages deploy packages/${site.pkg} --project-name=${site.cfProject}`);
 }
 
 // After build: regenerate sitemap.xml with real lastmod from git history

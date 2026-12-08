@@ -22,6 +22,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # 必须取完整历史：gen-sitemap.mjs 与 inject-author.mjs 都用 git log
+          # 推导逐页真实日期。浅克隆会让全站 lastmod / dateModified 塌缩成部署当天
+          # （2026-12-08 实测：线上 76 个 URL 的 lastmod 全为同一天）。
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -45,6 +50,9 @@ jobs:
 
       - name: Gate 3 — Clean-URL check (no internal .html links)
         run: node tools/check-clean-urls.mjs
+
+      - name: Gate 4 — Author entity & dates
+        run: node tools/check-author.mjs
 
       - name: Setup Wrangler
         run: npm install -g wrangler@latest
