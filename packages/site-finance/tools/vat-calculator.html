@@ -57,7 +57,7 @@
 
 
     <div class="calc-card">
-      <div class="row">
+      <div class="row cols-3">
         <div class="field">
           <label for="mode">Direction</label>
           <select id="mode" class="input">
@@ -68,6 +68,19 @@
         <div class="field">
           <label for="rate">VAT rate %</label>
           <input id="rate" class="input" type="number" inputmode="decimal" min="0" step="0.01" value="20">
+        </div>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency" class="input">
+            <option value="GBP">GBP (£)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+            <option value="CHF">CHF (Fr)</option>
+            <option value="SEK">SEK (kr)</option>
+            <option value="PLN">PLN (zł)</option>
+            <option value="AUD">AUD (A$)</option>
+            <option value="CAD">CAD (CA$)</option>
+          </select>
         </div>
       </div>
       <label for="amount">Amount</label>
@@ -80,10 +93,10 @@
 
       <div id="result" class="result">
         <div class="dim" id="whichLine">VAT amount</div>
-        <div class="big" id="vatVal">$0.00</div>
+        <div class="big" id="vatVal">£0.00</div>
         <div class="grid">
-          <div class="cell"><div class="lbl">Net (before VAT)</div><div class="val" id="netVal">$0.00</div></div>
-          <div class="cell"><div class="lbl">Gross (with VAT)</div><div class="val" id="grossVal">$0.00</div></div>
+          <div class="cell"><div class="lbl">Net (before VAT)</div><div class="val" id="netVal">£0.00</div></div>
+          <div class="cell"><div class="lbl">Gross (with VAT)</div><div class="val" id="grossVal">£0.00</div></div>
         </div>
         <p class="note" style="margin-top:12px;">VAT rates differ by country and product (UK standard 20%, reduced 5%, zero-rated 0%). This tool is a neutral calculation — use the rate that applies to you.</p>
       </div>
@@ -91,7 +104,7 @@
 
     <div class="callout">
       <div class="t">Net vs. gross</div>
-      <p><strong>Net</strong> is the price before VAT; <strong>gross</strong> is the price with VAT included. Adding VAT multiplies net by (1 + rate); removing it divides gross by (1 + rate). Small-rate differences compound on large invoices, so it pays to get the direction right.</p>
+      <p><strong>Net</strong> is the price before VAT; <strong>gross</strong> is the price with VAT included. Adding VAT multiplies net by (1 + rate); removing it divides gross by (1 + rate). Small-rate differences compound on large invoices, so it pays to get the direction right. Pick your currency in the selector — it only changes the symbol shown, never the maths.</p>
     </div>
 
     
@@ -166,7 +179,7 @@
 <script src="/js/site-core.js?v=1fe2d83d" defer></script>
   <script src="/js/site-enhance.js?v=65faf024" defer></script>
   <script src="/js/site-meters.js?v=3b464033" defer></script>
-<script>!function(){function e(e){return e.toLocaleString("en-US",{style:"currency",currency:"USD"})}function t(){var t,n,d,l=parseFloat(document.getElementById("amount").value)||0,c=(parseFloat(document.getElementById("rate").value)||0)/100,m=document.getElementById("mode").value;d="add"===m?(n=l*(1+c))-(t=l):(n=l)-(t=l/(1+c)),document.getElementById("vatVal").textContent=e(d),document.getElementById("netVal").textContent=e(t),document.getElementById("grossVal").textContent=e(n),document.getElementById("whichLine").textContent="add"===m?"VAT added":"VAT included",document.getElementById("result").classList.add("show")}document.getElementById("calcBtn").addEventListener("click",t),document.getElementById("resetBtn").addEventListener("click",function(){document.getElementById("amount").value="100.00",document.getElementById("rate").value="20",document.getElementById("mode").value="add",t()}),t(),!function(c,f){c=c||document;["input","change"].forEach(function(v){c.addEventListener(v,function(e){if(e.target&&e.target.matches&&e.target.matches("input,select,textarea"))f()})})}(document.getElementById("calc-card"),t)}();
+<script>!function(){function e(e){var c=document.getElementById("currency");return e.toLocaleString("en-US",{style:"currency",currency:c&&c.value||"GBP"})}function t(){var t,n,d,l=parseFloat(document.getElementById("amount").value)||0,c=(parseFloat(document.getElementById("rate").value)||0)/100,m=document.getElementById("mode").value;d="add"===m?(n=l*(1+c))-(t=l):(n=l)-(t=l/(1+c)),document.getElementById("vatVal").textContent=e(d),document.getElementById("netVal").textContent=e(t),document.getElementById("grossVal").textContent=e(n),document.getElementById("whichLine").textContent="add"===m?"VAT added":"VAT included",document.getElementById("result").classList.add("show")}document.getElementById("calcBtn").addEventListener("click",t),document.getElementById("resetBtn").addEventListener("click",function(){document.getElementById("amount").value="100.00",document.getElementById("rate").value="20",document.getElementById("mode").value="add",document.getElementById("currency").value="GBP",t()}),t(),!function(c,f){c=c||document;["input","change"].forEach(function(v){c.addEventListener(v,function(e){if(e.target&&e.target.matches&&e.target.matches("input,select,textarea"))f()})})}(document.getElementById("calc-card"),t)}();
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
