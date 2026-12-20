@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://finance.mquickcalc.com/tools/hourly-to-salary">
   <meta property="og:site_name" content="mQuickCalc Finance">
-  <link rel="stylesheet" href="/css/site.css?v=38e4ad9b">
+  <link rel="stylesheet" href="/css/site.css?v=958f302e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hourly to Salary Converter — Annual, Weekly, Daily Pay","url":"https://finance.mquickcalc.com/tools/hourly-to-salary","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert between hourly wage and annual salary.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-08"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as overtime in the US?", "acceptedAnswer": {"@type": "Answer", "text": "Federal law (FLSA) requires time-and-a-half (1.5x) for hours over 40 in a workweek, for non-exempt employees. Salaried employees earning above $684/week ($35,568/year) are usually exempt from overtime. Some states like California add daily overtime (over 8 hours/day) and double-time (over 12 hours/day)."}}, {"@type": "Question", "name": "Why use 50 weeks and not 52?", "acceptedAnswer": {"@type": "Answer", "text": "Most full-time US jobs give 10-15 days of paid vacation plus holidays. If those are unpaid time off \u2014 or you are a freelancer / gig worker \u2014 your actual work weeks are 48-50 per year, not 52. Using 50 weeks gives a more realistic number for a typical worker."}}, {"@type": "Question", "name": "Does this calculator account for taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 this is gross pay only. Federal income tax (10-37% depending on bracket), state income tax (0-13.3%), FICA (7.65%), and benefits deductions all reduce take-home. A $60,000 gross salary is closer to $42,000-46,000 net depending on state and 401(k) contributions."}}]}</script>
   <script type="application/ld+json">
@@ -101,9 +101,39 @@
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
 <h2>How this calculator works</h2>
-    <p>Annual = (hourly × hours/week × weeks/year) + (overtime hours × 1.5 × hourly). The 1.5x is the US federal overtime rate; some states (California) require 2x after 12 hours/day.</p>
+    <p>Annual = (hourly × hours/week × weeks/year) + (overtime hours/week × 1.5 × hourly × weeks/year). The 1.5x is the US federal overtime rate; some states (California) require 2x after 12 hours/day.</p>
 
-    <h2>Frequently asked questions</h2>
+    
+<!-- P1DEEP:START -->
+<div class="p1-deep">
+<h2>Worked conversions</h2>
+<p>The page computes annual gross pay as hourly wage × hours per week × weeks worked, then adds overtime at 1.5× the hourly rate for the overtime hours entered. The other pay periods are simple divisions of that annual figure.</p>
+<table class="ref-table">
+<thead><tr><th>Wage / schedule</th><th>Annual</th><th>Monthly (÷12)</th><th>Bi-weekly (÷26)</th><th>Weekly (÷52)</th><th>Daily (÷5 × weeks)</th></tr></thead>
+<tbody>
+<tr><td>$25/h, 40 h, 50 weeks</td><td>$50,000</td><td>$4,166.67</td><td>$1,923.08</td><td>$961.54</td><td>$200.00</td></tr>
+<tr><td>$25/h, 40 h, 52 weeks</td><td>$52,000</td><td>$4,333.33</td><td>$2,000.00</td><td>$1,000.00</td><td>$200.00</td></tr>
+<tr><td>$30/h, 40 h, 50 weeks</td><td>$60,000</td><td>$5,000.00</td><td>$2,307.69</td><td>$1,153.85</td><td>$240.00</td></tr>
+<tr><td>$15/h, 20 h, 50 weeks</td><td>$15,000</td><td>$1,250.00</td><td>$576.92</td><td>$288.46</td><td>$60.00</td></tr>
+<tr><td>$25/h, 40 h + 5 OT h/week, 50 weeks</td><td>$59,375</td><td>$4,947.92</td><td>$2,283.65</td><td>$1,141.83</td><td>$237.50</td></tr>
+</tbody>
+</table>
+<p>The overtime row adds 5 × 1.5 × $25 × 50 = $9,375 to the $50,000 base. The monthly and bi-weekly figures divide the annual total evenly; they do not model months with extra paydays or unpaid days off.</p>
+
+<h2>Why the 50-versus-52-week choice matters</h2>
+<p>A $25/hour, 40-hour job pays $50,000 at 50 weeks and $52,000 at 52 weeks — a 4% difference. Weekly pay rises from $961.54 to $1,000 and monthly pay from $4,166.67 to $4,333.33, but the daily figure stays at exactly $200 because it is calculated as annual pay ÷ (5 × weeks), which simplifies to hourly × hours for a standard day. That daily number is the gross value of one working day, not annual pay ÷ 365 (which would be $136.99).</p>
+<p>The right number of weeks depends on what you are estimating. A salaried employee with paid vacation still receives the full annual salary, so use 52 weeks to check the hourly equivalent. An hourly worker who takes unpaid time off, or a freelancer who works only part of the year, should use the weeks actually paid — 48 to 50 weeks is often closer to reality than 52.</p>
+
+<h2>Overtime, part-time, and what the page assumes</h2>
+<p>The overtime field is labeled hours per week, and the calculation applies that figure to every week worked. For example, 5 overtime hours per week at $25/hour adds $9,375 a year, not $187.50. The model assumes every overtime hour is paid at exactly time-and-a-half and that overtime is regular enough to annualize. It does not handle daily overtime rules, double time, holiday pay, shift differentials, bonuses, commissions, or unpaid breaks.</p>
+<p>Part-time schedules work the same way: enter the actual hours per week and weeks per year. A 20-hour week at $15 for 50 weeks produces $15,000, or $1,250 a month. If your hours change from week to week, run two or three representative schedules and compare the range rather than relying on a single average that may hide seasonal gaps.</p>
+
+<h2>Going from salary back to hourly</h2>
+<p>Divide the annual salary by the hours represented: $60,000 ÷ (40 × 50) = $30.00 per hour, or $60,000 ÷ 2,080 = $28.85 per hour if the salary covers 52 paid weeks at 40 hours. The difference is not a rounding issue; it reflects whether paid leave is included in the paid hours.</p>
+<p>For a rough gross-to-net target, divide the desired take-home by one minus your expected total deduction rate. Wanting $50,000 net after an illustrative 20% for taxes and deductions implies about $62,500 gross, or $31.25 per hour on a 2,000-hour schedule. That is a planning shortcut, not a tax calculation — actual withholding depends on filing status, state, benefits, and retirement contributions. When comparing a salaried offer with an hourly contract, also account for paid leave, health insurance, retirement matching, and the employer share of payroll taxes, since the same gross number can represent very different total compensation.</p>
+</div>
+<!-- P1DEEP:END -->
+<h2>Frequently asked questions</h2>
     <h3>What counts as overtime in the US?</h3>    <p>Federal law (FLSA) requires time-and-a-half (1.5x) for hours over 40 in a workweek, for non-exempt employees. Salaried employees earning above $684/week ($35,568/year) are usually exempt from overtime. Some states like California add daily overtime (over 8 hours/day) and double-time (over 12 hours/day).</p>
     <h3>Why use 50 weeks and not 52?</h3>    <p>Most full-time US jobs give 10-15 days of paid vacation plus holidays. If those are unpaid time off — or you are a freelancer / gig worker — your actual work weeks are 48-50 per year, not 52. Using 50 weeks gives a more realistic number for a typical worker.</p>
     <h3>Does this calculator account for taxes?</h3>    <p>No — this is gross pay only. Federal income tax (10-37% depending on bracket), state income tax (0-13.3%), FICA (7.65%), and benefits deductions all reduce take-home. A $60,000 gross salary is closer to $42,000-46,000 net depending on state and 401(k) contributions.</p>
@@ -173,7 +203,7 @@
 <script src="/js/site-core.js?v=1fe2d83d" defer></script>
   <script src="/js/site-enhance.js?v=65faf024" defer></script>
   <script src="/js/site-meters.js?v=3b464033" defer></script>
-<script>!function(){function e(e){return e.toLocaleString("en-US",{style:"currency",currency:"USD"})}function t(){var t=parseFloat(document.getElementById("hourly").value)||0,n=parseFloat(document.getElementById("hours").value)||40,l=parseFloat(document.getElementById("weeks").value)||50,d=t*n*l+1.5*(parseFloat(document.getElementById("overtime").value)||0)*t,o=d/12,m=d/26,u=d/52,c=d/(5*l);document.getElementById("annualVal").textContent=e(d),document.getElementById("monthlyVal").textContent=e(o),document.getElementById("weeklyVal").textContent=e(u),document.getElementById("dailyVal").textContent=e(c),document.getElementById("biweeklyVal").textContent=e(m),document.getElementById("result").classList.add("show")}document.getElementById("calcBtn").addEventListener("click",t),document.getElementById("resetBtn").addEventListener("click",function(){document.getElementById("hourly").value="25",document.getElementById("hours").value="40",document.getElementById("weeks").value="50",document.getElementById("overtime").value="0",t()}),t(),!function(c,f){c=c||document;["input","change"].forEach(function(v){c.addEventListener(v,function(e){if(e.target&&e.target.matches&&e.target.matches("input,select,textarea"))f()})})}(document.getElementById("calc-card"),t)}();
+<script>!function(){function e(e){return e.toLocaleString("en-US",{style:"currency",currency:"USD"})}function t(){var t=parseFloat(document.getElementById("hourly").value)||0,n=parseFloat(document.getElementById("hours").value)||40,l=parseFloat(document.getElementById("weeks").value)||50,d=t*n*l+1.5*(parseFloat(document.getElementById("overtime").value)||0)*t*l,o=d/12,m=d/26,u=d/52,c=d/(5*l);document.getElementById("annualVal").textContent=e(d),document.getElementById("monthlyVal").textContent=e(o),document.getElementById("weeklyVal").textContent=e(u),document.getElementById("dailyVal").textContent=e(c),document.getElementById("biweeklyVal").textContent=e(m),document.getElementById("result").classList.add("show")}document.getElementById("calcBtn").addEventListener("click",t),document.getElementById("resetBtn").addEventListener("click",function(){document.getElementById("hourly").value="25",document.getElementById("hours").value="40",document.getElementById("weeks").value="50",document.getElementById("overtime").value="0",t()}),t(),!function(c,f){c=c||document;["input","change"].forEach(function(v){c.addEventListener(v,function(e){if(e.target&&e.target.matches&&e.target.matches("input,select,textarea"))f()})})}(document.getElementById("calc-card"),t)}();
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>

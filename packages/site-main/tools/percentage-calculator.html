@@ -7,7 +7,7 @@
   <meta name="description" content="Calculate percentages, percentage change, and find the original number. Includes formula explanations, percentage point vs percent difference guide, and tip…">
   <link rel="canonical" href="https://mquickcalc.com/tools/percentage-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=38e4ad9b">
+  <link rel="stylesheet" href="/css/site.css?v=958f302e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator","url":"https://mquickcalc.com/tools/percentage-calculator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate percentages, percentage change, and find the original number. Includes formula explanations, percentage point vs percent difference guide, and tip calculation examples.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-08"}</script>
 <meta property="og:title" content="Percentage Calculator — Free Tool | mQuickCalc">
 <meta property="og:description" content="Calculate percentages, percentage change, and find the original number. Includes formula explanations, percentage point vs percent difference guide, and tip calculation examples.">
@@ -90,7 +90,58 @@
     <p>Percentage calculations appear everywhere in daily life. Shoppers use them to figure out sale prices: a 30% discount on a $80 item saves $24, bringing the price to $56. Diners calculate tips — 20% of a $47.50 bill is $9.50, giving a total of $57. Workers understand pay raises as percentages — a 5% raise on a $55,000 salary is $2,750. Investors track returns as percentages: a $1,000 investment that grows to $1,230 represents a 23% gain.</p>
     <p>In business, percentage calculations drive margin analysis, markup pricing, year-over-year growth comparisons, and conversion rate optimization. A retailer might say conversion rate improved from 2.4% to 3.1% — that 0.7 percentage point gain represents nearly a 30% relative improvement in the effectiveness of their website. Understanding both the absolute and relative interpretation is key to making accurate business decisions.</p>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    
+<!-- P1DEEP:START -->
+<div class="p1-deep">
+<h2>Worked percentage problems, checked</h2>
+<p>Every answer this page produces is one rearrangement of <strong>part = whole × rate ÷ 100</strong>. The table below covers each of the four modes with values you can check by hand; if your result disagrees with one of these rows, the inputs or the mode are usually the cause.</p>
+<table class="ref-table">
+<thead><tr><th>Question</th><th>Mode</th><th>X</th><th>Y</th><th>Result</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>What is 15% of 80?</td><td>Find X% of Y</td><td>15</td><td>80</td><td>12</td><td>12 ÷ 80 = 15%</td></tr>
+<tr><td>What is 7.5% of 240?</td><td>Find X% of Y</td><td>7.5</td><td>240</td><td>18</td><td>18 ÷ 240 = 7.5%</td></tr>
+<tr><td>30 is what percent of 45?</td><td>X is what % of Y</td><td>30</td><td>45</td><td>66.67%</td><td>45 × 0.6667 = 30</td></tr>
+<tr><td>50 is 25% of what number?</td><td>X is Y% of what</td><td>50</td><td>25</td><td>200</td><td>200 × 0.25 = 50</td></tr>
+<tr><td>What is the change from 80 to 100?</td><td>% change from X to Y</td><td>80</td><td>100</td><td>+25%</td><td>80 × 1.25 = 100</td></tr>
+<tr><td>What is the change from 100 to 80?</td><td>% change from X to Y</td><td>100</td><td>80</td><td>−20%</td><td>100 × 0.80 = 80</td></tr>
+</tbody>
+</table>
+<p>Notice that the default inputs are 25 and 200. Left in the "% change" mode, those two numbers give 700%, because 200 is eight times 25 — not a wrong answer, just a different question from the one you meant to ask. Read the mode label before reading the result.</p>
+
+<h2>Why a 20% drop does not undo a 20% rise</h2>
+<p>Percent changes are always calculated against the starting value, so they do not cancel symmetrically. Start with 100: a 20% rise takes it to 120; a 20% fall from 120 takes it to 96, not back to 100. Recovering from 80 to 100 requires a 25% increase, because the second change is measured against 80 rather than 100.</p>
+<ul>
+<li><strong>Two discounts stack multiplicatively.</strong> 20% off followed by an extra 25% off leaves 0.8 × 0.75 = 0.60 of the original price — a 40% total discount, not 45%. A 30% discount followed by 10% off leaves 63%, a 37% total reduction.</li>
+<li><strong>"Half off, then half off again" is 75% off, not free.</strong> 0.5 × 0.5 = 0.25 of the original price remains.</li>
+<li><strong>A X% rise and a X% fall always end below the start</strong> for any X greater than zero, because (1 + X/100)(1 − X/100) = 1 − (X/100)².</li>
+</ul>
+
+<h2>Percentage points versus percent</h2>
+<p>A percentage point is an absolute difference between two percentages; a percent change is a relative difference. The same movement can sound small or large depending on which one is used:</p>
+<table class="ref-table">
+<thead><tr><th>Change</th><th>Percentage points</th><th>Relative change</th></tr></thead>
+<tbody>
+<tr><td>Interest rate 5% → 7%</td><td>+2 points</td><td>+40%</td></tr>
+<tr><td>Rate 18% → 21%</td><td>+3 points</td><td>+16.67%</td></tr>
+<tr><td>Conversion 2.4% → 3.1%</td><td>+0.7 points</td><td>+29.17%</td></tr>
+</tbody>
+</table>
+<p>For the 2.4% to 3.1% example, the tool's "% change" mode returns 29.17% because it divides the 0.7-point gain by the starting 2.4%. Both statements are true; "0.7 points" describes the gap, while "29.17%" describes how fast the rate grew relative to where it started.</p>
+
+<h2>Markup, margin, and mixed bases</h2>
+<p>Two percentages of different bases cannot simply be added. If a $60 item is marked up 66.67% to $100, the margin is 40%: margin = markup ÷ (1 + markup) when both are written as decimals. A 25% markup on an $80 cost gives a $100 price but only a 20% margin, because the markup is calculated on cost while the margin is calculated on price.</p>
+<p>The same base problem appears when averaging groups. Combining 10% of 200 (which is 20) with 20% of 300 (which is 60) gives 80 out of 500 — 16%, not the 15% you get by averaging 10% and 20%. Always weight by the size of each group.</p>
+
+<h2>Reading the result and edge cases</h2>
+<ul>
+<li><strong>Enter whole percent values.</strong> Type 20 for 20%, not 0.2. Entering 0.2 computes 0.2%, which is 100 times smaller.</li>
+<li><strong>Zero denominators are guarded.</strong> "X is what % of Y" with Y = 0, and "X is Y% of what" with Y = 0, return 0 instead of an error. Mathematically those divisions are undefined rather than zero.</li>
+<li><strong>Change from zero also returns 0.</strong> With X = 0, the change mode shows 0% because it cannot divide by zero; a jump from 0 to 50 has no finite percentage increase.</li>
+<li><strong>Display precision.</strong> Whole-number results show without decimals; other results are rounded to two decimal places. The underlying arithmetic uses standard floating point, so a value like 66.666… is displayed as 66.67%.</li>
+</ul>
+</div>
+<!-- P1DEEP:END -->
+<h2>Frequently asked questions</h2><div class="faq-list">
     <h3>How do I calculate a percentage of a number?</h3>
     <p>To find X% of Y, multiply Y by X and divide by 100. For example, 15% of 80 = (80 × 15) ÷ 100 = 1,200 ÷ 100 = 12. In decimal form, this is simply 80 × 0.15 = 12. The same logic works in reverse: to express one number as a percentage of another, divide the first by the second and multiply by 100. So 30 out of 45 is (30 ÷ 45) × 100 = 66.67%.</p>
     <h3>What is the difference between percentage and percentage point?</h3>

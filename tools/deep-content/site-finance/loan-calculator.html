@@ -1,0 +1,29 @@
+<h2>Worked loan examples</h2>
+<p>All of these use the fixed-rate amortizing formula the page implements: payment = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), with r as the annual rate divided by 12 and n as months. Totals are rounded to cents for this table; the calculator rounds only at display.</p>
+<table class="ref-table">
+<thead><tr><th>Loan</th><th>Rate</th><th>Term</th><th>Monthly payment</th><th>Total paid</th><th>Total interest</th></tr></thead>
+<tbody>
+<tr><td>$25,000</td><td>7%</td><td>3 years</td><td>$771.93</td><td>$27,789.39</td><td>$2,789.39</td></tr>
+<tr><td>$25,000</td><td>7%</td><td>5 years</td><td>$495.03</td><td>$29,701.80</td><td>$4,701.80</td></tr>
+<tr><td>$25,000</td><td>7%</td><td>7 years</td><td>$377.32</td><td>$31,694.63</td><td>$6,694.63</td></tr>
+<tr><td>$25,000</td><td>13%</td><td>5 years</td><td>$568.83</td><td>$34,129.61</td><td>$9,129.61</td></tr>
+<tr><td>$30,000</td><td>8%</td><td>6 years</td><td>$526.00</td><td>$37,871.80</td><td>$7,871.80</td></tr>
+<tr><td>$20,000</td><td>5%</td><td>4 years</td><td>$460.59</td><td>$22,108.12</td><td>$2,108.12</td></tr>
+</tbody>
+</table>
+<p>Two relationships are worth memorizing. First, total interest = monthly payment × number of payments − principal. Second, the monthly payment depends on the rate and term but not on your income; a lower payment usually means a longer term and more total interest, not a cheaper loan.</p>
+
+<h2>Where the first payment goes</h2>
+<p>Interest is charged on the remaining balance each month, not on the original amount. On the $25,000 loan at 7%, the first month's interest is $25,000 × 0.07 ÷ 12 = $145.83. The $495.03 payment therefore reduces principal by $349.20, leaving $24,650.80. At 13%, the first interest charge is $270.83 and only $297.99 of the $568.83 payment goes to principal.</p>
+<p>Because the interest portion shrinks as the balance falls, principal repayment accelerates over time. On the $25,000 7% five-year loan, after 30 of the 60 payments the balance is still $13,587.81 — more than half the money is still owed at the halfway point in time, and only $11,412.19 of principal has been repaid. This is normal amortization, not a sign of a mistake.</p>
+
+<h2>Term and rate trade-offs in numbers</h2>
+<ul>
+<li><strong>Shorter term:</strong> moving the $25,000 loan from 5 years to 3 years raises the payment from $495.03 to $771.93 (55.9% more) while cutting total interest from $4,701.80 to $2,789.39 (40.7% less).</li>
+<li><strong>Higher rate:</strong> the same $25,000 over 5 years at 13% costs $73.80 more per month than at 7% and $4,427.81 more in total interest. A six-point rate difference nearly doubles the interest bill over five years.</li>
+<li><strong>Longer term:</strong> stretching to 7 years lowers the payment to $377.32 but raises total interest to $6,694.63, which is $1,992.83 more than the 5-year option.</li>
+</ul>
+
+<h2>Reading offers: rate versus APR</h2>
+<p>The interest rate is the cost of the borrowed principal; the APR also folds in most lender fees and is the better number for comparing offers with different fee structures. This calculator takes a single rate and does not include origination fees, late charges, prepayment penalties, or taxes and insurance. A loan with a lower rate but a large origination fee can still cost more than a slightly higher-rate loan with no fees.</p>
+<p>The formula also assumes a fixed rate and on-time payments for the whole term. Variable-rate loans can change your payment, and missing payments changes the amortization entirely. The page treats a 0% rate as an interest-free equal-payment loan (principal divided by months), so its output is exact only when the rate stays fixed and no fees are added.</p>

@@ -7,7 +7,7 @@
   <meta name="description" content="Calculate your target heart rate for different exercise intensities. Enter your age and optional resting heart rate to find ideal cardio workout zones.">
   <link rel="canonical" href="https://health.mquickcalc.com/tools/target-heart-rate-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=38e4ad9b">
+  <link rel="stylesheet" href="/css/site.css?v=958f302e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Target Heart Rate Calculator","url":"https://health.mquickcalc.com/tools/target-heart-rate-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find your target heart rate zones for cardio and strength training.","author":{"@type":"Person","@id":"https://health.mquickcalc.com/#person","name":"Jim","url":"https://health.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://health.mquickcalc.com/#organization","name":"mQuickCalc Health","url":"https://health.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://health.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-08"}</script>
 <meta property="og:title" content="Target Heart Rate Calculator —Free Tool | mQuickCalc Health">
 <meta property="og:description" content="Calculate your target heart rate for different exercise intensities. Enter your age and optional resting heart rate to find ideal cardio workout zones">
@@ -76,8 +76,45 @@
 </div>
     
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How target heart rates are set</h2><p>Simple percentage of max HR: 220 − age or 208 − 0.7×age. Zones: Light 50-60%, Moderate 60-70%, Vigorous 70-85%, Max 85-100%. Moderate (60-70%) is sustainable and effective for cardiovascular health.</p>
-    <h2>Frequently asked questions</h2>
+<h2>How target heart rates are set</h2><p>Maximum heart rate is estimated with one of three formulas — 220 − age, 208 − 0.7 × age, or 211 − 0.64 × age — and split into five zones: Warm-up 50–60%, Fat burn 60–70%, Cardio 70–80%, Peak 80–90%, and Maximum 90–100%. If you enter a resting heart rate, the page uses the Karvonen method: resting HR + (max HR − resting HR) × zone percentage.</p>
+    
+<!-- P1DEEP:START -->
+<div class="p1-deep">
+<h2>The three maximum-heart-rate formulas</h2>
+<p>The page offers three ways to estimate maximum heart rate. It rounds the second and third results to whole beats per minute, which is why some values differ by a beat from a quick mental calculation:</p>
+<table class="ref-table">
+<thead><tr><th>Age</th><th>220 − age</th><th>208 − 0.7 × age</th><th>211 − 0.64 × age</th></tr></thead>
+<tbody>
+<tr><td>20</td><td>200</td><td>194</td><td>198</td></tr>
+<tr><td>30</td><td>190</td><td>187</td><td>192</td></tr>
+<tr><td>40</td><td>180</td><td>180</td><td>185</td></tr>
+<tr><td>50</td><td>170</td><td>173</td><td>179</td></tr>
+<tr><td>60</td><td>160</td><td>166</td><td>173</td></tr>
+<tr><td>70</td><td>150</td><td>159</td><td>166</td></tr>
+</tbody>
+</table>
+<p>At age 20 the three formulas span eight beats per minute (194 to 200); by age 70 they span sixteen (150 to 166). The tool labels the 211 − 0.64 × age option as the female formula. Whichever you choose, remember that these are population estimates: actual maximum heart rate varies from person to person by roughly 10–12 beats per minute, so the formula choice is not a measurement.</p>
+
+<h2>A worked zone table for a 30-year-old</h2>
+<p>With the standard 220 − age formula, a 30-year-old has an estimated maximum of 190 bpm. Without a resting heart rate, each zone is simply a percentage of that maximum. With a resting heart rate of 60 bpm, the page switches to the Karvonen method, where target = resting HR + (maximum − resting HR) × zone percentage:</p>
+<table class="ref-table">
+<thead><tr><th>Zone</th><th>Percentage</th><th>% of max only</th><th>Karvonen, resting HR 60</th></tr></thead>
+<tbody>
+<tr><td>Warm-up</td><td>50–60%</td><td>95–114 bpm</td><td>125–138 bpm</td></tr>
+<tr><td>Fat burn</td><td>60–70%</td><td>114–133 bpm</td><td>138–151 bpm</td></tr>
+<tr><td>Cardio</td><td>70–80%</td><td>133–152 bpm</td><td>151–164 bpm</td></tr>
+<tr><td>Peak</td><td>80–90%</td><td>152–171 bpm</td><td>164–177 bpm</td></tr>
+<tr><td>Maximum</td><td>90–100%</td><td>171–190 bpm</td><td>177–190 bpm</td></tr>
+</tbody>
+</table>
+<p>Adding a resting heart rate shifts the lower zones upward because Karvonen measures the fraction of heart-rate reserve rather than a flat percentage of maximum. In this example the fat-burn band moves from 114–133 to 138–151, while the top of the maximum zone always equals the estimated maximum. Adjacent zones share a boundary number such as 114 because each endpoint is rounded independently to the nearest beat.</p>
+
+<h2>How to use zones without over-trusting them</h2>
+<p>Zones are a planning heuristic, not a lab test. Heart rate lags behind effort — it takes a minute or two to climb after you start a hard interval and can stay elevated afterward — and wrist sensors can lock onto your cadence instead of your pulse during fast arm movement. Use the talk test or perceived effort as a cross-check: if you cannot speak in short sentences, you are working harder than a conversational aerobic zone regardless of what the watch says.</p>
+<p>Measure resting heart rate first thing in the morning, before caffeine or exercise, over several days and use the average. Re-check your estimated maximum as you age, and remember that the formula does not know your fitness, medications, or medical history. Beta blockers and some other heart-rate-lowering medicines, pacemakers, pregnancy, and heart conditions can all change how heart rate responds to exercise. If any of those apply, or if you have symptoms such as chest pain, unusual breathlessness, or dizziness during activity, stop and seek qualified clinical advice rather than pushing into a higher zone.</p>
+</div>
+<!-- P1DEEP:END -->
+<h2>Frequently asked questions</h2>
 <div class="faq-list">
 <h3>What is target heart rate training?</h3>
 <p>Target heart rate training means exercising within specific heart rate zones to produce a particular training effect. Each zone corresponds to a percentage range of your maximum heart rate and produces distinct physiological adaptations. The warm-up zone (50–60% max) improves blood flow and prepares the body for exercise. The fat burn zone (60–70%) trains your body to use fat as fuel efficiently — popular for weight loss but actually burns relatively few total calories. The cardio zone (70–80%) improves cardiovascular efficiency and is the primary zone for building aerobic endurance. The peak zone (80–90%) develops speed and power but cannot be sustained for long periods. The maximum zone (90–100%) is used only in short bursts by advanced athletes for high-intensity interval training.</p>
@@ -104,7 +141,10 @@
     </div>
 <p class="upd">Last updated <time datetime="2026-09-08">September 8, 2026</time></p>    <p class="note" style="margin-top:22px;">For general wellness information only, not medical advice — see our <a href="/disclaimer">disclaimer</a>.</p>
 <p class="note"><a href="/">&larr; Back to all tools</a></p>
-</div><!-- P0GROW:START -->
+</div>
+
+
+<!-- P0GROW:START -->
 <section class="eeat-trust" aria-label="About this tool" style="margin:24px 0;padding:15px 17px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--mist,#f7f8fb);font-size:13px;line-height:1.65;color:var(--text-dim)"><strong style="color:var(--ink);font-size:13.5px">Reviewed by a human, not generated and forgotten.</strong><span style="display:block;margin-top:4px">Written and reviewed by <strong>Jim</strong> (Maoming, China) · Last reviewed <time datetime="2026-11-16">2026-11-16</time> · Verified against published formulas before publishing. Figures are estimates, not financial or medical advice — verify against the official source.</span><span style="display:block;margin-top:6px"><a href="/editorial-policy">Editorial policy</a> · <a href="/about">About the operator</a> · <a href="/contact">Report an incorrect result</a> · <a href="/all-tools">All health tools</a></span></section>
 <!-- P0GROW:END -->
 <!-- P1ENGAGE:START -->

@@ -1,0 +1,25 @@
+<h2>Worked conversions</h2>
+<p>The page computes annual gross pay as hourly wage × hours per week × weeks worked, then adds overtime at 1.5× the hourly rate for the overtime hours entered. The other pay periods are simple divisions of that annual figure.</p>
+<table class="ref-table">
+<thead><tr><th>Wage / schedule</th><th>Annual</th><th>Monthly (÷12)</th><th>Bi-weekly (÷26)</th><th>Weekly (÷52)</th><th>Daily (÷5 × weeks)</th></tr></thead>
+<tbody>
+<tr><td>$25/h, 40 h, 50 weeks</td><td>$50,000</td><td>$4,166.67</td><td>$1,923.08</td><td>$961.54</td><td>$200.00</td></tr>
+<tr><td>$25/h, 40 h, 52 weeks</td><td>$52,000</td><td>$4,333.33</td><td>$2,000.00</td><td>$1,000.00</td><td>$200.00</td></tr>
+<tr><td>$30/h, 40 h, 50 weeks</td><td>$60,000</td><td>$5,000.00</td><td>$2,307.69</td><td>$1,153.85</td><td>$240.00</td></tr>
+<tr><td>$15/h, 20 h, 50 weeks</td><td>$15,000</td><td>$1,250.00</td><td>$576.92</td><td>$288.46</td><td>$60.00</td></tr>
+<tr><td>$25/h, 40 h + 5 OT h/week, 50 weeks</td><td>$59,375</td><td>$4,947.92</td><td>$2,283.65</td><td>$1,141.83</td><td>$237.50</td></tr>
+</tbody>
+</table>
+<p>The overtime row adds 5 × 1.5 × $25 × 50 = $9,375 to the $50,000 base. The monthly and bi-weekly figures divide the annual total evenly; they do not model months with extra paydays or unpaid days off.</p>
+
+<h2>Why the 50-versus-52-week choice matters</h2>
+<p>A $25/hour, 40-hour job pays $50,000 at 50 weeks and $52,000 at 52 weeks — a 4% difference. Weekly pay rises from $961.54 to $1,000 and monthly pay from $4,166.67 to $4,333.33, but the daily figure stays at exactly $200 because it is calculated as annual pay ÷ (5 × weeks), which simplifies to hourly × hours for a standard day. That daily number is the gross value of one working day, not annual pay ÷ 365 (which would be $136.99).</p>
+<p>The right number of weeks depends on what you are estimating. A salaried employee with paid vacation still receives the full annual salary, so use 52 weeks to check the hourly equivalent. An hourly worker who takes unpaid time off, or a freelancer who works only part of the year, should use the weeks actually paid — 48 to 50 weeks is often closer to reality than 52.</p>
+
+<h2>Overtime, part-time, and what the page assumes</h2>
+<p>The overtime field is labeled hours per week, and the calculation applies that figure to every week worked. For example, 5 overtime hours per week at $25/hour adds $9,375 a year, not $187.50. The model assumes every overtime hour is paid at exactly time-and-a-half and that overtime is regular enough to annualize. It does not handle daily overtime rules, double time, holiday pay, shift differentials, bonuses, commissions, or unpaid breaks.</p>
+<p>Part-time schedules work the same way: enter the actual hours per week and weeks per year. A 20-hour week at $15 for 50 weeks produces $15,000, or $1,250 a month. If your hours change from week to week, run two or three representative schedules and compare the range rather than relying on a single average that may hide seasonal gaps.</p>
+
+<h2>Going from salary back to hourly</h2>
+<p>Divide the annual salary by the hours represented: $60,000 ÷ (40 × 50) = $30.00 per hour, or $60,000 ÷ 2,080 = $28.85 per hour if the salary covers 52 paid weeks at 40 hours. The difference is not a rounding issue; it reflects whether paid leave is included in the paid hours.</p>
+<p>For a rough gross-to-net target, divide the desired take-home by one minus your expected total deduction rate. Wanting $50,000 net after an illustrative 20% for taxes and deductions implies about $62,500 gross, or $31.25 per hour on a 2,000-hour schedule. That is a planning shortcut, not a tax calculation — actual withholding depends on filing status, state, benefits, and retirement contributions. When comparing a salaried offer with an hourly contract, also account for paid leave, health insurance, retirement matching, and the employer share of payroll taxes, since the same gross number can represent very different total compensation.</p>

@@ -396,6 +396,19 @@ function injectP1Engagement(sitePkg) {
   }
 }
 
+function injectP1DeepContent(sitePkg) {
+  const script = path.join(__dirname, 'p1-deep-content.mjs');
+  if (!exists(script)) return 0;
+  try {
+    const out = execFileSync(process.execPath, [script, sitePkg], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    process.stdout.write(out);
+    return 1;
+  } catch (e) {
+    console.error('   ⚠️ P1 deep-content injection failed:', e.message);
+    return 0;
+  }
+}
+
 // === Main ===
 const targetArg = process.argv[2];const sites = targetArg
   ? SITES.filter(s => s.pkg === targetArg)
@@ -424,6 +437,7 @@ for (const site of sites) {
   const brands = injectBrandMatrix(siteDir);
   const p0 = injectP0Growth(site.pkg);
   const p1 = injectP1Engagement(site.pkg);
+  const p1deep = injectP1DeepContent(site.pkg);
   const p1author = injectAuthor(site.pkg);
   const verified = site.pkg === 'site-finance' ? injectVerification(siteDir) : 0;
   const llms = genLlmstxt();
@@ -432,7 +446,7 @@ for (const site of sites) {
   // /css/* 是 max-age=31536000 immutable —— 样式更新一年内不会生效（2026-12-08 线上实测）。
   const busted = cacheBustSite(siteDir);
   const r = reportSite(site);
-  console.log(`   ✅ ${site.pkg.padEnd(15)} ${r.files} 文件, ${(r.bytes/1024).toFixed(1)} KB  ${replaced ? `(replaced ${replaced} site.js refs)` : ''}  (ui-fix ${uifix} html)  (cache-busted ${busted} html)  (ad-slots ${ads}) (brand-matrix ${brands})  (p0-growth ${p0})  (p1-engage ${p1})  (p1-author ${p1author})  (verify-panels ${verified})  (llms.txt ×${llms})  → deploy: wrangler pages deploy packages/${site.pkg} --project-name=${site.cfProject}`);
+  console.log(`   ✅ ${site.pkg.padEnd(15)} ${r.files} 文件, ${(r.bytes/1024).toFixed(1)} KB  ${replaced ? `(replaced ${replaced} site.js refs)` : ''}  (ui-fix ${uifix} html)  (cache-busted ${busted} html)  (ad-slots ${ads}) (brand-matrix ${brands})  (p0-growth ${p0})  (p1-engage ${p1})  (p1-deep ${p1deep})  (p1-author ${p1author})  (verify-panels ${verified})  (llms.txt ×${llms})  → deploy: wrangler pages deploy packages/${site.pkg} --project-name=${site.cfProject}`);
 }
 
 // After build: regenerate sitemap.xml with real lastmod from git history

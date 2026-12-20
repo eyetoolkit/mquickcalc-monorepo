@@ -1,0 +1,40 @@
+<h2>How the three scales are defined</h2>
+<p>Celsius and Kelvin share the same step size; they differ only in where zero sits. The kelvin is the SI base unit and, since the 2019 redefinition, is fixed by the Boltzmann constant (1.380649×10⁻²³ J/K) rather than by a physical prototype. Water's triple point is at 273.16 K and absolute zero at 0 K, which is −273.15 °C and −459.67 °F. Celsius is therefore defined as K − 273.15, and the freezing point of water at standard atmospheric pressure (101.325 kPa) sits at 0.00 °C by convention, not by definition.</p>
+<p>Fahrenheit is the odd one out: it shares neither the zero nor the step. Its ice point is 32 °F and its boiling point 212 °F, 180 degrees apart for the same 100 °C interval, so the size of one Fahrenheit degree is exactly 5/9 of a Celsius degree. That is the source of the 9/5 factor and the 32 offset — the two constants are not arbitrary but come from those two fixed points. Every formula on this page is a rearrangement of that one relation.</p>
+<p>Rankine, the absolute scale built on Fahrenheit steps (0 °R = absolute zero, 1 °R = 1 °F), is not offered here; if you need it, convert to Kelvin first and multiply by 9/5.</p>
+
+<h2>Worked conversions to check any formula</h2>
+<p>If a conversion looks off, compare it with these values — they are exact enough to expose a reversed offset or a missing 32:</p>
+<table class="ref-table">
+<thead><tr><th>Situation</th><th>°C</th><th>°F</th><th>K</th></tr></thead>
+<tbody>
+<tr><td>Absolute zero</td><td>−273.15</td><td>−459.67</td><td>0</td></tr>
+<tr><td>Water freezes (1 atm)</td><td>0</td><td>32</td><td>273.15</td></tr>
+<tr><td>Comfortable room</td><td>20</td><td>68</td><td>293.15</td></tr>
+<tr><td>Body temperature (conventional)</td><td>37</td><td>98.6</td><td>310.15</td></tr>
+<tr><td>Water boils (1 atm)</td><td>100</td><td>212</td><td>373.15</td></tr>
+<tr><td>Scales cross</td><td>−40</td><td>−40</td><td>233.15</td></tr>
+</tbody>
+</table>
+<p>−40 is the single crossing point and the fastest sanity check there is: if a formula turns −40 into anything other than −40, it is wrong. The 37 °C / 98.6 °F pair is the other useful one, though 98.6 °F is a rounded average; a healthy oral temperature ranges roughly from 97 °F to 99 °F (36.1–37.2 °C), which is why fever thresholds are usually stated as 100.4 °F (38.0 °C) rather than "two degrees above normal".</p>
+
+<h2>Oven temperatures and gas marks</h2>
+<p>American recipes use Fahrenheit, most other countries use Celsius, and older British recipes use gas marks. They line up like this:</p>
+<table class="ref-table">
+<thead><tr><th>Gas mark</th><th>°F</th><th>°C (rounded)</th></tr></thead>
+<tbody>
+<tr><td>Gas 1</td><td>275</td><td>135</td></tr>
+<tr><td>Gas 4</td><td>350</td><td>177</td></tr>
+<tr><td>Gas 6</td><td>400</td><td>204</td></tr>
+<tr><td>Gas 9</td><td>475</td><td>246</td></tr>
+</tbody>
+</table>
+<p>Oven thermostats are inaccurate by ±10–15 °C in either direction in many home ovens, so converting a recipe to the nearest degree implies far more precision than the appliance delivers. When it matters — baking, custards, bread — trust the recipe's own scale and use an oven thermometer rather than the dial.</p>
+
+<h2>Differences are not temperatures</h2>
+<p>A temperature <em>difference</em> converts without the 32 offset: a change of 1 °C equals a change of 1.8 °F and a change of 1 K. The +32 exists only to move the origin, so adding it to a difference is a classic error in physics and engineering work. Two examples show why:</p>
+<ul>
+<li>Going from 10 °C to 20 °C is a rise of 10 °C, which is an 18 °F rise (50 °F → 68 °F), not the 18 °F that is 68 − 50 minus 32.</li>
+<li>Heat calculations use ΔT: heating 1 kg of water (specific heat 4.186 J/g·K) by 10 K takes 41,860 J. Plugging in an absolute temperature instead of a difference, or converting a difference as if it were absolute, gives answers that are off by orders of magnitude.</li>
+</ul>
+<p>Conversely, when a formula asks for an absolute temperature, Kelvin is the safe choice: gas laws, sound speed and radiative heat transfer all assume absolute zero, and Celsius values in those formulas produce negative pressures or negative fluxes. This converter reports values to eight significant digits and at most six decimal places, which preserves any meaningful measurement precision; a value such as 293.15 K should not be read as ten times more accurate than the 0.1 °C it came from.</p>

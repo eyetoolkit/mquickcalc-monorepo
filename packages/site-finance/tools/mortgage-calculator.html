@@ -7,7 +7,7 @@
 <meta name="description" content="Free mortgage calculator: monthly payment, total interest, total cost, and full amortization schedule.">
 <link rel="canonical" href="https://finance.mquickcalc.com/tools/mortgage-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/css/site.css?v=38e4ad9b">
+<link rel="stylesheet" href="/css/site.css?v=958f302e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Calculator","url":"https://finance.mquickcalc.com/tools/mortgage-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free mortgage calculator: monthly payment, total interest, total cost, and full amortization schedule.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-08"}</script>
 <meta property="og:title" content="Mortgage Calculator — Monthly Payment & Amortization Schedule">
 <meta property="og:description" content="Calculate your monthly mortgage payment and see the full amortization schedule.">
@@ -203,7 +203,55 @@
       <p>On the default loan that is 360,000 of principal plus 480,583 of interest, for 840,583 before tax and insurance. The interest alone is more than the amount borrowed, which is normal for a 30-year loan at this rate and is the single most important number to look at when comparing terms.</p>
       <p>The term comparison is stark. The same 360,000 at 6.75 percent over 15 years gives a payment of 3,186, which is 851 a month more, but total interest of 213,421 instead of 480,583, a saving of 267,162. If you can afford the higher payment, the shorter term is the largest single lever available on this page.</p>
     </div>
-    <h2>Frequently asked questions</h2>
+    
+<!-- P1DEEP:START -->
+<div class="p1-deep">
+<h2>Worked examples: one house, four down payments</h2>
+<p>These figures use the calculator's own fixed-rate formula on a $450,000 home at 6.75% over 30 years. Property tax and insurance are left empty, so the monthly payment column is principal and interest only. Values are rounded to the nearest dollar as the page displays them.</p>
+<table class="ref-table">
+<thead><tr><th>Down payment</th><th>Loan amount</th><th>Monthly P&amp;I</th><th>Total interest</th><th>20% equity date</th></tr></thead>
+<tbody>
+<tr><td>0% ($0)</td><td>$450,000</td><td>$2,919</td><td>$600,729</td><td>Year 13, Jun</td></tr>
+<tr><td>5% ($22,500)</td><td>$427,500</td><td>$2,773</td><td>$570,692</td><td>Year 11, Jul</td></tr>
+<tr><td>10% ($45,000)</td><td>$405,000</td><td>$2,627</td><td>$540,656</td><td>Year 9, Feb</td></tr>
+<tr><td>20% ($90,000)</td><td>$360,000</td><td>$2,335</td><td>$480,583</td><td>Year 1, Jan</td></tr>
+</tbody>
+</table>
+<p>Moving from 10% down to 20% down raises the cash needed by $45,000 but cuts the monthly payment by $292 and lifetime interest by $60,073 on this rate and term. The first-month interest is always the same for a given loan amount and rate, regardless of term: $405,000 × 0.0675 ÷ 12 = $2,278.13.</p>
+
+<h2>Rate and term sensitivity</h2>
+<p>A loan of $360,000 (the 20%-down case above) shows how much the rate matters over 30 years:</p>
+<table class="ref-table">
+<thead><tr><th>Annual rate</th><th>Monthly P&amp;I</th><th>Total interest</th></tr></thead>
+<tbody>
+<tr><td>5.50%</td><td>$2,044</td><td>$375,855</td></tr>
+<tr><td>6.00%</td><td>$2,158</td><td>$417,017</td></tr>
+<tr><td>6.50%</td><td>$2,275</td><td>$459,160</td></tr>
+<tr><td>6.75%</td><td>$2,335</td><td>$480,583</td></tr>
+<tr><td>7.00%</td><td>$2,395</td><td>$502,232</td></tr>
+</tbody>
+</table>
+<p>Shortening the term cuts interest even at the same rate. On $360,000 at 6.75%, a 15-year loan costs $3,186 per month and $213,421 in total interest, compared with $2,335 and $480,583 over 30 years: $851 more each month in exchange for $267,162 less interest. The calculator lets you switch between 10, 15, 20, and 30 years and shows the trade-off immediately.</p>
+
+<h2>What extra principal payments do</h2>
+<p>The calculator does not have an extra-payment field, but the same monthly-rate arithmetic shows why early principal is powerful. On a $300,000 loan at 6% over 30 years, the scheduled payment is $1,798.65 and total interest is $347,515. The first month's interest is $300,000 × 0.06 ÷ 12 = $1,500, so $1,500 of the $1,799 payment is interest and only $299 goes to principal.</p>
+<table class="ref-table">
+<thead><tr><th>Extra payment per month</th><th>Payoff time</th><th>Total interest</th><th>Interest saved</th></tr></thead>
+<tbody>
+<tr><td>$0</td><td>360 months (30 years)</td><td>$347,515</td><td>—</td></tr>
+<tr><td>$100</td><td>313 months (26 years 1 month)</td><td>$294,168</td><td>$53,347</td></tr>
+<tr><td>$200</td><td>279 months (23 years 3 months)</td><td>$256,341</td><td>$91,174</td></tr>
+<tr><td>$500</td><td>212 months (17 years 8 months)</td><td>$187,220</td><td>$160,295</td></tr>
+</tbody>
+</table>
+<p>These figures assume every extra dollar goes to principal, the rate stays fixed, and no prepayment penalty applies. Check your loan terms before assuming extra payments are allowed or fee-free.</p>
+
+<h2>Taxes, insurance, PMI, and what the numbers leave out</h2>
+<p>If you fill in the optional annual property tax and insurance fields, the headline monthly figure becomes principal and interest plus one-twelfth of those annual costs, while the P&amp;I cell remains separate. The total cost figure adds principal, total interest, property tax × term in years, and insurance × term in years. Your down payment is not part of that total cost, because it was never borrowed.</p>
+<p>The 20% equity date is simply the month the remaining balance first falls to 80% of the original home price. With 20% or more down it is the first month, because the loan starts at or below 80% of the price; with 10% down on this example it is Year 9, February. That date is an informational loan-to-value marker, not an automatic cancellation of private mortgage insurance — lenders apply their own appraisal and cancellation rules. The model also excludes PMI, HOA dues, maintenance, closing costs, and biweekly payment schedules, so treat its output as a comparison tool rather than a complete housing budget.</p>
+</div>
+<!-- P1DEEP:END -->
+<h2>Frequently asked questions</h2>
     <div class="faq-list">
     <h3>How is the monthly payment calculated?</h3>
     <p>With the standard amortising loan formula on the amount borrowed, which is the home price minus your down payment. The monthly rate is the annual rate divided by 100 and then by 12, and the number of periods is the term in years times twelve. If the rate is zero the formula is bypassed and the payment is the loan amount divided by the number of months.</p>

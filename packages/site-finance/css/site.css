@@ -825,3 +825,11 @@ main.page h2{margin-top:var(--space-12)}
 .result:empty::before{content:"\1F9AE  还没有结果";display:block;font-weight:600;font-size:15px;color:var(--ink);text-align:center;padding:22px 0 14px}
 .result:empty::after{content:"填写上方数值，点 Calculate 即可立刻出结果";display:block;font-size:13px;color:var(--muted);text-align:center;padding-bottom:18px}
 @media (prefers-reduced-motion:reduce){.result.show{animation:none}}
+
+/* ---------- P1 deep-content reference tables (2026-12-20) ---------- */
+.p1-deep .ref-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55;margin:12px 0 18px;background:var(--bg)}
+.p1-deep .ref-table th,.p1-deep .ref-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.p1-deep .ref-table thead th{background:var(--bg-soft);font-weight:600;color:var(--ink)}
+.p1-deep .ref-table tbody tr:last-child td{border-bottom:0}
+@media (max-width:640px){.p1-deep .ref-table{display:block;overflow-x:auto;white-space:nowrap;font-size:.85rem}.p1-deep .ref-table th,.p1-deep .ref-table td{padding:6px 8px}}
+

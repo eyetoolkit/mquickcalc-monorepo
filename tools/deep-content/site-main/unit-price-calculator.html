@@ -1,0 +1,28 @@
+<h2>Worked comparisons, including the percentage</h2>
+<p>Unit price is simply price ÷ size, with the same unit label on both products. These rows show the raw division, what the card displays after rounding to cents, and the savings figure the tool reports:</p>
+<table class="ref-table">
+<thead><tr><th>Product A</th><th>Product B</th><th>A per unit</th><th>B per unit</th><th>Cheaper</th><th>Reported saving</th></tr></thead>
+<tbody>
+<tr><td>$3.99 / 12 oz</td><td>$5.29 / 20 oz</td><td>$0.3325</td><td>$0.2645</td><td>B</td><td>$0.07 (20.5%)</td></tr>
+<tr><td>$4.50 / 12 rolls</td><td>$7.20 / 24 rolls</td><td>$0.3750</td><td>$0.3000</td><td>B</td><td>$0.08 (20.0%)</td></tr>
+<tr><td>$6.49 / 18 oz</td><td>$9.99 / 30 oz</td><td>$0.3606</td><td>$0.3330</td><td>B</td><td>$0.03 (7.6%)</td></tr>
+<tr><td>$2.49 / 500 g</td><td>$4.29 / 1,000 g</td><td>$0.00498/g</td><td>$0.00429/g</td><td>B</td><td>13.9% (per-unit dollars round to $0.00)</td></tr>
+</tbody>
+</table>
+
+<h2>How the saving percentage is calculated</h2>
+<p>The calculator divides the difference between the two unit prices by the <em>higher</em> unit price, not the cheaper one. For the default $3.99/12 oz versus $5.29/20 oz: the gap is $0.068 per ounce and the higher unit price is $0.3325, so the saving is 0.068 ÷ 0.3325 = 20.45%, displayed as 20.5%. The result never exceeds 100%.</p>
+<p>That is different from saying product A is more expensive than B. Using B as the base, A costs 0.068 ÷ 0.2645 = 25.7% more per ounce. Both numbers describe the same pair of products: B is 20.5% cheaper than A, and A is 25.7% more expensive than B. Saving percentages are measured against the more expensive option so they answer "how much would I stop paying?"</p>
+
+<h2>Small units and the two-decimal display</h2>
+<p>Per-unit prices are displayed to two decimal places. That works for dollars per ounce or per roll, but not for very small units: at $2.49 per 500 g and $4.29 per 1,000 g, a label of "g" produces $0.00498 and $0.00429, both of which display as $0.00 and a saving of $0.00 — even though the percentage line still correctly shows 13.9%. Switch the unit label to "100 g" and enter 5 and 10 as the sizes; the display becomes $0.50 versus $0.43, a saving of $0.07 (13.9%), which is much easier to read.</p>
+
+<h2>Five traps that make the cheaper option cost more</h2>
+<ul>
+<li><strong>The bigger pack can be pricier.</strong> 12 oz for $3.99 is $0.3325/oz; 20 oz for $6.99 is $0.3495/oz. The smaller pack is 4.9% cheaper per ounce.</li>
+<li><strong>Shrinkflation reverses the result.</strong> If the same $3.99 buys 10 oz instead of 12 oz, the unit price rises from $0.3325 to $0.3990 — a 20.0% increase per ounce, which the calculator would report as the 10 oz pack being 16.7% more expensive than the 12 oz one.</li>
+<li><strong>Multipacks need dividing first.</strong> "2 for $7" is $3.50 each versus $3.80 for a single, a saving of 7.9% per item. Enter 7 as the price and 2 as the size, with the unit label "item".</li>
+<li><strong>Coupons must be applied to the price field.</strong> A $0.50 coupon on a $3.99 item means entering 3.49, not subtracting the coupon from the result afterward.</li>
+<li><strong>The units must match what you are comparing.</strong> Fluid ounces measure volume and ounces measure weight; rolls, washes, and doses are not interchangeable with weight. For concentrates, compare cost per use rather than cost per bottle.</li>
+</ul>
+<p>Finally, unit price is blind to quality, spoilage, storage space, and whether you will actually use the larger quantity before it expires. It tells you which package gives more product per dollar, not which purchase is better for you.</p>
