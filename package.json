@@ -4,5 +4,8 @@
   },
   "scripts": {
     "sync:brand": "node scripts/sync-brand-kit.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
   }
 }

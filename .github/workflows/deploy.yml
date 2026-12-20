@@ -57,6 +57,12 @@ jobs:
       - name: Gate 5 — Asset versioning (all /css/ /js/ refs carry ?v=)
         run: node tools/check-asset-versioning.mjs
 
+      # Gate 6 需要 jsdom（仅测试用 devDependency，构建本身零依赖）。
+      - name: Gate 6 — Embed widgets & share links (jsdom)
+        run: |
+          npm ci --no-audit --no-fund
+          node tools/test-embeds.mjs
+
       - name: Setup Wrangler
         run: npm install -g wrangler@latest
 

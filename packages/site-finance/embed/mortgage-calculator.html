@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mortgage Calculator — embeddable widget | mQuickCalc Finance</title>
+<meta name="description" content="Mortgage Calculator — free embeddable calculator from mQuickCalc Finance. Runs entirely in the visitor's browser.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://finance.mquickcalc.com/tools/mortgage-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/site.css?v=958f302e">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  html,body{margin:0!important;padding:0!important;background:#fff;color:#0f172a}
+  body{padding:12px!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main.ep-page{padding:0!important;max-width:none!important;margin:0!important}
+  .ep-page .page-title{font-size:1.15rem;line-height:1.3;margin:0 0 10px;text-align:left}
+  .ep-page .calc-card{padding:12px;border:1px solid #e5e7eb;border-radius:8px;margin:0}
+  .ep-page .lede,.ep-page .prose,.ep-page .faq-list,.ep-page .ad-slot{display:none!important}
+  .ep-attr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;line-height:1.5;color:#6b7280}
+  .ep-attr a{color:#4f46e5;text-decoration:none}
+  .ep-attr a:hover{text-decoration:underline}
+</style>
+</head>
+<body data-site="embed">
+<main class="page ep-page" id="main-content">
+  <h1 class="page-title">Mortgage Calculator</h1>
+  <div class="calc-card">
+  
+        <div class="row" style="margin-bottom:0">
+          <div>
+            <label class="f-label" for="homePrice">Home price (USD)</label>
+            <input id="homePrice" class="input" type="number" inputmode="decimal" min="1000" step="1000" value="450000">
+          </div>
+          <div>
+            <label class="f-label" for="downPct">Down payment</label>
+            <div style="display:flex;gap:8px">
+              <input id="downPct" class="input" type="number" inputmode="decimal" min="0" max="90" step="0.5" value="20" style="width:100px;flex-shrink:0">
+              <select id="downType" class="input" style="flex:1">
+                <option value="pct">%</option>
+                <option value="usd">USD</option>
+              </select>
+            </div>
+          </div>
+        </div>
+  
+        <div class="row" style="margin-top:16px">
+          <div>
+            <label class="f-label" for="rate">Annual interest rate (%)</label>
+            <input id="rate" class="input" type="number" inputmode="decimal" min="0.1" max="25" step="0.05" value="6.75">
+          </div>
+          <div>
+            <label class="f-label" for="term">Loan term (years)</label>
+            <select id="term" class="input">
+              <option value="30" selected>30 years</option>
+              <option value="20">20 years</option>
+              <option value="15">15 years</option>
+              <option value="10">10 years</option>
+            </select>
+          </div>
+        </div>
+  
+        <div class="row" style="margin-top:16px">
+          <div>
+            <label class="f-label" for="propTax">Annual property tax (USD, optional)</label>
+            <input id="propTax" class="input" type="number" inputmode="decimal" min="0" step="100" placeholder="e.g. 4500">
+          </div>
+          <div>
+            <label class="f-label" for="ins">Annual insurance (USD, optional)</label>
+            <input id="ins" class="input" type="number" inputmode="decimal" min="0" step="100" placeholder="e.g. 1800">
+          </div>
+        </div>
+  
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+          <button id="calcBtn" class="btn">Calculate</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+      </div>
+  <div class="result" id="result">
+        <div style="text-align:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px">
+          <div class="big" id="monthlyVal">—</div>
+          <div class="dim">Estimated monthly payment (P&amp;I)</div>
+        </div>
+  
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+          <div class="cell">
+            <div class="lbl">Principal &amp; Interest</div>
+            <div class="val" id="piVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Property Tax</div>
+            <div class="val" id="taxVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Insurance</div>
+            <div class="val" id="insVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Total Interest</div>
+            <div class="val" id="totalInt">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Total Cost</div>
+            <div class="val" id="totalCost">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">20% Equity Date</div>
+            <div class="val" id="equityDate">—</div>
+          </div>
+        </div>
+  
+        <div style="margin-top:20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="font-size:15px;font-weight:700;margin:0">Amortization Schedule</h3>
+            <button id="toggleSched" class="btn ghost" style="padding:8px 14px;font-size:13px">Show full</button>
+          </div>
+          <div id="schedSummary" style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:13px">
+              <thead>
+                <tr style="background:var(--bg-muted)">
+                  <th style="padding:8px 10px;text-align:left;font-weight:600;color:var(--muted)">Month</th>
+                  <th style="padding:8px 10px;text-align:right;font-weight:600;color:var(--muted)">Payment</th>
+                  <th style="padding:8px 10px;text-align:right;font-weight:600;color:var(--muted)">Principal</th>
+                  <th style="padding:8px 10px;text-align:right;font-weight:600;color:var(--muted)">Interest</th>
+                  <th style="padding:8px 10px;text-align:right;font-weight:600;color:var(--muted)">Balance</th>
+                </tr>
+              </thead>
+              <tbody id="schedBody"></tbody>
+            </table>
+          </div>
+        </div>
+  
+        <div id="fullSched" style="display:none;margin-top:10px;max-height:360px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--radius-md)">
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead style="position:sticky;top:0;background:var(--bg-muted);z-index:1">
+              <tr>
+                <th style="padding:7px 8px;text-align:left;font-weight:600;color:var(--muted)">#</th>
+                <th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Year-Month</th>
+                <th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Payment</th>
+                <th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Principal</th>
+                <th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Interest</th>
+                <th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Balance</th>
+              </tr>
+            </thead>
+            <tbody id="fullBody"></tbody>
+          </table>
+        </div>
+  
+        <p class="dim" style="margin-top:14px;font-size:12px">Property tax and insurance are estimates added to the monthly P&I payment. Actual amounts depend on your location and insurer. Consult a mortgage broker for exact figures.</p>
+      </div>
+  <p class="ep-attr">
+    <a href="https://finance.mquickcalc.com/tools/mortgage-calculator?utm_source=embed&utm_medium=iframe&utm_campaign=mortgage-calculator" target="_blank" rel="noopener">Open the full calculator →</a>
+    <span>Powered by <a href="https://finance.mquickcalc.com/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">mQuickCalc Finance</a></span>
+  </p>
+</main>
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+  function fmt(n){return '$'+Math.round(n).toLocaleString()}
+  function y_fmt(n){return '$'+n.toLocaleString('en',{minimumFractionDigits:0,maximumFractionDigits:0})}
+
+  function compute(){
+    var price=parseFloat($('homePrice').value)||0;
+    var downType=$('downType').value;
+    var downPct=parseFloat($('downPct').value)||0;
+    var down=downType==='pct'? price*downPct/100 : downPct;
+    var rate=parseFloat($('rate').value)||0;
+    var term=parseInt($('term').value,10)||30;
+    var propTax=parseFloat($('propTax').value)||0;
+    var ins=parseFloat($('ins').value)||0;
+
+    var principal=price-down;
+    if(principal<=0)return;
+
+    var monthlyRate=rate/100/12;
+    var n=term*12;
+
+    var pmt=principal*(monthlyRate*Math.pow(1+monthlyRate,n))/(Math.pow(1+monthlyRate,n)-1);
+    if(!isFinite(pmt))pmt=principal/n;
+
+    var totalInt=pmt*n-principal;
+    var totalCost=principal+totalInt;
+    var equity80price=price*0.8;
+
+    var balance=principal;
+    var schedule=[];
+    for(var i=1;i<=n;i++){
+      var interestPayment=balance*monthlyRate;
+      var principalPayment=pmt-interestPayment;
+      balance=Math.max(0,balance-principalPayment);
+      schedule.push({m:i,pmt:pmt,principal:principalPayment,interest:interestPayment,balance:balance});
+    }
+
+    // Find when balance hits 80% of original price (PMI cancel point)
+    var equityMonth=1;
+    for(var j=0;j<schedule.length;j++){
+      if(schedule[j].balance<=equity80price)break;
+      equityMonth=j+2;
+    }
+
+    var year=Math.floor((equityMonth-1)/12)+1;
+    var month=(equityMonth-1)%12+1;
+    var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    $('monthlyVal').textContent=fmt(pmt+(propTax+ins)/12);
+    $('piVal').textContent=fmt(pmt);
+    $('taxVal').textContent=propTax>0? fmt(propTax/12)+'/mo' : '—';
+    $('insVal').textContent=ins>0? fmt(ins/12)+'/mo' : '—';
+    $('totalInt').textContent=y_fmt(totalInt);
+    $('totalCost').textContent=y_fmt(principal+totalInt+propTax*term+ins*term);
+    $('equityDate').textContent=equityMonth<=n? 'Year '+year+', '+months[month-1] : 'N/A';
+
+    // Summary: first year, midpoint, last year
+    var summary=['<tr><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:left">Year 1, Jan</td><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:right">'+fmt(schedule[0].pmt)+'</td><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--ok)">'+fmt(schedule[0].principal)+'</td><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--muted)">'+fmt(schedule[0].interest)+'</td><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-weight:600">'+fmt(schedule[0].balance)+'</td></tr>'];
+    var midIdx=Math.floor(n/2);
+    summary.push('<tr style="background:var(--bg-soft)"><td style="padding:8px 10px;border-bottom:1px solid var(--line)">Year '+(Math.floor(midIdx/12)+1)+', month '+((midIdx%12)+1)+'</td><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:right">'+fmt(schedule[midIdx].pmt)+'</td><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--ok)">'+fmt(schedule[midIdx].principal)+'</td><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--muted)">'+fmt(schedule[midIdx].interest)+'</td><td style="padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-weight:600">'+fmt(schedule[midIdx].balance)+'</td></tr>');
+    var last=schedule[schedule.length-1];
+    summary.push('<tr><td style="padding:8px 10px">Final payment</td><td style="padding:8px 10px;text-align:right">'+fmt(last.balance+last.interest)+'</td><td style="padding:8px 10px;text-align:right;color:var(--ok)">'+fmt(last.balance)+'</td><td style="padding:8px 10px;text-align:right;color:var(--muted)">'+fmt(last.interest)+'</td><td style="padding:8px 10px;text-align:right;font-weight:600">$0</td></tr>');
+    $('schedBody').innerHTML=summary.join('');
+
+    // Full schedule
+    var fullRows=schedule.map(function(r,i){
+      var yr=Math.floor(i/12)+1;
+      var mo=(i%12)+1;
+      return '<tr><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:left">'+r.m+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right">Y'+yr+'M'+mo+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right">'+fmt(r.pmt)+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right">'+fmt(r.principal)+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right">'+fmt(r.interest)+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;font-weight:600">'+fmt(r.balance)+'</td></tr>';
+    });
+    $('fullBody').innerHTML=fullRows.join('');
+
+    $('result').classList.add('show');
+  }
+
+  $('calcBtn').addEventListener('click',compute);
+  $('resetBtn').addEventListener('click',function(){
+    $('homePrice').value=450000;$('downPct').value=20;$('downType').value='pct';
+    $('rate').value=6.75;$('term').value='30';$('propTax').value='';$('ins').value='';
+    $('result').classList.remove('show');
+  });
+
+  $('toggleSched').addEventListener('click',function(){
+    var el=$('fullSched');
+    el.style.display=el.style.display==='none'?'block':'none';
+    this.textContent=el.style.display==='none'?'Show full':'Hide';
+  });
+
+  ['homePrice','downPct','rate','term','propTax','ins'].forEach(function(id){
+    var el=$(id);if(el)el.addEventListener('input',compute);
+  });
+  $('downType').addEventListener('change',compute);
+  compute();
+})();
+</script>
+<script src="/js/p1-share.js?v=12c4b411" defer></script>
+<script>
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: 'mquickcalc-embed-height', slug: "mortgage-calculator", height: h }, '*'); } catch (e) {} }
+  }
+  if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.documentElement); } catch (e) {} }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  setTimeout(send, 80);
+})();
+</script>
+</body>
+</html>

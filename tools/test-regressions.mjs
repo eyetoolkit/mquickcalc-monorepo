@@ -282,7 +282,13 @@ console.log('\n[7] realtime binding & stale-result guard');
 {
   const deadCalls = allHtml.filter(abs => fs.readFileSync(abs, 'utf8').includes('window.__bindRealtime')).length;
   check('no dead __bindRealtime calls remain', deadCalls === 0, `${deadCalls} pages still reference it`);
-  const bound = allHtml.filter(abs => fs.readFileSync(abs, 'utf8').includes('"input,select,textarea"')).length;
+  // 2026-12-20 (P1-8): embeddable widget pages (packages/<site>/embed/*.html) are
+  // deliberately chrome-free (no site-core.js, no shared shell). They carry the
+  // tool's own inline calculator script, which for two finance tools contains the
+  // literal "input,select,textarea" binding list. Count only ordinary pages here
+  // so the audited 37-page baseline stays meaningful.
+  const isEmbed = abs => /\/embed\/[^/]+\.html$/.test(abs.replace(/\\/g, '/'));
+  const bound = allHtml.filter(abs => !isEmbed(abs) && fs.readFileSync(abs, 'utf8').includes('"input,select,textarea"')).length;
   check('37 pages got a live input/change binding', bound === 37, `found ${bound}`);
 
   // a page that previously only had a Calculate button
@@ -333,7 +339,9 @@ console.log('\n[8] cache-bust integrity');
     'packages/site-health/_footer-chips.html',
   ];
   const noRef = allHtml.filter(abs => !/site-core\.js\?v=/.test(fs.readFileSync(abs, 'utf8'))).map(relOf);
-  const unexpected = noRef.filter(p => !STANDALONE.includes(p));
+  // 2026-12-20 (P1-8): /embed/*.html are intentional standalone widgets (noindex,
+  // chrome-free, own inline script) — exempt them from the site-core allowlist check.
+  const unexpected = noRef.filter(p => !STANDALONE.includes(p) && !/^packages\/site-[a-z]+\/embed\/[^/]+\.html$/.test(p));
   const missing = STANDALONE.filter(p => !noRef.includes(p));
   check('every HTML page is site-core-linked or an explicit standalone template',
     unexpected.length === 0 && missing.length === 0,
@@ -343,7 +351,9 @@ console.log('\n[8] cache-bust integrity');
   const BEACON_REQUIRED = STANDALONE.filter(p => /\/404\.html$|\/compare\//.test(p));
   check('standalone main pages all carry the inline /__uv beacon',
     BEACON_REQUIRED.every(p => /\/__uv\?t=/.test(read(p))), `checked ${BEACON_REQUIRED.length} pages`);
-  check('site-core.js reference count stays at or above the audited baseline', refs >= 228, `found ${refs}`);
+  // 2026-12-20 (P1-8): 28 个 embed 页从「整页复制」改为无壳组件页，不再引用 site-core.js，
+  // 因此 site-core 引用页数从 244 降到 220。基线随之下调到 220；真正防漏靠上面的 allowlist 检查。
+  check('site-core.js reference count stays at or above the audited baseline', refs >= 220, `found ${refs}`);
 }
 
 console.log(`\n${'='.repeat(56)}`);

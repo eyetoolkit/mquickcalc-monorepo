@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Target Heart Rate Calculator — embeddable widget | mQuickCalc Health</title>
+<meta name="description" content="Target Heart Rate Calculator — free embeddable calculator from mQuickCalc Health. Runs entirely in the visitor's browser.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://health.mquickcalc.com/tools/target-heart-rate-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/site.css?v=958f302e">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  html,body{margin:0!important;padding:0!important;background:#fff;color:#0f172a}
+  body{padding:12px!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main.ep-page{padding:0!important;max-width:none!important;margin:0!important}
+  .ep-page .page-title{font-size:1.15rem;line-height:1.3;margin:0 0 10px;text-align:left}
+  .ep-page .calc-card{padding:12px;border:1px solid #e5e7eb;border-radius:8px;margin:0}
+  .ep-page .lede,.ep-page .prose,.ep-page .faq-list,.ep-page .ad-slot{display:none!important}
+  .ep-attr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;line-height:1.5;color:#6b7280}
+  .ep-attr a{color:#4f46e5;text-decoration:none}
+  .ep-attr a:hover{text-decoration:underline}
+</style>
+</head>
+<body data-site="embed">
+<main class="page ep-page" id="main-content">
+  <h1 class="page-title">Target Heart Rate Calculator</h1>
+  <div class="calc-card">
+  <label for="age">Age (years)</label>
+  <input id="age" class="input" type="number" inputmode="decimal" min="1" step="1" value="35">
+  <label for="rhr">Resting heart rate (bpm) <span style="opacity:.6;font-weight:400;">(optional, for Karvonen method)</span></label>
+  <input id="rhr" class="input" type="number" inputmode="decimal" min="30" step="1" placeholder="e.g. 60">
+  <label for="method">Formula</label>
+  <select id="method" class="input">
+    <option value="220">220 - Age (standard)</option>
+    <option value="208">208 - 0.7 × Age (more accurate for adults)</option>
+    <option value="211">211 - 0.64 × Age (females)</option>
+  </select>
+  <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+    <button id="calcBtn" class="btn">Calculate</button>
+    <button id="resetBtn" class="btn ghost">Reset</button>
+  </div>
+  <div class="result" id="result">
+    <div class="dim">Max heart rate: <span id="mhr">--</span></div>
+    <div class="grid" id="zones"></div>
+  </div>
+  </div>
+  <p class="ep-attr">
+    <a href="https://health.mquickcalc.com/tools/target-heart-rate-calculator?utm_source=embed&utm_medium=iframe&utm_campaign=target-heart-rate-calculator" target="_blank" rel="noopener">Open the full calculator →</a>
+    <span>Powered by <a href="https://health.mquickcalc.com/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">mQuickCalc Health</a></span>
+  </p>
+</main>
+<script>
+!function(){var a=function(a){return document.getElementById(a)};function t(){var t,e=parseInt(a("age").value)||35,n=parseFloat(a("rhr").value)||0,r=a("method").value;t="220"===r?220-e:"208"===r?Math.round(208-.7*e):Math.round(211-.64*e);var o="";[["Warm-up","50%","60%"],["Fat burn","60%","70%"],["Cardio","70%","80%"],["Peak","80%","90%"],["Maximum","90%","100%"]].forEach(function(a){var e,r;n>0?(e=Math.round(n+(t-n)*parseFloat(a[1])/100),r=Math.round(n+(t-n)*parseFloat(a[2])/100)):(e=Math.round(t*parseFloat(a[1])/100),r=Math.round(t*parseFloat(a[2])/100)),o+='<div class="cell"><div class="lbl">'+a[0]+" ("+a[1]+"-"+a[2]+'%)</div><div class="val">'+e+"—"+r+" bpm</div></div>"}),a("mhr").textContent=t+" bpm",a("zones").innerHTML=o,a("result").classList.add("show")}a("calcBtn").addEventListener("click",t),a("resetBtn").addEventListener("click",function(){a("age").value="35",a("rhr").value="",a("method").value="220",t()}),["age","rhr","method"].forEach(function(e){a(e).addEventListener("input",function(){clearTimeout(window._t),window._t=setTimeout(t,400)})}),t()}();
+</script>
+<script src="/js/p1-share.js?v=12c4b411" defer></script>
+<script>
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: 'mquickcalc-embed-height', slug: "target-heart-rate-calculator", height: h }, '*'); } catch (e) {} }
+  }
+  if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.documentElement); } catch (e) {} }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  setTimeout(send, 80);
+})();
+</script>
+</body>
+</html>

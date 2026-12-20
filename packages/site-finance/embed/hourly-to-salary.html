@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hourly to Salary Converter — embeddable widget | mQuickCalc Finance</title>
+<meta name="description" content="Hourly to Salary Converter — free embeddable calculator from mQuickCalc Finance. Runs entirely in the visitor's browser.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://finance.mquickcalc.com/tools/hourly-to-salary">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/site.css?v=958f302e">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  html,body{margin:0!important;padding:0!important;background:#fff;color:#0f172a}
+  body{padding:12px!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main.ep-page{padding:0!important;max-width:none!important;margin:0!important}
+  .ep-page .page-title{font-size:1.15rem;line-height:1.3;margin:0 0 10px;text-align:left}
+  .ep-page .calc-card{padding:12px;border:1px solid #e5e7eb;border-radius:8px;margin:0}
+  .ep-page .lede,.ep-page .prose,.ep-page .faq-list,.ep-page .ad-slot{display:none!important}
+  .ep-attr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;line-height:1.5;color:#6b7280}
+  .ep-attr a{color:#4f46e5;text-decoration:none}
+  .ep-attr a:hover{text-decoration:underline}
+</style>
+</head>
+<body data-site="embed">
+<main class="page ep-page" id="main-content">
+  <h1 class="page-title">Hourly to Salary Converter — Annual, Weekly, Daily Pay</h1>
+  <div class="calc-card">
+        <label for="hourly">Hourly wage</label>
+        <input id="hourly" class="input" type="number" inputmode="decimal" min="0" step="0.01" value="25.00">
+  
+        <div class="row">
+          <div class="field">
+            <label for="hours">Hours per week</label>
+            <input id="hours" class="input" type="number" inputmode="decimal" min="0" step="1" value="40">
+          </div>
+          <div class="field">
+            <label for="weeks">Weeks worked per year</label>
+            <input id="weeks" class="input" type="number" min="1" step="1" value="50">
+          </div>
+          <div class="field">
+            <label for="overtime">Overtime hours per week (1.5x rate)</label>
+            <input id="overtime" class="input" type="number" inputmode="decimal" min="0" step="1" value="0">
+          </div>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button id="calcBtn" class="btn">Calculate</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+  
+        <div id="result" class="result">
+          <div class="big" id="annualVal">$0.00</div>
+          <div class="dim">annual gross pay</div>
+          <div class="grid">
+            <div class="cell"><div class="lbl">Monthly</div><div class="val" id="monthlyVal">$0.00</div></div>
+            <div class="cell"><div class="lbl">Bi-weekly</div><div class="val" id="biweeklyVal">$0.00</div></div>
+            <div class="cell"><div class="lbl">Weekly</div><div class="val" id="weeklyVal">$0.00</div></div>
+            <div class="cell"><div class="lbl">Daily (5-day week)</div><div class="val" id="dailyVal">$0.00</div></div>
+          </div>
+          <p class="note" style="margin-top:12px;">Gross pay only. Federal tax + state tax + FICA + benefits typically takes 25-35% off this number, depending on your bracket and state.</p>
+        </div>
+      </div>
+  <p class="ep-attr">
+    <a href="https://finance.mquickcalc.com/tools/hourly-to-salary?utm_source=embed&utm_medium=iframe&utm_campaign=hourly-to-salary" target="_blank" rel="noopener">Open the full calculator →</a>
+    <span>Powered by <a href="https://finance.mquickcalc.com/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">mQuickCalc Finance</a></span>
+  </p>
+</main>
+<script>
+!function(){function e(e){return e.toLocaleString("en-US",{style:"currency",currency:"USD"})}function t(){var t=parseFloat(document.getElementById("hourly").value)||0,n=parseFloat(document.getElementById("hours").value)||40,l=parseFloat(document.getElementById("weeks").value)||50,d=t*n*l+1.5*(parseFloat(document.getElementById("overtime").value)||0)*t*l,o=d/12,m=d/26,u=d/52,c=d/(5*l);document.getElementById("annualVal").textContent=e(d),document.getElementById("monthlyVal").textContent=e(o),document.getElementById("weeklyVal").textContent=e(u),document.getElementById("dailyVal").textContent=e(c),document.getElementById("biweeklyVal").textContent=e(m),document.getElementById("result").classList.add("show")}document.getElementById("calcBtn").addEventListener("click",t),document.getElementById("resetBtn").addEventListener("click",function(){document.getElementById("hourly").value="25",document.getElementById("hours").value="40",document.getElementById("weeks").value="50",document.getElementById("overtime").value="0",t()}),t(),!function(c,f){c=c||document;["input","change"].forEach(function(v){c.addEventListener(v,function(e){if(e.target&&e.target.matches&&e.target.matches("input,select,textarea"))f()})})}(document.getElementById("calc-card"),t)}();
+</script>
+<script src="/js/p1-share.js?v=12c4b411" defer></script>
+<script>
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: 'mquickcalc-embed-height', slug: "hourly-to-salary", height: h }, '*'); } catch (e) {} }
+  }
+  if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.documentElement); } catch (e) {} }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  setTimeout(send, 80);
+})();
+</script>
+</body>
+</html>

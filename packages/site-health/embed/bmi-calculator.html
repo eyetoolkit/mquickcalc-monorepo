@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator — embeddable widget | mQuickCalc Health</title>
+<meta name="description" content="BMI Calculator — free embeddable calculator from mQuickCalc Health. Runs entirely in the visitor's browser.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://health.mquickcalc.com/tools/bmi-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/site.css?v=958f302e">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  html,body{margin:0!important;padding:0!important;background:#fff;color:#0f172a}
+  body{padding:12px!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main.ep-page{padding:0!important;max-width:none!important;margin:0!important}
+  .ep-page .page-title{font-size:1.15rem;line-height:1.3;margin:0 0 10px;text-align:left}
+  .ep-page .calc-card{padding:12px;border:1px solid #e5e7eb;border-radius:8px;margin:0}
+  .ep-page .lede,.ep-page .prose,.ep-page .faq-list,.ep-page .ad-slot{display:none!important}
+  .ep-attr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;line-height:1.5;color:#6b7280}
+  .ep-attr a{color:#4f46e5;text-decoration:none}
+  .ep-attr a:hover{text-decoration:underline}
+</style>
+</head>
+<body data-site="embed">
+<main class="page ep-page" id="main-content">
+  <h1 class="page-title">BMI Calculator</h1>
+  <div class="calc-card">
+  
+        <!-- Unit toggle -->
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+          <span style="font-size:13px;font-weight:600;color:var(--muted)">Metric</span>
+          <label style="position:relative;display:inline-flex;align-items:center;cursor:pointer">
+            <input type="checkbox" id="unitToggle" style="opacity:0;width:0;height:0;position:absolute">
+            <span id="unitKnob" style="display:inline-block;width:46px;height:26px;background:var(--line-strong);border-radius:999px;position:relative;transition:background .2s">
+              <span style="position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);display:block"></span>
+            </span>
+          </label>
+          <span style="font-size:13px;font-weight:600;color:var(--muted)">Imperial (lb / ft-in)</span>
+        </div>
+  
+        <!-- Sex -->
+        <label class="f-label">Sex</label>
+        <div style="display:flex;gap:10px;margin-bottom:16px" id="sexGroup">
+          <label style="flex:1;cursor:pointer">
+            <input type="radio" name="sex" value="male" checked style="display:none">
+            <span id="sexMale" style="display:block;text-align:center;padding:11px;border:1.5px solid var(--line);border-radius:var(--radius-md);font-size:14px;font-weight:600;transition:all .15s;background:var(--bg);color:var(--ink)">Male</span>
+          </label>
+          <label style="flex:1;cursor:pointer">
+            <input type="radio" name="sex" value="female" style="display:none">
+            <span id="sexFemale" style="display:block;text-align:center;padding:11px;border:1.5px solid var(--line);border-radius:var(--radius-md);font-size:14px;font-weight:600;transition:all .15s;background:var(--bg);color:var(--muted)">Female</span>
+          </label>
+        </div>
+  
+        <!-- Age -->
+        <label class="f-label" for="age">Age (years)</label>
+        <input id="age" class="input" type="number" inputmode="numeric" min="15" max="100" step="1" value="30" style="margin-bottom:16px">
+  
+        <!-- Height — metric row -->
+        <div id="heightMetric" class="row">
+          <div>
+            <label class="f-label" for="heightCm">Height (cm)</label>
+            <input id="heightCm" class="input" type="number" inputmode="decimal" min="50" max="300" step="0.1" value="175">
+          </div>
+        </div>
+        <!-- Height — imperial row (hidden by default) -->
+        <div id="heightImperial" style="display:none" class="row">
+          <div>
+            <label class="f-label" for="heightFt">Feet</label>
+            <input id="heightFt" class="input" type="number" inputmode="numeric" min="3" max="8" step="1" value="5">
+          </div>
+          <div>
+            <label class="f-label" for="heightIn">Inches</label>
+            <input id="heightIn" class="input" type="number" inputmode="decimal" min="0" max="11.99" step="0.1" value="9">
+          </div>
+        </div>
+  
+        <!-- Weight — metric row -->
+        <div id="weightMetric" class="row" style="margin-top:16px">
+          <div>
+            <label class="f-label" for="weightKg">Weight (kg)</label>
+            <input id="weightKg" class="input" type="number" inputmode="decimal" min="10" max="500" step="0.1" value="70">
+          </div>
+        </div>
+        <!-- Weight — imperial row (hidden by default) -->
+        <div id="weightImperial" style="display:none" class="row">
+          <div>
+            <label class="f-label" for="weightLb">Weight (lb)</label>
+            <input id="weightLb" class="input" type="number" inputmode="decimal" min="20" max="1100" step="0.1" value="154">
+          </div>
+        </div>
+  
+        <!-- Waist (optional) -->
+        <label class="f-label" for="waistCm" style="margin-top:16px">Waist circumference <span style="font-weight:400;color:var(--muted)">(optional — enables waist-to-height ratio)</span></label>
+        <div id="waistMetric">
+          <input id="waistCm" class="input" type="number" inputmode="decimal" min="40" max="300" step="0.1" placeholder="e.g. 82 cm">
+        </div>
+        <div id="waistImperial" style="display:none" class="row">
+          <div>
+            <input id="waistIn" class="input" type="number" inputmode="decimal" min="15" max="120" step="0.1" placeholder="inches">
+          </div>
+        </div>
+  
+        <!-- Activity level -->
+        <label class="f-label" for="activity" style="margin-top:16px">Activity level</label>
+        <select id="activity" class="input" style="margin-bottom:20px">
+          <option value="1.2">Sedentary — little or no exercise, desk job</option>
+          <option value="1.375">Lightly active — light exercise 1–3 days/week</option>
+          <option value="1.55" selected>Moderately active — moderate exercise 3–5 days/week</option>
+          <option value="1.725">Very active — hard exercise 6–7 days/week</option>
+          <option value="1.9">Extremely active — physical job or two-a-day training</option>
+        </select>
+  
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+          <button id="calcBtn" class="btn">Calculate</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+      </div>
+  <div class="result" id="result">
+        <!-- BMI bar -->
+        <div style="margin-bottom:20px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">
+            <span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span>
+          </div>
+          <div style="position:relative;height:18px;border-radius:999px;overflow:hidden;display:flex">
+            <div style="flex:0 0 18.9%;background:#3b82f6"></div>
+            <div style="flex:1;background:#16a34a"></div>
+            <div style="flex:0 0 33.8%;background:#f59e0b"></div>
+            <div style="flex:0 0 38.6%;background:#dc2626"></div>
+          </div>
+          <div id="bmiMarker" style="margin-top:6px;font-size:12px;color:var(--muted);text-align:center"></div>
+        </div>
+  
+        <!-- Primary result -->
+        <div id="bmiBlock" style="text-align:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px">
+          <div class="big" id="bmiVal">--</div>
+          <div class="dim" id="bmiCat">Enter your stats above</div>
+        </div>
+  
+        <!-- All metrics grid -->
+        <div class="grid" id="metricsGrid">
+          <div class="cell">
+            <div class="lbl">Body Fat (est.)</div>
+            <div class="val" id="bfVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">BMR</div>
+            <div class="val" id="bmrVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">TDEE</div>
+            <div class="val" id="tdeeVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Ideal Weight</div>
+            <div class="val" id="idealVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Waist-to-Height</div>
+            <div class="val" id="whrVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Healthy BMI Range</div>
+            <div class="val" id="bmiRangeVal">—</div>
+          </div>
+        </div>
+  
+        <!-- Calorie targets -->
+        <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--line)">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Daily calorie targets</div>
+          <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+            <div class="cell" style="background:var(--danger-bg)">
+              <div class="lbl" style="color:var(--danger)">Deficit (−500)</div>
+              <div class="val" id="calDeficit" style="color:var(--danger)">—</div>
+            </div>
+            <div class="cell" style="background:var(--ok-bg)">
+              <div class="lbl" style="color:var(--ok)">Maintain</div>
+              <div class="val" id="calMaintain" style="color:var(--ok)">—</div>
+            </div>
+            <div class="cell" style="background:var(--brand-bg)">
+              <div class="lbl" style="color:var(--brand-ink)">Surplus (+300)</div>
+              <div class="val" id="calSurplus" style="color:var(--brand-ink)">—</div>
+            </div>
+          </div>
+        </div>
+  
+        <p class="dim" style="margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px">
+          Body fat estimated using the Deurenberg formula (BMI-based). BMR uses the Mifflin-St Jeor equation. Waist-to-height ratio uses your optional waist measurement. These are estimates — consult a healthcare professional for clinical assessment.
+        </p>
+      </div>
+  <div style="margin-top:36px;max-width:760px">
+        
+  
+  <h2 style="font-size:20px;letter-spacing:-.02em;margin:0 0 16px">Common questions</h2>
+        <div class="faq-item" style="border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:10px;overflow:hidden">
+          <button class="faq-q" style="width:100%;text-align:left;padding:16px 20px;background:var(--bg);border:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px">
+            What BMI range is considered healthy?
+            <span class="faq-icon" style="font-size:18px;transition:transform .2s;flex-shrink:0">+</span>
+          </button>
+          <div class="faq-a" style="display:none;padding:0 20px 16px;color:var(--muted);font-size:14px;line-height:1.65">
+            For most adults, a BMI between 18.5 and 24.9 is considered a healthy or "normal" range. Below 18.5 is underweight, 25–29.9 is overweight, and 30 or above is obese. These thresholds apply to adults aged 18–65 and are the WHO standard.
+          </div>
+        </div>
+        <div class="faq-item" style="border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:10px;overflow:hidden">
+          <button class="faq-q" style="width:100%;text-align:left;padding:16px 20px;background:var(--bg);border:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px">
+            How is BMR different from TDEE?
+            <span class="faq-icon" style="font-size:18px;transition:transform .2s;flex-shrink:0">+</span>
+          </button>
+          <div class="faq-a" style="display:none;padding:0 20px 16px;color:var(--muted);font-size:14px;line-height:1.65">
+            BMR (Basal Metabolic Rate) is the number of calories your body burns at total rest — just to keep you alive. TDEE (Total Daily Energy Expenditure) multiplies BMR by an activity factor (1.2 to 1.9) to account for exercise, walking, and daily movement. Your TDEE is the number to use when planning calorie intake.
+          </div>
+        </div>
+        <div class="faq-item" style="border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:10px;overflow:hidden">
+          <button class="faq-q" style="width:100%;text-align:left;padding:16px 20px;background:var(--bg);border:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px">
+            Is the body fat estimate accurate?
+            <span class="faq-icon" style="font-size:18px;transition:transform .2s;flex-shrink:0">+</span>
+          </button>
+          <div class="faq-a" style="display:none;padding:0 20px 16px;color:var(--muted);font-size:14px;line-height:1.65">
+            The BMI-based body fat formula (Deurenberg) is a population estimate and is least accurate for athletes, the elderly, and pregnant people. For a clinical-grade measurement you need DEXA scanning, hydrostatic weighing, or skinfold calipers. Use this estimate as a rough orientation, not a diagnosis.
+          </div>
+        </div>
+        <div class="faq-item" style="border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:10px;overflow:hidden">
+          <button class="faq-q" style="width:100%;text-align:left;padding:16px 20px;background:var(--bg);border:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px">
+            What waist-to-height ratio should I aim for?
+            <span class="faq-icon" style="font-size:18px;transition:transform .2s;flex-shrink:0">+</span>
+          </button>
+          <div class="faq-a" style="display:none;padding:0 20px 16px;color:var(--muted);font-size:14px;line-height:1.65">
+            A waist-to-height ratio (WHtR) below 0.5 is associated with lower cardiometabolic risk in most adults. A ratio above 0.6 indicates substantially elevated risk. Unlike BMI, WHtR accounts for fat distribution — central (abdominal) fat is a stronger predictor of health risk than total weight.
+          </div>
+        </div>
+      </div>
+  <p class="ep-attr">
+    <a href="https://health.mquickcalc.com/tools/bmi-calculator?utm_source=embed&utm_medium=iframe&utm_campaign=bmi-calculator" target="_blank" rel="noopener">Open the full calculator →</a>
+    <span>Powered by <a href="https://health.mquickcalc.com/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">mQuickCalc Health</a></span>
+  </p>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  // ── Unit toggle ──────────────────────────────────────────────────────────────
+  var unitToggle = document.getElementById('unitToggle');
+  var heightMetric = document.getElementById('heightMetric');
+  var heightImperial = document.getElementById('heightImperial');
+  var weightMetric = document.getElementById('weightMetric');
+  var weightImperial = document.getElementById('weightImperial');
+  var waistMetric = document.getElementById('waistMetric');
+  var waistImperial = document.getElementById('waistImperial');
+  var waistCm = document.getElementById('waistCm');
+  var waistIn = document.getElementById('waistIn');
+
+  function cmToFtIn(cm) {
+    var totalIn = cm / 2.54;
+    var ft = Math.floor(totalIn / 12);
+    var inch = totalIn - ft * 12;
+    return { ft: ft, inch: inch };
+  }
+  function ftInToCm(ft, inch) { return ft * 30.48 + inch * 2.54; }
+  function kgToLb(kg) { return kg * 2.20462; }
+  function lbToKg(lb) { return lb / 2.20462; }
+
+  unitToggle.addEventListener('change', function () {
+    var isImperial = unitToggle.checked;
+    var kg = parseFloat(document.getElementById('weightKg').value) || 70;
+    var cm = parseFloat(document.getElementById('heightCm').value) || 175;
+    var waistVal = parseFloat(waistCm.value) || 0;
+
+    heightMetric.style.display = isImperial ? 'none' : '';
+    heightImperial.style.display = isImperial ? '' : 'none';
+    weightMetric.style.display = isImperial ? 'none' : '';
+    weightImperial.style.display = isImperial ? '' : 'none';
+    waistMetric.style.display = isImperial ? 'none' : '';
+    waistImperial.style.display = isImperial ? '' : 'none';
+
+    if (isImperial) {
+      var fi = cmToFtIn(cm);
+      document.getElementById('heightFt').value = fi.ft;
+      document.getElementById('heightIn').value = Math.round(fi.inch * 10) / 10;
+      document.getElementById('weightLb').value = Math.round(kgToLb(kg) * 10) / 10;
+      if (waistVal > 0) waistIn.value = Math.round(waistVal / 2.54 * 10) / 10;
+    } else {
+      document.getElementById('heightCm').value = Math.round(cm * 10) / 10;
+      document.getElementById('weightKg').value = Math.round(kg * 10) / 10;
+      if (waistVal > 0) waistCm.value = Math.round(waistVal * 10) / 10;
+    }
+  });
+
+  // ── Sex toggle ───────────────────────────────────────────────────────────────
+  var sexInputs = document.querySelectorAll('input[name="sex"]');
+  var sexMale = document.getElementById('sexMale');
+  var sexFemale = document.getElementById('sexFemale');
+
+  function updateSexUI() {
+    var male = document.querySelector('input[name="sex"]:checked').value === 'male';
+    if (male) {
+      sexMale.style.background = 'var(--brand-bg)';
+      sexMale.style.borderColor = 'var(--brand)';
+      sexMale.style.color = 'var(--brand-ink)';
+      sexFemale.style.background = 'var(--bg)';
+      sexFemale.style.borderColor = 'var(--line)';
+      sexFemale.style.color = 'var(--muted)';
+    } else {
+      sexFemale.style.background = 'var(--brand-bg)';
+      sexFemale.style.borderColor = 'var(--brand)';
+      sexFemale.style.color = 'var(--brand-ink)';
+      sexMale.style.background = 'var(--bg)';
+      sexMale.style.borderColor = 'var(--line)';
+      sexMale.style.color = 'var(--muted)';
+    }
+  }
+  sexInputs.forEach(function (inp) { inp.addEventListener('change', updateSexUI); });
+  updateSexUI();
+
+  // ── FAQ accordion ────────────────────────────────────────────────────────────
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var a = btn.nextElementSibling;
+      var icon = btn.querySelector('.faq-icon');
+      var open = a.style.display !== 'none';
+      // close all
+      document.querySelectorAll('.faq-a').forEach(function (el) { el.style.display = 'none'; });
+      document.querySelectorAll('.faq-icon').forEach(function (ic) { ic.textContent = '+'; ic.style.transform = ''; });
+      if (!open) {
+        a.style.display = 'block';
+        icon.textContent = '−';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+
+  // ── Core calculation ─────────────────────────────────────────────────────────
+  function getValues() {
+    var isImperial = unitToggle.checked;
+    var age = parseInt(document.getElementById('age').value, 10) || 30;
+    var sex = document.querySelector('input[name="sex"]:checked').value;
+    var cm, kg, waist;
+
+    if (isImperial) {
+      var ft = parseFloat(document.getElementById('heightFt').value) || 5;
+      var inch = parseFloat(document.getElementById('heightIn').value) || 0;
+      cm = ftInToCm(ft, inch);
+      kg = lbToKg(parseFloat(document.getElementById('weightLb').value) || 154);
+      var wi = parseFloat(waistIn.value) || 0;
+      waist = wi > 0 ? wi * 2.54 : 0;
+    } else {
+      cm = parseFloat(document.getElementById('heightCm').value) || 175;
+      kg = parseFloat(document.getElementById('weightKg').value) || 70;
+      waist = parseFloat(waistCm.value) || 0;
+    }
+
+    var activity = parseFloat(document.getElementById('activity').value) || 1.55;
+    return { age: age, sex: sex, cm: cm, kg: kg, waist: waist, activity: activity };
+  }
+
+  function bmiCategory(bmi) {
+    if (bmi < 18.5) return { label: 'Underweight', class: 'under' };
+    if (bmi < 25) return { label: 'Normal', class: 'normal' };
+    if (bmi < 30) return { label: 'Overweight', class: 'over' };
+    return { label: 'Obese', class: 'obese' };
+  }
+
+  function updateBmiMarker(bmi) {
+    var marker = document.getElementById('bmiMarker');
+    // WHO thresholds: underweight <18.5, normal 18.5-24.9, overweight 25-29.9, obese >=30
+    // Bar: underweight=18.9%, normal=38.8%, overweight=33.8%, obese=38.6%
+    // Map BMI 10-40 to 0-100%
+    var pct = Math.min(Math.max((bmi - 15) / 30 * 100, 0), 100);
+    marker.innerHTML = '<span style="display:inline-block;width:2px;height:10px;background:var(--ink);border-radius:1px;vertical-align:middle;margin-right:4px"></span>' +
+      '<span>' + bmi.toFixed(1) + ' — ' + Math.round(pct) + '% along the scale</span>';
+  }
+
+  function calculate() {
+    var v = getValues();
+    if (v.cm <= 0 || v.kg <= 0) return;
+
+    // BMI
+    var m = v.cm / 100;
+    var bmi = v.kg / (m * m);
+
+    // BMR — Mifflin-St Jeor
+    var bmr;
+    if (v.sex === 'male') {
+      bmr = 10 * v.kg + 6.25 * v.cm - 5 * v.age + 5;
+    } else {
+      bmr = 10 * v.kg + 6.25 * v.cm - 5 * v.age - 161;
+    }
+
+    // TDEE
+    var tdee = bmr * v.activity;
+
+    // Body fat % — Deurenberg formula
+    var bf = (1.20 * bmi) + (0.23 * v.age) - (v.sex === 'male' ? 10.8 : 5.4) - 5.4;
+    bf = Math.max(Math.min(bf, 60), 5); // clamp 5-60%
+
+    // Ideal weight (BMI 18.5–24.9)
+    var idealMin = 18.5 * m * m;
+    var idealMax = 24.9 * m * m;
+
+    // Waist-to-height ratio
+    var whr = v.waist > 0 ? v.waist / v.cm : null;
+    var whrLabel = whr !== null
+      ? (whr < 0.4 ? 'Very low' : whr < 0.5 ? 'Healthy' : whr < 0.6 ? 'Elevated risk' : 'High risk')
+      : '—';
+
+    // Calorie targets
+    var calDeficit = Math.round(tdee - 500);
+    var calSurplus = Math.round(tdee + 300);
+
+    // ── Render ────────────────────────────────────────────────────────────────
+    document.getElementById('bmiVal').textContent = bmi.toFixed(1);
+    var cat = bmiCategory(bmi);
+    document.getElementById('bmiCat').textContent = cat.label;
+    updateBmiMarker(bmi);
+
+    document.getElementById('bfVal').textContent = bf.toFixed(1) + '%';
+    document.getElementById('bmrVal').textContent = Math.round(bmr) + ' kcal';
+    document.getElementById('tdeeVal').textContent = Math.round(tdee) + ' kcal';
+    document.getElementById('idealVal').textContent =
+      (v.kg >= 50 ? (v.kg * 2.20462).toFixed(0) + ' lb / ' : '') +
+      idealMin.toFixed(0) + '–' + idealMax.toFixed(0) + ' kg';
+    document.getElementById('whrVal').textContent = whr !== null ? whr.toFixed(2) + ' (' + whrLabel + ')' : '—';
+    document.getElementById('bmiRangeVal').textContent = '18.5 – 24.9';
+
+    document.getElementById('calDeficit').textContent = calDeficit.toLocaleString();
+    document.getElementById('calMaintain').textContent = Math.round(tdee).toLocaleString();
+    document.getElementById('calSurplus').textContent = calSurplus.toLocaleString();
+
+    document.getElementById('result').classList.add('show');
+  }
+
+  document.getElementById('calcBtn').addEventListener('click', calculate);
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    document.getElementById('age').value = 30;
+    document.getElementById('heightCm').value = 175;
+    document.getElementById('weightKg').value = 70;
+    document.getElementById('heightFt').value = 5;
+    document.getElementById('heightIn').value = 9;
+    document.getElementById('weightLb').value = 154;
+    document.getElementById('waistCm').value = '';
+    document.getElementById('waistIn').value = '';
+    document.getElementById('activity').value = '1.55';
+    document.getElementById('result').classList.remove('show');
+    unitToggle.checked = false;
+    unitToggle.dispatchEvent(new Event('change'));
+    document.querySelector('input[name="sex"][value="male"]').checked = true;
+    updateSexUI();
+  });
+
+  // Live calculation on input change
+  ['age','heightCm','weightKg','heightFt','heightIn','weightLb','waistCm','waistIn','activity'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', calculate);
+  });
+  sexInputs.forEach(function(inp){ inp.addEventListener('change', calculate); });
+})();
+</script>
+<script src="/js/p1-share.js?v=12c4b411" defer></script>
+<script>
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: 'mquickcalc-embed-height', slug: "bmi-calculator", height: h }, '*'); } catch (e) {} }
+  }
+  if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.documentElement); } catch (e) {} }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  setTimeout(send, 80);
+})();
+</script>
+</body>
+</html>

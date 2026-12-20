@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator — embeddable widget | mQuickCalc</title>
+<meta name="description" content="Percentage Calculator — free embeddable calculator from mQuickCalc. Runs entirely in the visitor's browser.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://mquickcalc.com/tools/percentage-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/site.css?v=958f302e">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  html,body{margin:0!important;padding:0!important;background:#fff;color:#0f172a}
+  body{padding:12px!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main.ep-page{padding:0!important;max-width:none!important;margin:0!important}
+  .ep-page .page-title{font-size:1.15rem;line-height:1.3;margin:0 0 10px;text-align:left}
+  .ep-page .calc-card{padding:12px;border:1px solid #e5e7eb;border-radius:8px;margin:0}
+  .ep-page .lede,.ep-page .prose,.ep-page .faq-list,.ep-page .ad-slot{display:none!important}
+  .ep-attr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;line-height:1.5;color:#6b7280}
+  .ep-attr a{color:#4f46e5;text-decoration:none}
+  .ep-attr a:hover{text-decoration:underline}
+</style>
+</head>
+<body data-site="embed">
+<main class="page ep-page" id="main-content">
+  <h1 class="page-title">Percentage Calculator</h1>
+  <div class="calc-card">
+  
+        <h3 style="margin:8px 0 4px;font-size:14px;color:var(--muted)">Type of calculation</h3>
+        <select id="mode" class="input" style="margin-bottom:14px;">
+          <option value="percent-of">Find X% of Y</option>
+          <option value="what-percent">X is what % of Y</option>
+          <option value="original">X is Y% of what</option>
+          <option value="change">% change from X to Y</option>
+        </select>
+  
+        <div id="row1">
+          <label for="a">First number (X)</label>
+          <input id="a" class="input" type="number" inputmode="decimal" step="any" value="25">
+        </div>
+        <div id="row2">
+          <label for="b">Second number (Y)</label>
+          <input id="b" class="input" type="number" inputmode="decimal" step="any" value="200">
+        </div>
+  
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button id="calcBtn" class="btn">Calculate</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+  
+  
+      <div class="result" id="result">
+        <div class="big" id="bigVal">50</div>
+        <div class="dim" id="dimVal">25% of 200 = 50</div>
+      </div>
+      </div>
+  <p class="ep-attr">
+    <a href="https://mquickcalc.com/tools/percentage-calculator?utm_source=embed&utm_medium=iframe&utm_campaign=percentage-calculator" target="_blank" rel="noopener">Open the full calculator →</a>
+    <span>Powered by <a href="https://mquickcalc.com/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">mQuickCalc</a></span>
+  </p>
+</main>
+<script>
+!function(){function e(e){return document.getElementById(e)}function t(e,t=2){return isFinite(e)?Number(e).toFixed(t):"--"}function n(){var n,a,i=e("mode").value,o=parseFloat(e("a").value)||0,l=parseFloat(e("b").value)||0;if("percent-of"===i)a=o+"% of "+l+" = "+t(n=l*o/100);else if("what-percent"===i)a=o+" is "+t(n=0===l?0:o/l*100)+"% of "+l;else if("original"===i)a=o+" is "+l+"% of "+t(n=0===l?0:o/l*100);else{n=0===o?0:(l-o)/o*100;a=t(n)+"% change ("+t(o)+" → "+t(l)+")"}e("bigVal").textContent=t(n,n%1==0?0:2),e("dimVal").textContent=a,e("result").classList.add("show")}["a","b","mode"].forEach(function(t){var a=e(t);a&&a.addEventListener("input",n)}),e("calcBtn").addEventListener("click",n),e("resetBtn").addEventListener("click",function(){e("mode").value="percent-of",e("a").value="25",e("b").value="200",n()}),n()}();
+</script>
+<script src="/js/p1-share.js?v=12c4b411" defer></script>
+<script>
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: 'mquickcalc-embed-height', slug: "percentage-calculator", height: h }, '*'); } catch (e) {} }
+  }
+  if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.documentElement); } catch (e) {} }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  setTimeout(send, 80);
+})();
+</script>
+</body>
+</html>

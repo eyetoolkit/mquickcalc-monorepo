@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calorie Calculator — embeddable widget | mQuickCalc Health</title>
+<meta name="description" content="Calorie Calculator — free embeddable calculator from mQuickCalc Health. Runs entirely in the visitor's browser.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://health.mquickcalc.com/tools/calorie-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/site.css?v=958f302e">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  html,body{margin:0!important;padding:0!important;background:#fff;color:#0f172a}
+  body{padding:12px!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main.ep-page{padding:0!important;max-width:none!important;margin:0!important}
+  .ep-page .page-title{font-size:1.15rem;line-height:1.3;margin:0 0 10px;text-align:left}
+  .ep-page .calc-card{padding:12px;border:1px solid #e5e7eb;border-radius:8px;margin:0}
+  .ep-page .lede,.ep-page .prose,.ep-page .faq-list,.ep-page .ad-slot{display:none!important}
+  .ep-attr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;line-height:1.5;color:#6b7280}
+  .ep-attr a{color:#4f46e5;text-decoration:none}
+  .ep-attr a:hover{text-decoration:underline}
+</style>
+</head>
+<body data-site="embed">
+<main class="page ep-page" id="main-content">
+  <h1 class="page-title">Calorie Calculator</h1>
+  <div class="calc-card">
+        <label for="weight">Weight (kg)</label>
+        <input id="weight" class="input" type="number" inputmode="decimal" min="0" step="any" value="70">
+  
+        <label for="height">Height (cm)</label>
+        <input id="height" class="input" type="number" inputmode="decimal" min="0" step="any" value="175">
+  
+        <label for="age">Age (years)</label>
+        <input id="age" class="input" type="number" inputmode="decimal" min="0" step="any" value="30">
+  
+        <label for="sex">Sex</label>
+        <select id="sex" class="input"><option value="male">Male</option><option value="female">Female</option></select>
+  
+        <label for="activity">Activity level</label>
+        <select id="activity" class="input"><option value="1.2">Sedentary (little or no exercise)</option><option value="1.375">Light (exercise 1-3 days/wk)</option><option value="1.55">Moderate (exercise 3-5 days/wk)</option><option value="1.725">Very active (6-7 days/wk)</option><option value="1.9">Super active (physical job)</option></select>
+  
+  
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button id="calcBtn" class="btn">Calculate</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+  
+      <div class="result" id="result">
+        <div class="dim">Daily calorie targets</div>
+        <div class="grid">
+          <div class="cell"><div class="lbl">Maintain weight</div><div class="val" id="maintainVal">--</div><div class="dim">kcal/day</div></div>
+          <div class="cell"><div class="lbl">Lose 0.5 kg/wk</div><div class="val" id="loseVal">--</div><div class="dim">kcal/day</div></div>
+          <div class="cell"><div class="lbl">Gain 0.5 kg/wk</div><div class="val" id="gainVal">--</div><div class="dim">kcal/day</div></div>
+        </div>
+      </div>
+      </div>
+  <p class="ep-attr">
+    <a href="https://health.mquickcalc.com/tools/calorie-calculator?utm_source=embed&utm_medium=iframe&utm_campaign=calorie-calculator" target="_blank" rel="noopener">Open the full calculator →</a>
+    <span>Powered by <a href="https://health.mquickcalc.com/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">mQuickCalc Health</a></span>
+  </p>
+</main>
+<script>
+!function(){function t(t){return document.getElementById(t)}function e(){var e=parseFloat(t("weight").value)||0,a=parseFloat(t("height").value)||0,n=parseInt(t("age").value)||0,i=("male"==t("sex").value?10*e+6.25*a-5*n+5:10*e+6.25*a-5*n-161)*(parseFloat(t("activity").value)||1.55);t("maintainVal").textContent=Math.round(i),t("loseVal").textContent=Math.round(i-500),t("gainVal").textContent=Math.round(i+500),t("result").classList.add("show")}["activity","age","height","sex","weight"].forEach(function(a){var n=t(a);n&&n.addEventListener("input",e)});var a=t("calcBtn");a&&a.addEventListener("click",e);var n=t("resetBtn");n&&n.addEventListener("click",function(){var a={weight:"70",sex:"male",age:"30",height:"175",activity:"1.55"};Object.keys(a).forEach(function(e){var n=t(e);n&&(n.value=a[e])}),e()}),e()}();
+</script>
+<script src="/js/p1-share.js?v=12c4b411" defer></script>
+<script>
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: 'mquickcalc-embed-height', slug: "calorie-calculator", height: h }, '*'); } catch (e) {} }
+  }
+  if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.documentElement); } catch (e) {} }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  setTimeout(send, 80);
+})();
+</script>
+</body>
+</html>

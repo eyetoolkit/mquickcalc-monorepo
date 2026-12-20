@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compound Interest Calculator — embeddable widget | mQuickCalc Finance</title>
+<meta name="description" content="Compound Interest Calculator — free embeddable calculator from mQuickCalc Finance. Runs entirely in the visitor's browser.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://finance.mquickcalc.com/tools/compound-interest-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/site.css?v=958f302e">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  html,body{margin:0!important;padding:0!important;background:#fff;color:#0f172a}
+  body{padding:12px!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main.ep-page{padding:0!important;max-width:none!important;margin:0!important}
+  .ep-page .page-title{font-size:1.15rem;line-height:1.3;margin:0 0 10px;text-align:left}
+  .ep-page .calc-card{padding:12px;border:1px solid #e5e7eb;border-radius:8px;margin:0}
+  .ep-page .lede,.ep-page .prose,.ep-page .faq-list,.ep-page .ad-slot{display:none!important}
+  .ep-attr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;line-height:1.5;color:#6b7280}
+  .ep-attr a{color:#4f46e5;text-decoration:none}
+  .ep-attr a:hover{text-decoration:underline}
+</style>
+</head>
+<body data-site="embed">
+<main class="page ep-page" id="main-content">
+  <h1 class="page-title">Compound Interest Calculator</h1>
+  <div class="calc-card">
+  
+        <div class="row" style="margin-bottom:0">
+          <div>
+            <label class="f-label" for="principal">Starting amount (USD)</label>
+            <input id="principal" class="input" type="number" inputmode="decimal" min="0" step="1000" value="10000">
+          </div>
+          <div>
+            <label class="f-label" for="rate">Annual return (%)</label>
+            <input id="rate" class="input" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="7">
+          </div>
+        </div>
+  
+        <div class="row" style="margin-top:16px">
+          <div>
+            <label class="f-label" for="years">Time horizon (years)</label>
+            <input id="years" class="input" type="number" inputmode="numeric" min="1" max="60" step="1" value="20">
+          </div>
+          <div>
+            <label class="f-label" for="compound">Compound frequency</label>
+            <select id="compound" class="input">
+              <option value="12" selected>Monthly</option>
+              <option value="4">Quarterly</option>
+              <option value="1">Annually</option>
+            </select>
+          </div>
+        </div>
+  
+        <div class="row" style="margin-top:16px">
+          <div>
+            <label class="f-label" for="contrib">Regular contribution (USD)</label>
+            <input id="contrib" class="input" type="number" inputmode="decimal" min="0" step="50" value="500">
+          </div>
+          <div>
+            <label class="f-label" for="contribFreq">Contribution frequency</label>
+            <select id="contribFreq" class="input">
+              <option value="12" selected>Monthly</option>
+              <option value="26">Bi-weekly</option>
+              <option value="52">Weekly</option>
+              <option value="1">Annually</option>
+              <option value="0">None</option>
+            </select>
+          </div>
+        </div>
+  
+        <div style="margin-top:16px">
+          <label class="f-label" for="inflation">Annual inflation rate (%) — optional</label>
+          <input id="inflation" class="input" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3" placeholder="e.g. 3%">
+        </div>
+  
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+          <button id="calcBtn" class="btn">Calculate</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+      </div>
+  <div class="result" id="result">
+        <div style="text-align:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px">
+          <div class="big" id="finalVal">—</div>
+          <div class="dim">Final balance after <span id="finalYears">—</span> years</div>
+        </div>
+  
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+          <div class="cell">
+            <div class="lbl">Total contributions</div>
+            <div class="val" id="totalContrib">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Interest earned</div>
+            <div class="val" id="totalInt">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Inflation-adjusted</div>
+            <div class="val" id="realVal">—</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Real interest earned</div>
+            <div class="val" id="realInt">—</div>
+          </div>
+        </div>
+  
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="font-size:15px;font-weight:700;margin:0">Year-by-year breakdown</h3>
+            <button id="toggleYr" class="btn ghost" style="padding:8px 14px;font-size:13px">Show all</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:12px">
+              <thead>
+                <tr style="background:var(--bg-muted)">
+                  <th style="padding:8px 10px;text-align:left;font-weight:600;color:var(--muted)">Year</th>
+                  <th style="padding:8px 10px;text-align:right;font-weight:600;color:var(--muted)">Balance</th>
+                  <th style="padding:8px 10px;text-align:right;font-weight:600;color:var(--muted)">Contributed</th>
+                  <th style="padding:8px 10px;text-align:right;font-weight:600;color:var(--muted)">Interest</th>
+                  <th style="padding:8px 10px;text-align:right;font-weight:600;color:var(--muted)">Real value</th>
+                </tr>
+              </thead>
+              <tbody id="yrBody"></tbody>
+            </table>
+          </div>
+        </div>
+  
+        <p class="dim" style="margin-top:14px;font-size:12px">
+          Inflation-adjusted values use the Consumer Price Index (CPI) model — they show what the future balance is worth in today's dollars. Real interest is the nominal return minus inflation. These are projections, not guarantees. Past performance does not predict future returns.
+        </p>
+      </div>
+  <p class="ep-attr">
+    <a href="https://finance.mquickcalc.com/tools/compound-interest-calculator?utm_source=embed&utm_medium=iframe&utm_campaign=compound-interest-calculator" target="_blank" rel="noopener">Open the full calculator →</a>
+    <span>Powered by <a href="https://finance.mquickcalc.com/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">mQuickCalc Finance</a></span>
+  </p>
+</main>
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+  function fmt(n){return '$'+Math.round(n).toLocaleString('en',{minimumFractionDigits:0,maximumFractionDigits:0})}
+  function fmtShort(n){
+    if(n>=1e6)return '$'+(n/1e6).toFixed(1)+'M';
+    if(n>=1e3)return '$'+(n/1e3).toFixed(0)+'K';
+    return '$'+Math.round(n);
+  }
+
+  function compute(){
+    var P=parseFloat($('principal').value)||0;
+    var r=parseFloat($('rate').value)/100||0;
+    var years=parseInt($('years').value,10)||1;
+    var n=parseInt($('compound').value,10)||12;
+    var contrib=parseFloat($('contrib').value)||0;
+    var contribFreq=parseInt($('contribFreq').value,10)||0;
+    var inflation=parseFloat($('inflation').value)/100||0;
+
+    var nPerYear=n;
+    var ratePerPeriod=r/nPerYear;
+    var contribPerPeriod=contribFreq>0&&contrib>0? contrib*(contribFreq/nPerYear) : 0;
+
+    var balance=P;
+    var totalContrib=P;
+    var schedule=[];
+    for(var yr=1;yr<=years;yr++){
+      for(var m=0;m<nPerYear;m++){
+        balance=balance*(1+ratePerPeriod)+contribPerPeriod;
+      }
+      totalContrib=P+contribPerPeriod*nPerYear*yr;
+      var realVal=balance/Math.pow(1+inflation,yr);
+      schedule.push({
+        yr:yr,
+        balance:balance,
+        contributed:P+contribPerPeriod*nPerYear*yr,
+        interest:balance-(P+contribPerPeriod*nPerYear*yr),
+        real:realVal
+      });
+    }
+
+    var totalContribTotal=P+contribPerPeriod*nPerYear*years;
+    var totalInterest=balance-totalContribTotal;
+    var realFinal=balance/Math.pow(1+inflation,years);
+    var realInterest=realFinal-totalContribTotal;
+
+    $('finalVal').textContent=fmt(balance);
+    $('finalYears').textContent=years;
+    $('totalContrib').textContent=fmt(totalContribTotal);
+    $('totalInt').textContent=fmt(totalInterest);
+    $('realVal').textContent=fmt(realFinal);
+    $('realInt').textContent=fmt(realInterest);
+
+    // Summary: first 3, mid, last
+    var summary=[];
+    var seenIdx={};
+    [0,1,2,Math.floor(years/2),years-1].forEach(function(idx){
+      if(idx<0||idx>=schedule.length||seenIdx[idx])return;
+      seenIdx[idx]=1;
+      var s=schedule[idx];
+      var rowClass=idx===years-1?'style="font-weight:700"':'';
+      summary.push('<tr '+rowClass+'><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:left">Year '+s.yr+'</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:right">'+fmt(s.balance)+'</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:right">'+fmtShort(s.contributed)+'</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--ok)">'+fmtShort(s.interest)+'</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);text-align:right">'+fmt(realFinal>0?s.real:'—')+'</td></tr>');
+    });
+    $('yrBody').innerHTML=summary.join('');
+
+    // Full table
+    var fullRows=schedule.map(function(s){
+      return '<tr><td style="padding:5px 8px;border-bottom:1px solid var(--line)">'+s.yr+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right">'+fmt(s.balance)+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right">'+fmt(s.contributed)+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right">'+fmt(s.interest)+'</td><td style="padding:5px 8px;border-bottom:1px solid var(--line);text-align:right">'+fmt(s.real)+'</td></tr>';
+    });
+    $('fullBody').innerHTML=fullRows.join('');
+
+    $('result').classList.add('show');
+  }
+
+  // Inject full body placeholder
+  var fullBodyHTML='<tbody id="fullBody"></tbody>';
+  var yrBody=$('yrBody');
+  if(!document.getElementById('fullBody')){
+    var t=document.createElement('div');t.id='fullTableWrap';
+    t.innerHTML='<div id="fullWrap" style="display:none;margin-top:10px;max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--radius-md)"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead style="position:sticky;top:0;background:var(--bg-muted);z-index:1"><tr><th style="padding:7px 8px;text-align:left;font-weight:600;color:var(--muted)">Year</th><th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Balance</th><th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Contributed</th><th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Interest</th><th style="padding:7px 8px;text-align:right;font-weight:600;color:var(--muted)">Real value</th></tr></thead><tbody id="fullBody"></tbody></table></div>';
+    yrBody.parentNode.parentNode.appendChild(t);
+  }
+
+  $('toggleYr').addEventListener('click',function(){
+    var el=document.getElementById('fullWrap');
+    el.style.display=el.style.display==='none'?'block':'none';
+    this.textContent=el.style.display==='none'?'Show all':'Hide';
+  });
+
+  $('calcBtn').addEventListener('click',compute);
+  $('resetBtn').addEventListener('click',function(){
+    $('principal').value=10000;$('rate').value=7;$('years').value=20;
+    $('compound').value='12';$('contrib').value=500;$('contribFreq').value='12';
+    $('inflation').value=3;
+    $('result').classList.remove('show');
+  });
+
+  ['principal','rate','years','compound','contrib','contribFreq','inflation'].forEach(function(id){
+    var el=$(id);if(el)el.addEventListener('input',compute);
+  });
+
+  compute();
+})();
+</script>
+<script src="/js/p1-share.js?v=12c4b411" defer></script>
+<script>
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: 'mquickcalc-embed-height', slug: "compound-interest-calculator", height: h }, '*'); } catch (e) {} }
+  }
+  if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.documentElement); } catch (e) {} }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  setTimeout(send, 80);
+})();
+</script>
+</body>
+</html>

@@ -3,126 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Embed mQuickCalc converters — free iframe snippets</title>
-<meta name="description" content="Embed any mQuickCalc unit converter on your blog or site with a single iframe snippet. Free to use, runs entirely in the visitor's browser.">
-<link rel="canonical" href="https://mquickcalc.com/embed">
+<title>Embed mQuickCalc calculators — free iframe widgets</title>
+<meta name="description" content="Embed any mQuickCalc calculator on your blog or site with a single iframe snippet. Free, no sign-up, runs entirely in the visitor's browser.">
 <meta name="robots" content="noindex, follow">
-<meta property="og:title" content="Embed mQuickCalc converters">
-<meta property="og:description" content="Embed any mQuickCalc unit converter on your blog or site with a single iframe snippet.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://mquickcalc.com/embed">
-<meta property="og:image" content="https://mquickcalc.com/og-image.png">
-<meta property="og:site_name" content="mQuickCalc">
+<link rel="canonical" href="https://mquickcalc.com/embed/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/css/site.css?v=958f302e">
 <meta name="theme-color" content="#4f46e5">
 <style>
 .embed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:24px 0}
-.embed-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+.embed-card{border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:16px 18px;background:#fff}
+.embed-card:target{outline:2px solid var(--brand,#4f46e5);outline-offset:2px}
 .embed-card h3{margin:0 0 4px;font-size:15.5px}
-.embed-card p{margin:0 0 10px;font-size:13px;color:var(--muted)}
-.embed-card textarea{width:100%;height:64px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;color:#0f172a;resize:vertical}
+.embed-card p{margin:0 0 10px;font-size:13px;color:#6b7280}
+.embed-card textarea{width:100%;height:78px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line,#e5e7eb);border-radius:8px;background:#f8fafc;color:#0f172a;resize:vertical}
 .embed-actions{display:flex;gap:8px;align-items:center;margin-top:8px}
-.embed-actions button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
-.embed-actions button:hover{background:var(--brand-ink)}
+.embed-actions button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--brand,#4f46e5);background:var(--brand,#4f46e5);color:#fff;cursor:pointer}
 .embed-actions a{font-size:13px}
-.copy-ok{font-size:12px;color:#059669;font-weight:600}
 </style>
-  <link rel="stylesheet" href="/css/ui-fix.css?v=f2eb918b">
 </head>
 <body data-site="main">
-<a href="#main-content" class="skip-link">Skip to main content</a>
-
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="/">m<b>Quick</b>Calc</a>
-<nav><a href="/">All converters</a><a href="/embed/">Embeds</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
-</div></header>
-<div class="ad-slot ad-header" data-ad="header"></div>
-
-<main id="main-content" class="page">
-  <div class="wrap">
-    <h1 class="page-title">Embed a calculator on your site</h1>
-    <p class="lede">Every converter below can be dropped into your own page with one iframe. The tools are free, need no sign-up, and the maths runs in your visitor's browser — no data leaves their device.</p>
-
-    <div class="note" style="border-left:3px solid var(--brand);background:#fff;padding:14px 16px;border-radius:0 10px 10px 0;margin:18px 0;font-size:14px">
-      <strong>How to use:</strong> pick a converter, copy the snippet, paste it into your HTML where you want it to appear. The iframe is responsive (100% width) and lazily loaded, so it does not slow your page down. Attribution is appreciated but not required.
-    </div>
-
-    <div class="embed-grid" id="embed-grid"></div>
-
-    <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>Prefer a link?</h2>
-    <p>You can also link straight to any tool page — for example <a href="/tools/length-converter">Length Converter</a>, <a href="/tools/weight-converter">Weight Converter</a> or <a href="/tools/temperature-converter">Temperature Converter</a>.</p>
+<main class="page">
+  <h1 class="page-title">Embed a mQuickCalc calculator on your site</h1>
+  <p class="lede">Every calculator below can be dropped into your own page with one iframe. The tools are free, need no sign-up, and the maths runs in your visitor's browser — no data leaves their device.</p>
+  <div class="note" style="border-left:3px solid var(--brand,#4f46e5);padding:14px 16px;border-radius:0 10px 10px 0;margin:18px 0;font-size:14px">
+    <strong>How to use:</strong> pick a calculator, copy the snippet, paste it into your HTML where you want it to appear. The iframe is responsive (100% width) and lazily loaded. Results can be pre-filled with query parameters, so a link with your numbers opens the widget already populated. Attribution is appreciated; the widget shows a small "Powered by mQuickCalc" link back to us.
   </div>
-<!-- P0GROW:START -->
-<section class="eeat-trust" aria-label="About this tool" style="margin:24px 0;padding:15px 17px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--mist,#f7f8fb);font-size:13px;line-height:1.65;color:var(--text-dim)"><strong style="color:var(--ink);font-size:13.5px">Reviewed by a human, not generated and forgotten.</strong><span style="display:block;margin-top:4px">Written and reviewed by <strong>Jim</strong> (Maoming, China) · Last reviewed <time datetime="2026-11-16">2026-11-16</time> · Verified against published formulas before publishing. Figures are estimates — verify before relying on them.</span><span style="display:block;margin-top:6px"><a href="/editorial-policy">Editorial policy</a> · <a href="/about">About the operator</a> · <a href="/contact">Report an incorrect result</a> · <a href="/all-tools">All everyday tools</a></span></section>
-<!-- P0GROW:END -->
-<!-- P1RECENT:START -->
-<section class="p1-recent" aria-label="Recently used" style="display:none;margin:18px auto;max-width:1160px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-md)"><h2 style="font-size:15px;margin:0 0 8px">Recently used</h2><div id="p1-recent-links" style="display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px"></div></section><script>(function(){var s=document.getElementById("p1-recent-links");if(!s)return;try{var a=JSON.parse(localStorage.getItem("mquickcalc-recent")||"[]");if(!a.length)return;s.innerHTML=a.map(function(x){return "<a href=\""+x.href+"\">"+x.title+"</a>";}).join("");s.closest(".p1-recent").style.display="block";}catch(e){}})();</script>
-<!-- P1RECENT:END -->
+  <div class="embed-grid">
+      <div class="embed-card" id="length-converter">
+        <h3>Length Converter</h3>
+        <p>Convert length between cm, inches, feet, meters, yards, km, and miles instantly. Includes metric-imperial conversion formulas, real-world use cases…</p>
+        <textarea readonly aria-label="Embed code for Length Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/length-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Length Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/length-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Length Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/length-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="weight-converter">
+        <h3>Weight Converter</h3>
+        <p>Convert weight between kilograms, pounds, ounces, grams, stone and metric tons instantly. One value shows every unit at once, plus a quick-referenc…</p>
+        <textarea readonly aria-label="Embed code for Weight Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/weight-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Weight Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/weight-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Weight Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/weight-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="temperature-converter">
+        <h3>Temperature Converter</h3>
+        <p>Convert between Celsius, Fahrenheit and Kelvin instantly. Includes reference table for weather, cooking, and scientific use.</p>
+        <textarea readonly aria-label="Embed code for Temperature Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/temperature-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Temperature Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/temperature-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Temperature Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/temperature-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="height-converter">
+        <h3>Height Converter</h3>
+        <p>Convert height between cm and feet plus inches instantly. Type cm to get 5 ft 10 in, or enter feet/inches to get cm — with a reference table.</p>
+        <textarea readonly aria-label="Embed code for Height Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/height-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Height Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/height-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Height Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/height-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="area-converter">
+        <h3>Area Converter</h3>
+        <p>Convert area between m², ft², acres, hectares, and more. Includes real-world examples for property, flooring, roofing, and farmland. Instant result…</p>
+        <textarea readonly aria-label="Embed code for Area Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/area-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Area Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/area-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Area Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/area-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="volume-converter">
+        <h3>Volume Converter</h3>
+        <p>Convert volume between liters, milliliters, gallons, quarts, pints, cups and fluid ounces — including both US and UK imperial units. One value, eve…</p>
+        <textarea readonly aria-label="Embed code for Volume Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/volume-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Volume Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/volume-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Volume Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/volume-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="speed-converter">
+        <h3>Speed Converter</h3>
+        <p>Convert speed between km/h, mph, knots, m/s, and ft/s. Includes a speed limit reference table for drivers, travelers, and aviation.</p>
+        <textarea readonly aria-label="Embed code for Speed Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/speed-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Speed Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/speed-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Speed Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/speed-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="time-converter">
+        <h3>Time Converter</h3>
+        <p>Convert time between milliseconds, seconds, minutes, hours, days, weeks, months and years. Handles the awkward month length with the calendar-avera…</p>
+        <textarea readonly aria-label="Embed code for Time Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/time-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Time Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/time-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Time Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/time-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="angle-converter">
+        <h3>Angle Converter</h3>
+        <p>Convert between degrees, radians, gradians, arc-minutes, arc-seconds, and turns. Type one value — see every angle unit. For math, surveying, astron…</p>
+        <textarea readonly aria-label="Embed code for Angle Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/angle-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Angle Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/angle-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Angle Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/angle-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="energy-converter">
+        <h3>Energy Converter</h3>
+        <p>Convert food kcal, kJ, Wh, kWh, BTU, and ft-lb. Fitness tracking, electricity bills, HVAC furnace and AC sizing.</p>
+        <textarea readonly aria-label="Embed code for Energy Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/energy-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Energy Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/energy-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Energy Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/energy-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="power-converter">
+        <h3>Power Converter</h3>
+        <p>Convert between watts, kW, MW, mechanical hp, metric hp (PS), and BTU/h. For cars, solar panels, appliances, and electrical engineering.</p>
+        <textarea readonly aria-label="Embed code for Power Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/power-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Power Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/power-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Power Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/power-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="force-converter">
+        <h3>Force Converter</h3>
+        <p>Convert newtons, lbf, kgf, dynes, kilopounds, ounces-force. Physics, engineering, and weightlifting force calculations.</p>
+        <textarea readonly aria-label="Embed code for Force Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/force-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Force Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/force-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Force Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/force-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="pressure-converter">
+        <h3>Pressure Converter</h3>
+        <p>Convert between psi, bar, atm, kPa, mmHg, inHg, and torr. Type one value — see every pressure unit instantly. For tires, plumbing, and scuba diving.</p>
+        <textarea readonly aria-label="Embed code for Pressure Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/pressure-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Pressure Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/pressure-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Pressure Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/pressure-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="pressure-head-converter">
+        <h3>Pressure Head Converter</h3>
+        <p>Convert between pressure and fluid column height — m H2O, ft H2O, psi, bar, kPa. For plumbing, well pumps, scuba depth.</p>
+        <textarea readonly aria-label="Embed code for Pressure Head Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/pressure-head-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Pressure Head Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/pressure-head-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Pressure Head Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/pressure-head-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="flow-rate-converter">
+        <h3>Flow Rate Converter</h3>
+        <p>Convert L/min, GPM (US/UK), m³/h, and CFM. For plumbing, HVAC airflow, irrigation, and industrial fluid processes.</p>
+        <textarea readonly aria-label="Embed code for Flow Rate Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/flow-rate-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Flow Rate Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/flow-rate-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Flow Rate Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/flow-rate-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="frequency-converter">
+        <h3>Frequency Converter</h3>
+        <p>Convert hertz, kHz, MHz, GHz, RPM, and rad/s. For car engines, musical instruments, electrical grids, radio signals.</p>
+        <textarea readonly aria-label="Embed code for Frequency Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/frequency-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Frequency Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/frequency-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Frequency Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/frequency-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="wavelength-frequency-converter">
+        <h3>Wavelength-Frequency Converter</h3>
+        <p>Convert wavelength (nm, cm, m) ↔ frequency (Hz, MHz, GHz) across the EM spectrum. Covers radio, visible light, IR, and X-ray.</p>
+        <textarea readonly aria-label="Embed code for Wavelength-Frequency Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/wavelength-frequency-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Wavelength-Frequency Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/wavelength-frequency-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Wavelength-Frequency Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/wavelength-frequency-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="data-storage-converter">
+        <h3>Data Storage Converter</h3>
+        <p>Convert data storage between bits, bytes, KB, MB, GB, TB and their binary equivalents KiB, MiB, GiB, TiB. See why a 1 TB drive shows as 931 GB.</p>
+        <textarea readonly aria-label="Embed code for Data Storage Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/data-storage-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Data Storage Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/data-storage-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Data Storage Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/data-storage-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="data-transfer-rate-converter">
+        <h3>Data Transfer Rate Converter</h3>
+        <p>Convert bits/sec vs bytes/sec — decimal and binary prefixes (Mbps vs MiB/s). For internet speeds, Ethernet, streaming, bandwidth planning.</p>
+        <textarea readonly aria-label="Embed code for Data Transfer Rate Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/data-transfer-rate-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Data Transfer Rate Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/data-transfer-rate-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Data Transfer Rate Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/data-transfer-rate-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="fuel-consumption-converter">
+        <h3>Fuel Consumption Converter</h3>
+        <p>Convert fuel economy between MPG (US), MPG (UK), km/L, and L/100km. The European L/100km goes DOWN when efficiency goes UP — handled correctly.</p>
+        <textarea readonly aria-label="Embed code for Fuel Consumption Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/fuel-consumption-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Fuel Consumption Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/fuel-consumption-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Fuel Consumption Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/fuel-consumption-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="fuel-volume-converter">
+        <h3>Fuel Volume Converter</h3>
+        <p>Convert liters, US gallons, UK gallons, quarts, pints, fluid ounces. Critical for cooking, auto fluids, cross-country fuel price comparison.</p>
+        <textarea readonly aria-label="Embed code for Fuel Volume Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/fuel-volume-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Fuel Volume Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/fuel-volume-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Fuel Volume Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/fuel-volume-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="cooking-converter">
+        <h3>Cooking Converter</h3>
+        <p>Convert cooking measurements between cups, tablespoons, teaspoons, mL, and fluid ounces. Includes oven temperature chart for C, F, and gas mark.</p>
+        <textarea readonly aria-label="Embed code for Cooking Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/cooking-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Cooking Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/cooking-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Cooking Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/cooking-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="currency-converter">
+        <h3>Currency Converter</h3>
+        <p>Convert money between 40+ currencies with indicative mid-market rates. Enter an amount, pick the currency and see every value instantly — free, no…</p>
+        <textarea readonly aria-label="Embed code for Currency Converter" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/currency-converter" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Currency Converter — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/currency-converter&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Currency Converter — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/currency-converter">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="percentage-calculator">
+        <h3>Percentage Calculator</h3>
+        <p>What is X% of Y, X is what percent of Y, percentage change — formula shown.</p>
+        <textarea readonly aria-label="Embed code for Percentage Calculator" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/percentage-calculator" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Percentage Calculator — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/percentage-calculator&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Percentage Calculator — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/percentage-calculator">Open tool</a>
+        </div>
+      </div>
+      <div class="embed-card" id="unit-price-calculator">
+        <h3>Unit Price Calculator</h3>
+        <p>Compare price per unit between two pack sizes and see which is cheaper.</p>
+        <textarea readonly aria-label="Embed code for Unit Price Calculator" onclick="this.select()">&lt;iframe src="https://mquickcalc.com/embed/unit-price-calculator" width="100%" height="520" style="border:0;max-width:640px" loading="lazy" title="Unit Price Calculator — mQuickCalc"&gt;&lt;/iframe&gt;</textarea>
+        <div class="embed-actions"><button type="button" data-code="&lt;iframe src=&quot;https://mquickcalc.com/embed/unit-price-calculator&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:0;max-width:640px&quot; loading=&quot;lazy&quot; title=&quot;Unit Price Calculator — mQuickCalc&quot;&gt;&lt;/iframe&gt;">Copy code</button>
+          <a href="/tools/unit-price-calculator">Open tool</a>
+        </div>
+      </div>
+  </div>
+  <p class="text-muted">Embedding code changes the height attribute; the widget also reports its real height to the parent page via postMessage (<code>type: "mquickcalc-embed-height"</code>) if you want to resize it automatically.</p>
 </main>
-
-<footer id="site-footer" class="site-footer"></footer>
-
-<script src="/js/site-core.js?v=1fe2d83d"></script>
 <script>
-(function(){
-  var list = [
-    ["length-converter","Length Converter","cm, inches, feet, metres, miles"],
-    ["weight-converter","Weight Converter","kg, lb, stone, ounces, tonnes"],
-    ["temperature-converter","Temperature Converter","Celsius, Fahrenheit, Kelvin"],
-    ["height-converter","Height Converter","cm to feet/inches and back"],
-    ["area-converter","Area Converter","m², ft², acres, hectares"],
-    ["volume-converter","Volume Converter","litres, gallons, cups, fluid ounces"],
-    ["speed-converter","Speed Converter","km/h, mph, knots, m/s"],
-    ["time-converter","Time Converter","seconds, minutes, hours, days, weeks"],
-    ["angle-converter","Angle Converter","degrees, radians, gradians"],
-    ["energy-converter","Energy Converter","joules, calories, kWh, BTU"],
-    ["power-converter","Power Converter","watts, kW, horsepower, BTU/h"],
-    ["force-converter","Force Converter","newtons, lbf, kgf, dynes"],
-    ["pressure-converter","Pressure Converter","Pa, bar, psi, atm, mmHg"],
-    ["pressure-head-converter","Pressure Head Converter","head in metres vs pressure"],
-    ["flow-rate-converter","Flow Rate Converter","L/min, m³/h, gpm, cfs"],
-    ["frequency-converter","Frequency Converter","Hz, kHz, MHz, GHz"],
-    ["wavelength-frequency-converter","Wavelength Converter","wavelength ↔ frequency"],
-    ["data-storage-converter","Data Storage Converter","bytes, KB/MB/GB, KiB/MiB/GiB, PiB"],
-    ["data-transfer-rate-converter","Data Transfer Rate","Mbps, MB/s, Gbps"],
-    ["fuel-consumption-converter","Fuel Consumption Converter","L/100km, mpg (US/UK), km/L"],
-    ["fuel-volume-converter","Fuel Volume Converter","litres, US/UK gallons"],
-    ["cooking-converter","Cooking Converter","cups, grams, tablespoons, ounces"]
-  ];
-  var grid = document.getElementById("embed-grid");
-  var html = "";
-  list.forEach(function(item){
-    var slug = item[0], name = item[1], desc = item[2];
-    var src = "https://mquickcalc.com/embed/" + slug;
-    var code = '<iframe src="' + src + '" width="100%" height="480" frameborder="0" loading="lazy" title="' + name + ' — mQuickCalc"></iframe>';
-    html += '<div class="embed-card"><h3>' + name + '</h3><p>' + desc + '</p>'
-      + '<textarea readonly aria-label="Embed code for ' + name + '" onclick="this.select()">' + code.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</textarea>'
-      + '<div class="embed-actions"><button type="button" data-code="' + code.replace(/"/g, "&quot;") + '">Copy code</button>'
-      + '<a href="/tools/' + slug + '">Open tool →</a></div></div>';
-  });
-  grid.innerHTML = html;
-  grid.addEventListener("click", function(e){
-    var btn = e.target.closest("button[data-code]");
-    if(!btn) return;
-    var code = btn.getAttribute("data-code");
-    var done = function(){
-      var old = btn.textContent;
-      btn.textContent = "Copied";
-      setTimeout(function(){ btn.textContent = old; }, 1400);
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(done, function(){ fallback(); });
-    } else { fallback(); }
-    function fallback(){
-      var ta = btn.closest(".embed-card").querySelector("textarea");
-      ta.select(); document.execCommand("copy"); done();
-    }
-  });
-})();
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('button[data-code]');
+  if (!btn) return;
+  var code = btn.getAttribute('data-code');
+  var done = function () { var old = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = old; }, 1400); };
+  var fallback = function () { var ta = btn.closest('.embed-card').querySelector('textarea'); ta.select(); document.execCommand('copy'); done(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fallback); else fallback();
+});
 </script>
-<div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
-  <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 </body>
 </html>
