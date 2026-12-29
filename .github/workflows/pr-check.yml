@@ -33,6 +33,9 @@ jobs:
       - name: Gate 5 — Asset versioning (all /css/ /js/ refs carry ?v=)
         run: node tools/check-asset-versioning.mjs
 
+      - name: Gate 5b — Compare OG images (distinct, local, 1200x630 JPEG)
+        run: node tools/check-og-images.mjs
+
       - name: Verify file counts
         run: |
           for pkg in site-main site-finance site-health site-insurance; do

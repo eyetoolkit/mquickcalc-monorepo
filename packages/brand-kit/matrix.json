@@ -1,9 +1,9 @@
 {
-  "name": "versal matrix (mQuickCalc)",
-  "updated": "2026-11-16",
+  "name": "mQuickCalc brand matrix",
+  "updated": "2026-12-29",
   "items": [
     {
-      "label": "jsonversal",
+      "label": "JSONversal",
       "desc": "JSON / YAML tools",
       "href": "https://jsonversal.com",
       "external": true,
@@ -11,7 +11,7 @@
     },
     {
       "label": "mQuickCalc",
-      "desc": "67 clinical calculators",
+      "desc": "Unit converters & everyday tools",
       "href": "https://mquickcalc.com",
       "external": false,
       "kind": "chip",

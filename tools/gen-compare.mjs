@@ -63,29 +63,29 @@ const PAGES = [
       ['Number of units per tool', '<span class="yes">Every related unit in one table</span>', '<span class="yes">Very many</span>', '<span class="no">One unit pair at a time</span>'],
       ['Reads a value once, shows all units', '<span class="yes">Yes — the converter table</span>', '<span class="yes">Yes</span>', '<span class="no">Manual conversion</span>'],
       ['Works without an account', '<span class="yes">Yes</span>', '<span class="yes">Yes</span>', '<span class="yes">Yes</span>'],
-      ['Ad-free experience', '<span class="yes">Yes, and no tracking cookies</span>', '<span class="no">Ad-supported</span>', '<span class="yes">Yes</span>'],
+      ['Third-party display ads', '<span class="yes">None today</span>', '<span class="no">Ad-supported</span>', '<span class="mid">Varies by source</span>'],
       ['Covers finance / health / insurance too', '<span class="yes">Yes — four sites, ~200 tools</span>', '<span class="yes">Yes, far deeper</span>', '<span class="no">No</span>'],
       ['Breadth of exotic units', '<span class="mid">Everyday and engineering units</span>', '<span class="yes">Thousands, incl. obscure</span>', '<span class="mid">Varies by article</span>'],
-      ['Offline / no tracking', '<span class="yes">Yes, all math is client-side</span>', '<span class="yes">Yes</span>', '<span class="yes">Yes</span>'],
+      ['Browser-local computation', '<span class="yes">Yes, all math is client-side</span>', '<span class="mid">Varies by tool</span>', '<span class="yes">N/A — static tables</span>'],
     ],
-    verdict: 'Omni Calculator is the deeper catalogue — if you need an obscure unit or a formula with variables, it wins. For the common case (how many feet in 3 metres, what is 350°F in Celsius) mQuickCalc is the faster read because every unit is already on screen, there is nothing to click through, and no data is collected. Wikipedia remains the right place to understand why a unit is the size it is.',
+    verdict: 'Omni Calculator is the deeper catalogue — if you need an obscure unit or a formula with variables, it wins. For the common case (how many feet in 3 metres, what is 350°F in Celsius) mQuickCalc is the faster read because every unit is already on screen, there is nothing to click through, and calculator values are not sent to a tool server. Wikipedia remains the right place to understand why a unit is the size it is.',
   },
   {
     slug: 'bmi-calculator',
     title: 'BMI Calculator — mQuickCalc vs WebMD vs Mayo Clinic Calculator',
-    lede: 'BMI is twenty years old and still the first thing anyone is asked. Medical sites add tracking and ads around it; mQuickCalc computes it locally.',
+    lede: 'BMI is twenty years old and still the first thing anyone is asked. Health portals often wrap BMI tools in ads and navigation; mQuickCalc computes it directly in your browser.',
     tool: { name: 'BMI Calculator', url: 'https://health.mquickcalc.com/tools/bmi-calculator' },
     cols: ['Consideration', 'mQuickCalc Health', 'WebMD / health portals', 'Clinic calculators'],
     rows: [
       ['BMI with category', '<span class="yes">Yes, with the standard cut-offs</span>', '<span class="yes">Yes</span>', '<span class="yes">Yes</span>'],
       ['Metric and imperial', '<span class="yes">Both, switchable</span>', '<span class="yes">Both</span>', '<span class="mid">Varies</span>'],
-      ['Health data leaves the browser', '<span class="yes">Never</span>', '<span class="yes">Usually yes</span>', '<span class="yes">Yes</span>'],
-      ['Ads and tracking on the page', '<span class="yes">None</span>', '<span class="no">Ad-supported</span>', '<span class="mid">Varies</span>'],
+      ['Calculation input uploaded to a server', '<span class="yes">No — computed in your browser</span>', '<span class="mid">Varies by calculator</span>', '<span class="mid">Varies by calculator</span>'],
+      ['Third-party display ads on page', '<span class="yes">None today</span>', '<span class="no">Typically ad-supported</span>', '<span class="mid">Varies</span>'],
       ['Also BMR, TDEE, body fat', '<span class="yes">Yes, linked from the same site</span>', '<span class="yes">Yes</span>', '<span class="mid">Limited</span>'],
       ['Clinician-grade extras (Ponderal index, AHI)', '<span class="no">Not included</span>', '<span class="mid">Some</span>', '<span class="yes">Yes</span>'],
       ['Medical disclaimer shown', '<span class="yes">Yes</span>', '<span class="yes">Yes</span>', '<span class="yes">Yes</span>'],
     ],
-    verdict: 'A clinic calculator built by a hospital is the right reference when a specific clinical index is needed, and a medical portal is the right reference when you want the clinical context around the number. For a straightforward BMI read — and any of the derived figures (BMR, TDEE, body-fat estimate, calorie deficit) — mQuickCalc gives all of them without ads, cookies or a data trail. Weight is health data; there is no reason to broadcast it.',
+    verdict: 'A clinic calculator built by a hospital is the right reference when a specific clinical index is needed, and a medical portal is the right reference when you want the clinical context around the number. For a straightforward BMI read — and any of the derived figures (BMR, TDEE, body-fat estimate, calorie deficit) — mQuickCalc gives all of them on one page without display ads or an account, and the height and weight you enter stay in your browser during calculation. Weight is personal health data; keeping it local is one less thing to worry about.',
   },
   {
     slug: 'percentage-calculator',
@@ -97,29 +97,43 @@ const PAGES = [
       ['Several percentage modes on one page', '<span class="yes">% of, what %, % change, reverse %</span>', '<span class="yes">Yes</span>', '<span class="no">Manual</span>'],
       ['Explains the formula', '<span class="yes">Yes, with worked examples</span>', '<span class="mid">Varies</span>', '<span class="no">—</span>'],
       ['Distinguishes % from percentage points', '<span class="yes">Yes</span>', '<span class="mid">Rarely</span>', '<span class="mid">Common source of error</span>'],
-      ['Ad-free, no tracking', '<span class="yes">Yes</span>', '<span class="no">Ad-supported</span>', '<span class="yes">Yes</span>'],
-      ['Speed to answer', '<span class="yes">One page, no navigation</span>', '<span class="yes">One page</span>', '<span class="mid">Slow if error-prone</span>'],
+      ['Third-party display ads', '<span class="yes">None today</span>', '<span class="no">Ad-supported</span>', '<span class="yes">N/A — manual</span>'],
+      ['Speed to answer', '<span class="yes">One page, no navigation</span>', '<span class="yes">One page</span>', '<span class="mid">Depends on mental-math speed</span>'],
       ['Tip splitting included', '<span class="yes">Yes</span>', '<span class="mid">Separate tool</span>', '<span class="no">—</span>'],
     ],
     verdict: 'A general calculator site is perfectly fine for arithmetic. The reason this page exists is the distinction people consistently get wrong: a change from 20% to 25% is a 5 percentage-point move but a 25% relative change. mQuickCalc spells that out next to the answer, which is the part that actually prevents mistakes.',
   },
 ];
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ogTags = (title, desc, pageUrl, imgUrl, alt) => [
+  `<meta property="og:title" content="${esc(title)}">`,
+  `<meta property="og:description" content="${esc(desc)}">`,
+  `<meta property="og:type" content="website">`,
+  `<meta property="og:url" content="${esc(pageUrl)}">`,
+  `<meta property="og:site_name" content="mQuickCalc">`,
+  `<meta property="og:image" content="${esc(imgUrl)}">`,
+  `<meta property="og:image:width" content="1200">`,
+  `<meta property="og:image:height" content="630">`,
+  `<meta property="og:image:alt" content="${esc(alt)}">`,
+  `<meta name="twitter:card" content="summary_large_image">`,
+  `<meta name="twitter:title" content="${esc(title)}">`,
+  `<meta name="twitter:description" content="${esc(desc)}">`,
+  `<meta name="twitter:image" content="${esc(imgUrl)}">`,
+].join('\n');
 
 function render(p) {
-  // FAQPage structured data so "X vs Y" answers can cite the verdict directly.
-  const faqLd = {
+  // SoftwareApplication structured data only; FAQPage JSON-LD intentionally omitted
+  // (Google retired FAQ rich results and there is no FAQ accordion on the page).
+  const appLd = {
     '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': 'SoftwareApplication', name: `mQuickCalc — ${p.title.split('—')[0].trim()}`,
-        applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
-        url: `https://mquickcalc.com/compare/${p.slug}/`,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
-      { '@type': 'FAQPage', mainEntity: [ { '@type': 'Question',
-          name: `When should I use mQuickCalc instead of the alternative?`,
-          acceptedAnswer: { '@type': 'Answer', text: p.verdict.replace(/<[^>]+>/g, '') } } ] },
-    ],
+    '@type': 'SoftwareApplication',
+    name: `mQuickCalc — ${p.title.split('—')[0].trim()}`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    url: `https://mquickcalc.com/compare/${p.slug}/`,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
 
   const rows = p.rows.map(r => {
@@ -135,7 +149,8 @@ function render(p) {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.lede)}">
 <link rel="canonical" href="https://mquickcalc.com/compare/${p.slug}/">
-<script type="application/ld+json" is:inline>${JSON.stringify(faqLd)}</script>
+${ogTags(p.title, p.lede, `https://mquickcalc.com/compare/${p.slug}/`, `https://mquickcalc.com/og/compare-${p.slug}.jpg`, `${p.title.split('—')[0].trim()} — mQuickCalc comparison`)}
+<script type="application/ld+json" is:inline>${JSON.stringify(appLd)}</script>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/ui-fix.css">
 <script>(function(){var k="mquickcalc-theme",v=null;try{v=localStorage.getItem(k)}catch(e){}if(!v&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)v="dark";if(v)document.documentElement.setAttribute("data-theme",v)})();</script>
@@ -163,7 +178,7 @@ ${rows}
   <a href="/compare/percentage-calculator/"><strong>Percentage Calculator</strong><span>vs Calculator.net</span></a>
 </div>
 <h2>About mQuickCalc</h2>
-<p>mQuickCalc is a network of four sites — everyday converters, finance and creator fees, health metrics and insurance estimates — with about 200 calculators in total. Every calculation runs in the visitor's browser, so nothing you type is uploaded, there are no accounts, and the pages carry no advertising or tracking cookies.</p>
+<p>mQuickCalc is a network of four sites — everyday converters, finance and creator fees, health metrics and insurance estimates — with about 200 calculators in total. Tool calculations run in the visitor's browser: values entered into a calculator are not uploaded to a tool-processing server, and no account is required. Pages currently carry no third-party display ads; anonymous visit counts and Cloudflare Web Analytics are used for site measurement.</p>
 <p>Machine-readable catalogue: <a href="/llms.txt">llms.txt</a></p>
 </main>
 <footer><div class="wrap">© mQuickCalc · Estimates are for orientation — verify before relying on them. © 2026</div></footer>
@@ -197,6 +212,8 @@ const hub = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mQuickCalc vs other calculators — side-by-side comparisons</title>
 <meta name="description" content="Honest side-by-side comparisons of mQuickCalc against Omni Calculator, Calculator.net, WebMD and Wikipedia — including where the bigger tools win.">
+<link rel="canonical" href="https://mquickcalc.com/compare/">
+${ogTags('mQuickCalc vs other calculators — side-by-side comparisons', 'Honest side-by-side comparisons of mQuickCalc against Omni Calculator, Calculator.net, WebMD and Wikipedia — including where the bigger tools win.', 'https://mquickcalc.com/compare/', 'https://mquickcalc.com/og/compare-hub.jpg', 'mQuickCalc vs other calculators — side-by-side comparisons')}
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/ui-fix.css">
 <script>(function(){var k="mquickcalc-theme",v=null;try{v=localStorage.getItem(k)}catch(e){}if(!v&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)v="dark";if(v)document.documentElement.setAttribute("data-theme",v)})();</script>
@@ -214,9 +231,9 @@ const hub = `<!DOCTYPE html>
 ${cards}
 </div>
 <h2>Why comparisons exist</h2>
-<p>When you paste your height, your salary or a medical value into a calculator, that input leaves your browser on most sites. On mQuickCalc it does not: every calculation runs in the page itself, so there is nothing to send, nothing to store and no account to create. That is the whole difference — and it is the one worth weighing when the numbers are private.</p>
+<p>When you paste your height, your salary or a medical value into a calculator, some sites send that input to a server. On mQuickCalc, tool calculations run in the page itself: calculator inputs are not sent to a tool-processing server and no account is needed. (Like most sites, we collect anonymous page-view counts and Cloudflare Web Analytics for measurement.)</p>
 <h2>About mQuickCalc</h2>
-<p>Four sites — everyday converters, finance and creator fees, health metrics, insurance estimates — with about 200 calculators. No advertising or tracking cookies today.</p>
+<p>Four sites — everyday converters, finance and creator fees, health metrics, insurance estimates — with about 200 calculators. No third-party display ads today.</p>
 <p>Machine-readable catalogue: <a href="/llms.txt">llms.txt</a></p>
 </main>
 <footer><div class="wrap">© mQuickCalc · Estimates are for orientation — verify before relying on them. © 2026</div></footer>

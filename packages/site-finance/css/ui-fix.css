@@ -177,8 +177,8 @@ pre,code,.output-text{overflow-wrap:anywhere;word-break:break-word}
 [data-site="health"] .btn:not(.ghost){background:#b91c1c;color:#fff}
 [data-site="health"] .btn:not(.ghost):hover{background:#991b1b;color:#fff}
 /* the "All converters" style links on category pages */
-main a:not(.btn):not(.tool-card):not(.sister-card):not(.chip){color:var(--brand-ink)}
-:root[data-theme="dark"] main a:not(.btn):not(.tool-card):not(.sister-card):not(.chip){color:#a5b4fc}
+main a:not(.btn):not(.cta):not(.tool-card):not(.sister-card):not(.chip){color:var(--brand-ink)}
+:root[data-theme="dark"] main a:not(.btn):not(.cta):not(.tool-card):not(.sister-card):not(.chip){color:#a5b4fc}
 :root[data-theme="dark"] .result .dim,:root[data-theme="dark"] .result .cell .lbl,:root[data-theme="dark"] .lede{color:#cbd5e1}
 :root[data-theme="dark"] .site-footer a{color:#cbd5e1}
 .mq-drawer a{color:var(--uifix-ink)}
