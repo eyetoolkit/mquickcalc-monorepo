@@ -12,7 +12,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"All tools — mQuickCalc Health","url":"https://health.mquickcalc.com/all-tools","numberOfItems":34,"publisher":{"@type":"Organization","name":"mQuickCalc Health","url":"https://health.mquickcalc.com"}}</script>
 </head>
 <body data-site="health">
-<header class="site-header"><div class="wrap"><a class="brand" href="/">mQuickCalc Health</a></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">mQuickCalc Health</a></div><button type="button" id="open-search" class="search-btn" aria-label="Search tools (Ctrl+K)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="sb-hint">Search</span><kbd class="sb-kbd">Ctrl K</kbd></button></header>
 <main id="main-content"><div class="wrap">
 <h1>All 34 tools</h1>
 <p>Every tool runs in your browser. No sign-up, no upload, nothing stored. Filter by name or keyword.</p>
@@ -62,5 +62,5 @@
 <script src="/js/site-core.js?v=1fe2d83d" defer></script>
 <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 <script>(function(){var q=document.getElementById("cat-q"),em=document.getElementById("cat-empty");if(!q)return;var items=[].slice.call(document.querySelectorAll("#cat-list li[data-search]"));q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),n=0;items.forEach(function(li){var h=!v||li.getAttribute("data-search").indexOf(v)>=0;li.hidden=!h;if(h)n++;});if(em)em.hidden=n>0;});})();</script>
-</body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
 </html>

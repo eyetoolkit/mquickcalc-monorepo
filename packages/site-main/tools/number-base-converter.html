@@ -35,7 +35,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">m<b>Quick</b>Calc</a>
-    <nav><a href="/#converters">Converters</a><a href="/#calculators">Calculators</a><a href="/#everyday">Everyday</a><a href="/embed/">Embeds</a><a href="/about">About</a></nav>
+    <nav><a href="/#converters">Converters</a><a href="/#calculators">Calculators</a><a href="/#everyday">Everyday</a><a href="/embed/">Embeds</a><a href="/about">About</a></nav><button type="button" id="open-search" class="search-btn" aria-label="Search tools (Ctrl+K)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="sb-hint">Search</span><kbd class="sb-kbd">Ctrl K</kbd></button>
   </div>
 </header>
 <div class="ad-slot ad-header" data-ad="header"></div>
@@ -176,7 +176,7 @@
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 <!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-</body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
 </html>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does 0xFF mean?","acceptedAnswer":{"@type":"Answer","text":"Hex for 255 decimal, or 11111111 binary — one full byte. The 0x prefix marks hex; just type FF and set base to 16."}},{"@type":"Question","name":"Negative numbers?","acceptedAnswer":{"@type":"Answer","text":"JavaScript handles signed integers — yes, enter -42 decimal and we show it everywhere. Some languages use two's complement for negative binary."}},{"@type":"Question","name":"What is base 36?","acceptedAnswer":{"@type":"Answer","text":"Uses 0–9 + A–Z, so every number maps to digits and letters. Great for URL shorteners and compressing IDs: \"HELLO\" base 36 = 29,234,652 decimal (about 29.2 million)."}},{"@type":"Question","name":"How does conversion work?","acceptedAnswer":{"@type":"Answer","text":"JS <code>parseInt(str,base)</code> parses base 2–36; <code>n.toString(base)</code> converts back. We just wire both directions."}},{"@type":"Question","name":"Fractions?","acceptedAnswer":{"@type":"Answer","text":"Not in this version — integers only. Fractional bases get complicated (how do you write 0.1 in binary?). Stick to integers, and stay under 2^53 (9,007,199,254,740,991) — larger values lose precision in JavaScript."}}]}

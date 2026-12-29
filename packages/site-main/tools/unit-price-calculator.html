@@ -35,7 +35,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">m<b>Quick</b>Calc</a>
-    <nav><a href="/#converters">Converters</a><a href="/#calculators">Calculators</a><a href="/#everyday">Everyday</a><a href="/embed/">Embeds</a><a href="/about">About</a></nav>
+    <nav><a href="/#converters">Converters</a><a href="/#calculators">Calculators</a><a href="/#everyday">Everyday</a><a href="/embed/">Embeds</a><a href="/about">About</a></nav><button type="button" id="open-search" class="search-btn" aria-label="Search tools (Ctrl+K)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="sb-hint">Search</span><kbd class="sb-kbd">Ctrl K</kbd></button>
   </div>
 </header>
 <div class="ad-slot ad-header" data-ad="header"></div>
@@ -197,7 +197,7 @@
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
 <!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-</body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
 </html>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What unit should I use?","acceptedAnswer":{"@type":"Answer","text":"Any — as long as both products match. Ounces, pounds, liters, milliliters, or \"per item\". Enter the label you want verbatim."}},{"@type":"Question","name":"Coupons and sales?","acceptedAnswer":{"@type":"Answer","text":"Subtract coupon from the price before entering. $3.99 with $0.50 coupon → enter 3.49."}},{"@type":"Question","name":"Is bigger always cheaper?","acceptedAnswer":{"@type":"Answer","text":"No. \"Value\" sizes sometimes markup per unit because people assume bigger = better deal. This calculator catches those tricks."}},{"@type":"Question","name":"Organic vs conventional?","acceptedAnswer":{"@type":"Answer","text":"The calculator only answers \"which is cheaper\", not \"which is healthier/ethical\". Both questions are important — this one handles the first."}},{"@type":"Question","name":"Perishables twist","acceptedAnswer":{"@type":"Answer","text":"Unit price is less useful if you will not finish the larger size before it expires. For milk, bread, produce — factor in what you will actually consume."}}]}
