@@ -124,5 +124,49 @@ ECS 侧的 `deploy-watchdog.timer`（每 5 分钟）只服务 `eyetoolkit.com` �
 |---|---|---|
 | 2026-09-18 | 初版：固化 ECS 手动 `deploy.sh` 为唯一入口 | 当时 GitHub Actions 额度耗尽 / self-hosted runner 丢失 |
 | 2026-11-08 | **现行版**：改判 GitHub Actions `deploy.yml` 为唯一入口；ECS 脚本标记停用并禁止执行；补连续两次 push 一致性证据、残留 Git 集成清单、静态资源三层配套 | D1+D2 实测：Actions 已恢复且连续 6 次成功，ECS 51 天未运行且无定时任务；旧宪法会把后续开发带偏 |
+| 2026-12-30 | 补第 8 节：本地 Windows 直连 GitHub 日常开发流程（clone / 凭据 / 门禁 / PR 闭环）， NAS 容器降级为运维控制台 | 实测本地直连显著快于容器（本地 `git ls-remote` 约 4s vs 容器 `git fetch` 约 90s），且构建零外部依赖 |
 
 > 2026-09-18 旧版全文已废止，不再作为操作依据；其历史内容可从本仓库 git 历史查阅。
+
+---
+
+## 8. 本地 Windows 直连开发流程（2026-12-30 实测）
+
+**定位**：日常改代码、构建、跑门禁、提 PR 一律在本地 Windows 完成；飞牛 NAS `cf-tools` 容器仅作运维控制台 / 灾备副本，不再作为主力开发环境。
+
+### 8.1 一次性环境配置（已完成，勿重复）
+
+| 项 | 值 |
+|---|---|
+| 本地 clone | `D:\repos\mquickcalc-monorepo`、`D:\repos\jsonversal-monorepo` |
+| Git 身份 | `cf-dev <cf-dev@nas.local>` |
+| 换行保护 | `core.autocrlf=false`、`core.longpaths=true`、`credential.interactive=false` |
+| 凭据 | Windows GCM 存 `eyetoolkit` token；远程 URL 内嵌用户名 `https://eyetoolkit@github.com/...` |
+| 代理例外 | `git config --global http.https://github.com/.proxy ""`（绕过本地 `127.0.0.1:60044` 导致的 `schannel missing close_notify` / `CONNECT 502`） |
+
+> 若重新 clone，**先设 `core.autocrlf=false` 再 checkout**，否则整仓出现「新增行=删除行」的 CRLF 假脏（可用 `git diff --ignore-cr-at-eol` 验证是否纯换行差异）。
+
+### 8.2 日常闭环（6 步）
+
+```bash
+cd /d/repos/mquickcalc-monorepo
+git fetch origin --prune                     # 1. 同步远端，禁止基于过期 main 建分支
+git checkout -b <type>/<slug> origin/main    # 2. 从最新 origin/main 建分支
+# 3. 做改动（只改源码；packages/<site>/* 为 build 产物，勿手改）
+node tools/build.mjs                         # 4. 全量构建（零外部依赖）
+node tools/check-clean-urls.mjs              #    Gate 3
+node tools/check-author.mjs                  #    Gate 4
+node tools/check-asset-versioning.mjs        #    Gate 5
+node tools/check-og-images.mjs               #    Gate 5b
+git add -A && git commit -m "<type>(<scope>): <subject>"   # 5. Conventional Commits
+git push -u origin <type>/<slug>             # 6. 推分支 → 开 PR → 等 pr-check.yml 全绿
+```
+
+主线合并沿用 `PR → pr-check → squash merge → deploy.yml → wrangler pages deploy × 4`，禁止绕过 Actions 直传生产。
+
+### 8.3 注入器幂等提醒
+
+`tools/build.mjs` 的搜索面板 / 工具页升级以标记做幂等判断（`id="search-modal"`、`mqc-privacy`）。改模板后须先 `git checkout <base> -- packages/` 清旧产物再全量 build，否则已注入页不会刷新、产生重复 foot。
+
+**本地 build 仅作自检，不要把产物差异提交进 PR**：在已含产物的 clone 上重复 build 会产生大量非幂等漂移（`?v=` hash、`datePublished`、`<h2 id>`、TOC 注入位置），与 CI 从干净 checkout 的结果不一致。提交前执行 `git checkout -- packages/`，只 `git add` 真正的源码改动；产物由 CI `deploy.yml` 重新生成。
+
