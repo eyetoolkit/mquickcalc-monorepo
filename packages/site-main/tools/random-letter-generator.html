@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Random Letter Generator — Random Letters &amp; Sequences | mQuickCalc">
   <meta name="twitter:description" content="Generate random letters, letters+numbers, or a full A–Z random sequence. Free, no signup.">
   <meta name="twitter:site" content="@mquickcalc">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Random Letter Generator","url":"https://mquickcalc.com/tools/random-letter-generator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate random letters, letters+numbers, or a full A–Z random sequence. Choose case and length. Free, no signup, nothing uploaded.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-18","dateModified":"2026-12-29"}</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mquickcalc.com/"},{"@type":"ListItem","position":2,"name":"Random Letter Generator","item":"https://mquickcalc.com/tools/random-letter-generator"}]}
@@ -50,7 +50,7 @@
   <div class="wrap">
     <div class="page-hero-emoji">🔤</div>
 <h1 class="page-title">Random Letter Generator</h1>
-    <p class="lede">Create random letters, a letters-and-numbers mix, or a shuffled A–Z sequence. Set the case, set the length, hit generate. Runs entirely in your browser.</p>
+    <p class="lede">Create random letters, a letters-and-numbers mix, or a shuffled A–Z sequence. Set the case, set the length, hit generate. Runs entirely in your browser.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
     <div class="calc-card">
       <label for="type">What to generate</label>
       <select id="type" class="input">
@@ -89,27 +89,27 @@
     </div>
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
 
-<h2>How this letter generator works</h2>
+<h2 id="how-this-letter-generator-works">How this letter generator works</h2>
 <p>Random mode builds a character pool from your case choice plus optional numbers, then draws each position with <code>crypto.getRandomValues</code>. Sequence mode shuffles the 26 letters with a Fisher–Yates pass and returns the first N — so it is a true random permutation with no repeats.</p>
-<h2>What to use it for</h2>
+<h2 id="what-to-use-it-for">What to use it for</h2>
 <p>Make a random code for a quiz, a practice key, a name tag, or a quick placeholder string. Use "Full A–Z sequence" when you want a random order of the alphabet (e.g. a scramble for a memory drill) without any character appearing twice.</p>
         <div class="prose">
-      <h2>Random letters versus a full A to Z sequence</h2>
+      <h2 id="random-letters-versus-a-full-a-to-z-sequence">Random letters versus a full A to Z sequence</h2>
       <p>The two modes behave differently, and picking the wrong one is the most common way to get output you did not want. Random letters draws each character independently from the pool you selected, so a letter can appear two, three, or ten times in the same result. Ask for 20 mixed-case letters and you will usually see repeats.</p>
       <p>Full A to Z random sequence works on a shuffled pool instead. It takes the 52-character string made of the 26 uppercase letters followed by the 26 lowercase letters, shuffles it with a Fisher-Yates pass, and takes the first however many characters you asked for. Because it is a shuffle rather than a series of independent draws, no character can appear twice in the same result.</p>
       <p>One subtlety is easy to miss: the sequence pool is 52 characters, not 26. Each letter exists twice in it, once uppercase and once lowercase, so a sequence can contain both A and a. No single character repeats, but the same letter in two different cases can. The length in this mode is capped at 26, which is what the input label says, even though the pool itself holds 52 characters.</p>
 
-      <h2>What the case and number options change</h2>
+      <h2 id="what-the-case-and-number-options-change">What the case and number options change</h2>
       <p>In random letters mode the letter case selector sets the size of the pool. Mixed gives you 52 characters, the uppercase and lowercase alphabets combined. Uppercase or Lowercase narrows it to 26. Ticking Include numbers adds the ten digits 0 to 9 to whichever pool you picked, so mixed plus numbers gives 62 characters and lowercase plus numbers gives 36.</p>
       <p>The numbers option only applies in random letters mode. The sequence mode always works on the fixed 52-character upper and lower pool and ignores the case selector and the numbers checkbox entirely, so if you need digits in a non-repeating sequence you have to build it differently.</p>
       <p>Length in random letters mode has a floor of 1 and no ceiling. Leave the field empty and it falls back to 8. In sequence mode the length is clamped to between 1 and 26, so typing 40 gives you 26 rather than an error.</p>
 
-      <h2>Where the randomness comes from</h2>
+      <h2 id="where-the-randomness-comes-from">Where the randomness comes from</h2>
       <p>Both modes draw from the browser's crypto.getRandomValues, the same cryptographically secure source the platform uses for key material, rather than Math.random. That matters if you are generating quiz answers, practice keys, or throwaway codes where a predictable pattern would be a problem.</p>
       <p>Each draw takes a 32-bit unsigned integer and reduces it modulo the pool size. For a 52-character pool that leaves a residual bias of 48 values out of 4,294,967,296, a relative skew of about one part in a hundred million. That is far below anything you could detect in practice, and it is worth stating plainly rather than claiming the output is mathematically uniform.</p>
       <p>Nothing is generated on a server and nothing is stored. The result is written straight into the page, and the copy button hands it to your clipboard. Close the tab and it is gone.</p>
     </div>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>Does the full A to Z mode ever repeat a letter?</h3>
     <p>No single character repeats, because the mode shuffles a fixed pool and takes a slice rather than drawing with replacement. But the pool is 52 characters, the 26 uppercase letters plus the 26 lowercase letters, so the same letter can appear twice in different cases. A five-character sequence can legitimately contain both A and a. The maximum length is 26.</p>
@@ -145,7 +145,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-18">2026-11-18</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-this-letter-generator-works">How this letter generator works</a></li><li><a href="#what-to-use-it-for">What to use it for</a></li><li><a href="#random-letters-versus-a-full-a-to-z-sequence">Random letters versus a full A to Z sequence</a></li><li><a href="#what-the-case-and-number-options-change">What the case and number options change</a></li><li><a href="#where-the-randomness-comes-from">Where the randomness comes from</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav></div><!-- /mqc-duo --></main>
 
 <footer id="site-footer" class="site-footer"></footer>
 <div id="cookiebar" class="cookiebar">
@@ -215,6 +215,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
 <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

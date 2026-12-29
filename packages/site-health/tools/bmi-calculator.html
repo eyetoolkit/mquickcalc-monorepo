@@ -7,7 +7,7 @@
   <meta name="description" content="Free body calculator: BMI with WHO categories, BMR (Mifflin-St Jeor), TDEE by activity level, body fat %, waist-to-height ratio and calorie targets.">
   <link rel="canonical" href="https://health.mquickcalc.com/tools/bmi-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator","url":"https://health.mquickcalc.com/tools/bmi-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free all-in-one body calculator: BMI with WHO categories, BMR (Mifflin-St Jeor), TDEE by activity level, estimated body fat percentage, waist-to-height ratio, and daily calorie targets for weight loss or gain.","author":{"@type":"Person","@id":"https://health.mquickcalc.com/#person","name":"Jim","url":"https://health.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://health.mquickcalc.com/#organization","name":"mQuickCalc Health","url":"https://health.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://health.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
   <meta property="og:title" content="BMI Calculator — BMR, TDEE, Body Fat & Calorie Targets">
   <meta property="og:description" content="BMI, BMR, TDEE, body fat, waist-to-height ratio, and calorie targets — all in one free tool. Nothing stored, no account needed.">
@@ -52,7 +52,7 @@
   <div class="wrap">
     <div style="font-size:48px;line-height:1;text-align:center;margin-bottom:8px">📏</div>
     <h1 class="page-title">BMI Calculator</h1>
-    <p class="lede">BMI, BMR, TDEE, body fat, ideal weight, and calorie targets — all from one form. Uses the Mifflin-St Jeor equation for BMR and the Deurenberg formula for body fat estimation.</p>
+    <p class="lede">BMI, BMR, TDEE, body fat, ideal weight, and calorie targets — all from one form. Uses the Mifflin-St Jeor equation for BMR and the Deurenberg formula for body fat estimation.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
 
@@ -289,17 +289,17 @@
     </div>
 
   </div><!-- /.wrap -->
-    <h2>What each of the six outputs measures</h2>
+    <h2 id="what-each-of-the-six-outputs-measures">What each of the six outputs measures</h2>
     <p>BMI is weight in kilograms divided by height in metres squared. The tool classifies it against the WHO thresholds: under 18.5 underweight, 18.5 to 24.9 normal, 25 to 29.9 overweight, 30 and above obese. BMI is a screening statistic for populations, not a diagnosis for individuals, because it cannot distinguish muscle from fat.</p>
     <p>BMR is your basal metabolic rate — the calories your body uses at complete rest to keep organs functioning. This calculator uses the Mifflin-St Jeor equation: 10 times weight in kilograms, plus 6.25 times height in centimetres, minus 5 times age, plus 5 for males or minus 161 for females. TDEE multiplies that by your activity factor, so it estimates your actual daily burn rather than your resting floor.</p>
     <p>The body fat percentage comes from the Deurenberg formula, which predicts body fat from BMI, age, and sex rather than measuring it. The ideal weight range is simply the weight that would put your BMI between 18.5 and 24.9 at your height. The waist-to-height ratio, if you enter a waist measurement, divides waist by height and bands it as very low below 0.4, healthy below 0.5, elevated risk below 0.6, and high risk above that.</p>
 
-    <h2>Where these formulas are reliable and where they are not</h2>
+    <h2 id="where-these-formulas-are-reliable-and-where-they-are-not">Where these formulas are reliable and where they are not</h2>
     <p>Mifflin-St Jeor is the best-validated of the common BMR prediction equations for the general adult population, and it is more accurate than the older Harris-Benedict equation. Even so, its error is measured in hundreds of calories a day, which is larger than the 500-calorie deficit most people plan around. Your real TDEE is best determined by tracking your weight and intake for two to three weeks and adjusting.</p>
     <p>The Deurenberg body fat estimate is the weakest output here. It is derived from BMI, so it inherits every limitation of BMI and adds its own: it is least accurate for athletes with high muscle mass, for older adults who have lost muscle, and for pregnant people. A clinical-grade measurement needs DEXA, hydrostatic weighing, or skinfold calipers. Use the figure as a rough orientation only.</p>
     <p>BMI itself fails in predictable ways. A strength athlete with low body fat can read as obese; an older person who has lost muscle can read as normal while carrying a high fat percentage. Waist-to-height ratio is the more informative of the two for health risk, because central abdominal fat is a stronger predictor of cardiometabolic disease than total weight. If you only look at one number on this page, make it that one.</p>
 
-    <h2>What the calorie targets assume</h2>
+    <h2 id="what-the-calorie-targets-assume">What the calorie targets assume</h2>
     <p>The deficit target subtracts 500 kilocalories from your TDEE, and the surplus target adds 300. The 500-calorie deficit is a conventional choice rather than a calculated one: at roughly 7,700 kilocalories per kilogram of body fat, a 500-calorie daily deficit implies losing about 0.45 kg a week. That is a rate most people can sustain without losing muscle or rebounding.</p>
     <p>The 300-calorie surplus is deliberately smaller. Lean mass gain is slow and the muscle-building process is not efficient, so a large surplus mostly adds fat. A modest surplus combined with progressive resistance training and adequate protein builds muscle while keeping fat gain minimal, which is what most people actually want.</p>
     <p>Neither target should be followed blindly. A 500-calorie deficit on a low TDEE can put you below a safe intake, and the surplus is pointless without a training stimulus. Recalculate whenever your weight changes by more than about 5 percent or your activity level shifts, because both inputs to the equation move. And if you have a medical condition, are pregnant, or are managing an eating disorder, these targets are not appropriate without clinical guidance.</p>
@@ -313,7 +313,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#what-each-of-the-six-outputs-measures">What each of the six outputs measures</a></li><li><a href="#where-these-formulas-are-reliable-and-where-they-are-not">Where these formulas are reliable and where they are not</a></li><li><a href="#what-the-calorie-targets-assume">What the calorie targets assume</a></li></ul></nav></div><!-- /mqc-duo --></main>
 
 <footer class="site-footer">
   <div class="wrap" style="padding:0 20px">
@@ -548,6 +548,6 @@
 })();
 </script>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

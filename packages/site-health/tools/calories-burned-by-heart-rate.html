@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://health.mquickcalc.com/tools/calories-burned-by-heart-rate">
   <meta property="og:site_name" content="mQuickCalc Health">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calories Burned by Heart Rate","url":"https://health.mquickcalc.com/tools/calories-burned-by-heart-rate","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate calories burned during cardio exercise using heart rate.","author":{"@type":"Person","@id":"https://health.mquickcalc.com/#person","name":"Jim","url":"https://health.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://health.mquickcalc.com/#organization","name":"mQuickCalc Health","url":"https://health.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://health.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which heart rate formula is most accurate?","acceptedAnswer":{"@type":"Answer","text":"The Keytel formula (2001) used here is one of the more accurate published equations for healthy adults doing steady-state cardio. It uses sex, age, weight, heart rate, and duration. It is less accurate for HIIT, very high-intensity intervals, or people with heart-rate conditions."}},{"@type":"Question","name":"Does a higher heart rate always mean more calories burned?","acceptedAnswer":{"@type":"Answer","text":"Yes — and in this model the relationship is exactly linear. Every extra bpm adds a fixed amount: about 0.151 kcal/min for men and 0.107 kcal/min for women. So 120 to 140 bpm raises the burn by about 31% for men (34% for women), and 160 to 180 bpm adds another 19% (20% for women). The formula itself never flattens; real physiology does at high exertion, which is why very high heart rates are less reliable."}},{"@type":"Question","name":"How accurate are these calorie estimates?","acceptedAnswer":{"@type":"Answer","text":"Typically within 10-20% of measured values for steady-state cardio in healthy adults. Accuracy drops for interval training, resistance exercise, and people who are not average body composition. Treat the result as a planning estimate, not a precise measurement."}}]}</script>
   <script type="application/ld+json">
@@ -55,7 +55,7 @@
 <strong>Estimates only.</strong> Results use the Keytel heart-rate formula, accurate to roughly 10-20% for steady-state cardio. Treat as a planning estimate, not a precise measurement.
 </div>
     <h1 class="page-title">Calories Burned by Heart Rate</h1>
-    <p class="lede">Estimate calories burned during cardio exercise using the Keytel heart-rate formula. More accurate than generic "METs" calculators for steady-state cardio because it uses your actual heart rate during the activity.</p>
+    <p class="lede">Estimate calories burned during cardio exercise using the Keytel heart-rate formula. More accurate than generic "METs" calculators for steady-state cardio because it uses your actual heart rate during the activity.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
       <div class="row">
@@ -109,10 +109,10 @@
     </div>
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How this calculator works</h2>
+<h2 id="how-this-calculator-works">How this calculator works</h2>
     <p>Heart rate is a proxy for oxygen consumption, which in turn is a proxy for calorie burn. The Keytel formula (published 2001 in Journal of Sports Sciences) takes your sex, age, weight, average heart rate during the activity, and duration, and produces an estimate in kcal. The denominator 4.184 converts from kJ to kcal.</p>
 
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <h3>Which heart rate formula is most accurate?</h3>
     <p>The Keytel formula (2001) used here is one of the more accurate published equations for healthy adults doing steady-state cardio. It uses sex, age, weight, heart rate, and duration. It is less accurate for HIIT, very high-intensity intervals, or people with heart-rate conditions.</p>
     <h3>Does a higher heart rate always mean more calories burned?</h3>
@@ -121,7 +121,7 @@
     <p>Typically within 10-20% of measured values for steady-state cardio in healthy adults. Accuracy drops for interval training, resistance exercise, and people who are not average body composition. Treat the result as a planning estimate, not a precise measurement.</p>
 
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/target-heart-rate-calculator" class="tool-card"><div class="icon-row"><span class="emoji">❤️</span><div class="tc-title">Target Heart Rate</div></div><div class="tc-desc">Find your training zones by age and resting heart rate.</div></a>
         <a href="/tools/calories-burned-by-distance" class="tool-card"><div class="icon-row"><span class="emoji">🏃</span><div class="tc-title">Calories Burned by Distance</div></div><div class="tc-desc">Calories burned running or walking a given distance.</div></a>
@@ -142,9 +142,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-this-calculator-works">How this calculator works</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/calorie-calculator">Calorie Calculator</a></li>
       <li><a href="/tools/calorie-deficit-calculator">Calorie Deficit Calculator</a></li>
@@ -167,6 +167,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

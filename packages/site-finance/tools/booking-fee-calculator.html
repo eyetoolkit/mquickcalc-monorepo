@@ -7,7 +7,7 @@
   <meta name="description" content="Estimate Booking.com commission and your net revenue from hotel or short-stay bookings.">
   <link rel="canonical" href="https://finance.mquickcalc.com/tools/booking-fee-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Booking.com Fee Calculator","url":"https://finance.mquickcalc.com/tools/booking-fee-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate Booking.com commission and your net revenue from hotel or short-stay bookings.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Booking.com Fee Calculator — Free Tool | mQuickCalc Finance">
 <meta property="og:description" content="Estimate Booking.com commission and your net revenue from hotel or short-stay bookings.">
@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>🛏️</div>
 <h1 class="page-title">Booking.com Fee Calculator</h1>
-    <p class="lede">Booking.com charges a commission per booking, typically 15-25% depending on your contract and how the guest pays. Compare different commission tiers.</p>
+    <p class="lede">Booking.com charges a commission per booking, typically 15-25% depending on your contract and how the guest pays. Compare different commission tiers.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
 
@@ -88,27 +88,27 @@
 
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How Booking.com fees work</h2>
+<h2 id="how-bookingcom-fees-work">How Booking.com fees work</h2>
     <p>Booking.com's commission varies based on how guests pay. When guests book and pay online (OLB), the commission is higher because Booking handles payment processing. When guests book through Booking.com but pay at the hotel (OTA), the rate is lower. The 15-25% range covers this spectrum.</p>
     
     
     <div class="prose">
-      <h2>How the commission tiers map to programmes</h2>
+      <h2 id="how-the-commission-tiers-map-to-programmes">How the commission tiers map to programmes</h2>
       <p>The commission dropdown offers five rates: 10 percent for direct bookings, 15 percent for Standard with online booking plus online travel agents, 18 percent for Standard where the guest pays at the hotel, 22 percent for Standard with online payments, and 25 percent for Premium and top placements. The labels describe the programmes these rates are associated with, but the rate that actually applies to you is whatever your agreement says.</p>
       <p>On the default inputs of 200 per night for 3 nights, the gross is 600. At 18 percent your commission is 108.00 and you keep 492.00. At 15 percent the commission is 90.00 and you keep 510.00. At 25 percent it is 150.00 and you keep 450.00. The spread between the lowest and highest tier on a single three-night booking is 60.00.</p>
       <p>Because the commission is a flat percentage of gross revenue, the absolute cost scales linearly with the booking value and the nights. Doubling the nights doubles the commission, and so does doubling the rate. There is no fixed per-booking charge on this calculator, which is what distinguishes it from the Vrbo calculator on this site.</p>
 
-      <h2>Why the tax is calculated after commission, not on the gross</h2>
+      <h2 id="why-the-tax-is-calculated-after-commission-not-on-the-gross">Why the tax is calculated after commission, not on the gross</h2>
       <p>The tax field, when you use it, is applied to the gross minus the commission rather than to the gross itself. The model is that commission is deducted first, and tax is then charged on what remains. Whether that matches your jurisdiction depends on how your tax is assessed, so check before relying on the figure.</p>
       <p>With the default 600 gross at 18 percent commission and a 20 percent tax rate, the commission is 108.00, the tax base becomes 492.00, and the tax is 98.40 rather than the 120.00 you would get by applying 20 percent to the full 600. Your net is 393.60 and the effective rate is 34.40 percent.</p>
       <p>That effective rate is the number to watch once tax is in play. At 0 percent tax it equals the commission rate exactly, so the default 18 percent commission shows an effective rate of 18.00 percent. Add 20 percent tax and the effective rate jumps to 34.40 percent, which is a more honest picture of the total deduction than the commission rate alone.</p>
 
-      <h2>What the effective rate tells you</h2>
+      <h2 id="what-the-effective-rate-tells-you">What the effective rate tells you</h2>
       <p>The effective rate is commission plus tax, divided by gross, as a percentage. It is the share of the booking value that never reaches you, and it is the figure to compare between scenarios rather than the commission rate.</p>
       <p>Because both components are percentages of the gross or of a fixed fraction of it, the effective rate does not change with the size of the booking. A one-night stay at 200 and a ten-night stay at 200 have the same effective rate, just a different absolute deduction. That is a real difference from calculators that include a fixed per-booking fee, where short stays carry a heavier effective rate.</p>
       <p>The gross line above the commission is there so you can check the arithmetic. It should be exactly your nightly rate multiplied by your nights. If it is not, one of the two inputs is empty or not a number and has been treated as zero.</p>
     </div>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>Which commission rate should I pick?</h3>
     <p>Pick the rate your agreement actually specifies. The dropdown offers 10 percent for direct bookings, 15 percent for Standard with online booking and online travel agents, 18 percent for Standard where the guest pays at the hotel, 22 percent for Standard with online payments, and 25 percent for Premium and top placements. The labels describe the programmes these rates are associated with, but they are not a substitute for your contract.</p>
@@ -124,7 +124,7 @@
     <p>No. This calculator works on nightly rate multiplied by nights only, with no cleaning fee or per-booking fixed charge. If you need a cleaning fee in the commission base, the Airbnb calculator on this site includes one.</p>
     </div>
 <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid"><a href="/tools/airbnb-host-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🏡</span><div class="tc-title">Airbnb Host Fee</div></div><div class="tc-desc">Compare with Airbnb rates.</div></a><a href="/tools/vrbo-host-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🏖️</span><div class="tc-title">Vrbo Host Fee</div></div><div class="tc-desc">Vrbo pay-per-booking fees.</div></a><a href="/tools/paypal-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">💳</span><div class="tc-title">PayPal Fee</div></div><div class="tc-desc">Guest pays via PayPal — extra fees?</div></a></div>
     </div>
     <p class="upd">Last updated <time datetime="2026-09-13">September 13, 2026</time></p>
@@ -163,7 +163,7 @@
   </dl>
 </section>
 <!-- C1:VERIFY:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-bookingcom-fees-work">How Booking.com fees work</a></li><li><a href="#how-the-commission-tiers-map-to-programmes">How the commission tiers map to programmes</a></li><li><a href="#why-the-tax-is-calculated-after-commission-not-on-the-gross">Why the tax is calculated after commission, not on the gross</a></li><li><a href="#what-the-effective-rate-tells-you">What the effective rate tells you</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -188,6 +188,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

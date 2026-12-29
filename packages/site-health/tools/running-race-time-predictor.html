@@ -8,7 +8,7 @@
   
   <link rel="canonical" href="https://health.mquickcalc.com/tools/running-race-time-predictor">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Race Time Predictor","url":"https://health.mquickcalc.com/tools/running-race-time-predictor","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Predict race times for any distance from a recent result.","author":{"@type":"Person","@id":"https://health.mquickcalc.com/#person","name":"Jim","url":"https://health.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://health.mquickcalc.com/#organization","name":"mQuickCalc Health","url":"https://health.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://health.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Running Race Time Predictor —Predict 5K, 10K, Half, Marathon | mQuickCalc Health">
 <meta property="og:description" content="Predict your race time for any distance using Riegel, Cameron, or Vickers-Lloyd formulas. Enter a recent race result to estimate 5K, 10K, half maratho">
@@ -53,7 +53,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class='page-hero-emoji'>🏁</div>
 <h1 class="page-title">Race Time Predictor</h1>
-<p class="lede">Enter a recent race time to predict your finish time at any distance using three proven formulas: Riegel, Cameron, and Vickers-Lloyd.</p>
+<p class="lede">Enter a recent race time to predict your finish time at any distance using three proven formulas: Riegel, Cameron, and Vickers-Lloyd.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
 <div class="calc-card">
 <label for="knownDist">Known race distance</label>
@@ -89,25 +89,25 @@
 </div>
     
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How race prediction works</h2><p>Riegel formula: T₂ = T₁ × (D₂/D₁)^1.06. Exponent 1.06 accounts for physiological slowdown at longer distances. Works best for 2-3× distance range from known race. Example: 20-min 5K → ~41-min 10K.</p>
+<h2 id="how-race-prediction-works">How race prediction works</h2><p>Riegel formula: T₂ = T₁ × (D₂/D₁)^1.06. Exponent 1.06 accounts for physiological slowdown at longer distances. Works best for 2-3× distance range from known race. Example: 20-min 5K → ~41-min 10K.</p>
     <div class="prose">
-    <h2>What the exponent controls</h2>
+    <h2 id="what-the-exponent-controls">What the exponent controls</h2>
     <p>All three formulas have the same shape: predicted time equals your known time multiplied by the ratio of the two distances raised to an exponent. The only thing that differs between them is the exponent — 1.06 for Riegel, 1.05 for Cameron, and 1.07 for Vickers-Lloyd. A larger exponent means you slow down more as distance increases, so the same input produces a slower prediction for the marathon.</p>
     <p>The difference is not trivial. Take the defaults of 5 km in 25:30. Riegel at 1.06 predicts about 4:04:40 for the marathon, Cameron at 1.05 predicts about 3:59:30, and Vickers-Lloyd at 1.07 predicts about 4:09:55. That is a spread of more than ten minutes on the same input, decided entirely by which formula you select.</p>
     <p>Riegel is the default here because it is the most widely used and validated, and because its original 1977 paper showed a single exponent of 1.06 fitting a wide range of distances and runners reasonably well. Cameron's slightly lower exponent reflects a more optimistic view of endurance, and Vickers-Lloyd's higher exponent is deliberately conservative. None of the three is wrong; they are different assumptions about how fatigue accumulates.</p>
 
-    <h2>Where race prediction goes wrong</h2>
+    <h2 id="where-race-prediction-goes-wrong">Where race prediction goes wrong</h2>
     <p>The formulas assume you are equally trained at both distances. This is the biggest practical failure mode. A runner with a strong 5 km and no marathon training will predict a marathon time they cannot come close to, because the model has no way to know that their endurance base does not extend to 42 kilometres. Predictions are most reliable when you have trained for the target distance.</p>
     <p>They also assume your pacing is even and your effort is maximal in the known race. A 5 km run done as an easy training jog, or one run in hot conditions or on a hilly course, produces an input that does not represent your current fitness. The output is only as good as the race you feed in, and a recent, hard, flat, well-paced race is the best input available.</p>
     <p>Beyond about the half marathon, prediction error grows quickly. Individual responses to distance differ substantially — some runners are naturally better at long distances and some at short ones — and a single exponent cannot capture that. Treat a marathon or 50 km prediction as a rough guide, and expect reality to differ by several minutes either way.</p>
 
-    <h2>Using the prediction sensibly</h2>
+    <h2 id="using-the-prediction-sensibly">Using the prediction sensibly</h2>
     <p>The most valuable use is not predicting a marathon from a 5 km. It is the reverse: checking whether a goal time is plausible. If you want to break four hours in the marathon, the predictor tells you what 5 km or 10 km time that implies, and you can test whether you are currently capable of it. That turns an abstract goal into a concrete, measurable stepping stone.</p>
     <p>The second use is planning race pace. Once you have a predicted time, divide by distance to get a target pace, and train at that pace in race-specific sessions. Predicting a time you never rehearse is not useful; the prediction is a hypothesis that your training has to support.</p>
     <p>Finally, compare all three formulas rather than trusting one. When Riegel, Cameron, and Vickers-Lloyd agree closely, you can be more confident. When they diverge by a wide margin — which happens for long distances and for unusual distance ratios — the honest answer is that the prediction carries a lot of uncertainty, and your training should be built to be robust rather than to hit a specific number.</p>
 </div>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>How does race time prediction work?</h3>
     <p>The formulas use a power law: predicted time equals your known time multiplied by the ratio of the two distances raised to an exponent. Riegel uses 1.06, Cameron 1.05, and Vickers-Lloyd 1.07. A larger exponent means you slow down more as distance increases, so the same input produces a slower marathon prediction.</p>
     <h3>Which formula should I choose?</h3>
@@ -122,7 +122,7 @@
     <p>Yes, and that is the most useful application. Enter your target distance and goal time as the known race, and the predictor shows what that implies for shorter distances. If breaking four hours in the marathon implies a 5 km you cannot currently run, the goal needs a training plan rather than a better prediction.</p>
 </div>
 <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/target-heart-rate-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🎯</span><div class="tc-title">Target Heart Rate</div></div><div class="tc-desc">Simple % of max HR for fat burn, cardio, peak training.</div></a>
         <a href="/tools/pace-calculator" class="tool-card"><div class="icon-row"><span class="emoji">⏱️</span><div class="tc-title">Pace Calculator</div></div><div class="tc-desc">Convert min/mile ↔ min/km ↔ mph ↔ km/h instantly.</div></a>
@@ -140,7 +140,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-race-prediction-works">How race prediction works</a></li><li><a href="#what-the-exponent-controls">What the exponent controls</a></li><li><a href="#where-race-prediction-goes-wrong">Where race prediction goes wrong</a></li><li><a href="#using-the-prediction-sensibly">Using the prediction sensibly</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -161,6 +161,6 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does race time prediction work?","acceptedAnswer":{"@type":"Answer","text":"The formulas use a power law: predicted time equals your known time multiplied by the ratio of the two distances raised to an exponent. Riegel uses 1.06, Cameron 1.05, and Vickers-Lloyd 1.07. A larger exponent means you slow down more as distance increases, so the same input produces a slower marathon prediction."}},{"@type":"Question","name":"Which formula should I choose?","acceptedAnswer":{"@type":"Answer","text":"Riegel is the default because it is the most widely used and validated, and its original paper showed a single exponent of 1.06 fitting a wide range of distances well. Cameron at 1.05 tends to predict faster times and suits runners with strong endurance; Vickers-Lloyd at 1.07 is deliberately conservative. Comparing all three is more informative than trusting one."}},{"@type":"Question","name":"Why do the three formulas give different marathon times?","acceptedAnswer":{"@type":"Answer","text":"Because only the exponent differs. From a 5 km in 25:30, Riegel predicts about 4:04:40 for the marathon, Cameron about 3:59:30, and Vickers-Lloyd about 4:09:55 — a spread of more than ten minutes on identical input. The differences reflect different assumptions about how fatigue accumulates, not errors in the arithmetic."}},{"@type":"Question","name":"How accurate are marathon predictions from a 5 km time?","acceptedAnswer":{"@type":"Answer","text":"Moderately accurate at best, and error grows with distance. The formulas assume you are equally trained at both distances, which is rarely true — a runner with a strong 5 km and no marathon training will predict a time they cannot approach. Expect a marathon prediction to be off by several minutes in either direction."}},{"@type":"Question","name":"What distance should I use as my input?","acceptedAnswer":{"@type":"Answer","text":"Use a recent, hard, flat, well-paced race at a distance you have actually trained for. A training jog, a race in hot conditions, or a hilly course all produce inputs that do not represent your fitness. The closer your input race is to the target distance, the more reliable the prediction."}},{"@type":"Question","name":"Can I use this to check whether a goal time is realistic?","acceptedAnswer":{"@type":"Answer","text":"Yes, and that is the most useful application. Enter your target distance and goal time as the known race, and the predictor shows what that implies for shorter distances. If breaking four hours in the marathon implies a 5 km you cannot currently run, the goal needs a training plan rather than a better prediction."}}]}</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

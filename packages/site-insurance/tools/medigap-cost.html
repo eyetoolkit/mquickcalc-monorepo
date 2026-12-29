@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.4c7381e3.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Medigap (Medicare Supplement) Cost Estimator","url":"https://cover.mquickcalc.com/tools/medigap-cost","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate monthly premiums for Medicare Supplement plans A through N. Medigap covers what Medicare Parts A and B don't pay.","author":{"@type":"Person","@id":"https://cover.mquickcalc.com/#person","name":"Jim","url":"https://cover.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://cover.mquickcalc.com/#organization","name":"mQuickCalc Cover","url":"https://cover.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://cover.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cover.mquickcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Medigap Cost Estimator", "item": "https://cover.mquickcalc.com/tools/medigap-cost"}]}</script>
 
@@ -36,7 +36,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class="page-hero-emoji">👵</div>
 <h1 class="page-title">Medigap (Medicare Supplement) Cost Estimator</h1>
-<p class="lede">Estimate monthly premiums for Medicare Supplement plans A through N. Medigap covers what Medicare Parts A and B don't pay.</p>
+<p class="lede">Estimate monthly premiums for Medicare Supplement plans A through N. Medigap covers what Medicare Parts A and B don't pay.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 <div class="calc-card">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
 <div><label for="age">Age (65+)</label><input id="age" class="input" type="number" value="70"></div>
@@ -63,19 +63,19 @@
 <h3 style="margin:16px 0 4px">Can I get Medigap if I have pre-existing conditions?</h3><p style="color:var(--ink-2);margin:0">During your Medigap open enrollment period (6 months after turning 65 and getting Part B), carriers CANNOT deny you or charge extra for pre-existing conditions. After that window, they can use medical underwriting — and many carriers will deny or charge more. If you're 65 or approaching it, mark your calendar.</p>
 </details>
 
-      <h2>What Medigap actually does</h2>
+      <h2 id="what-medigap-actually-does">What Medigap actually does</h2>
     <p>Original Medicare — Parts A and B — leaves you with deductibles, coinsurance and copayments that are uncapped on the Part B side. There is no annual out-of-pocket maximum in Original Medicare, which means a serious illness can produce an unbounded exposure. A Medigap policy, formally a Medicare Supplement, pays some or all of those cost-sharing amounts on top of Medicare. It is secondary insurance: Medicare pays first, Medigap pays what Medicare approves, and you pay whatever is left.</p>
     <p>The plans are standardised by federal law, lettered A through N, so a Plan G from one carrier pays exactly the same benefits as a Plan G from another. The only differences between carriers are the premium, the underwriting, the customer service and the rate-increase history. That standardisation is why shopping the premium is the whole strategy — there is no reason to pay more for the same letter.</p>
 
-    <h2>How this estimate is built</h2>
+    <h2 id="how-this-estimate-is-built">How this estimate is built</h2>
     <p>The estimator starts from a base monthly premium per plan letter — $85 for Plan K, $90 for A, $110 for N, $140 for D, $150 for B, $155 for G, $175 for C, and $195 for F — reflecting the relative generosity of each plan's cost-sharing. It then compounds at 5% per year of age above 65, and applies a 10% male loading. The result is the estimated monthly premium and its annual equivalent.</p>
     <p>The 5% annual escalation is the important part, and it is a simplification. Real Medigap premiums grow through two separate mechanisms: the age-related increase, which is built into the pricing method, and the loss-ratio increase, which every carrier files when its claims exceed its pricing assumptions. The second is what produces the occasional double-digit jumps that make headlines, and it is not predictable from your age.</p>
 
-    <h2>What this estimate leaves out</h2>
+    <h2 id="what-this-estimate-leaves-out">What this estimate leaves out</h2>
     <p>It does not model the pricing method, which varies by state and by carrier and changes the long-run cost dramatically. Issue-age pricing locks your rate at the age you buy and only rises with inflation; attained-age pricing starts lower and rises as you age; community-rated pricing charges everyone in an area the same regardless of age. Two policies with the same premium at 65 can differ by thousands of dollars in total cost by 80, and the cheapest premium today is often not the cheapest over a lifetime.</p>
     <p>It also does not model the Plan F and Plan C restriction: those plans are closed to anyone who became eligible for Medicare on or after 1 January 2020, so most people now buy Plan G, which covers everything Plan F does except the Part B deductible. It does not model state-specific rules, the fact that Massachusetts, Minnesota and Wisconsin use different standardisation, or the high-deductible variants of Plan G and Plan F, which trade a much lower premium for a large annual deductible.</p>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>Which Medigap plan is best?</h3>
     <p>Plan G is the most common choice for new enrollees because it covers everything except the Part B deductible, which is small and fixed. Plan N is cheaper and a good option if you are healthy and willing to accept small copays for office visits and emergency room visits that do not result in admission. Plan K and Plan L offer lower premiums in exchange for cost sharing and an annual out-of-pocket cap. Avoid Plan F and C if you became eligible for Medicare in 2020 or later — you cannot buy them.</p>
     <h3>When should I buy Medigap?</h3>
@@ -91,7 +91,7 @@
 </div>
 <div class="related-section">
       <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>Related calculators</h2>
+<h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/health-insurance-premium" class="tool-card"><div class="icon-row"><span class="emoji">🏥</span><div class="tc-title">Health Insurance Premium Estimator</div></div><div class="tc-desc">ACA metal tiers, age, and income factors.</div></a>
         <a href="/tools/ltc-insurance" class="tool-card"><div class="icon-row"><span class="emoji">👵</span><div class="tc-title">Long-Term Care Insurance Cost Calculator</div></div><div class="tc-desc">Buy at 55 vs 65 — early bird savings.</div></a>
@@ -110,9 +110,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#what-medigap-actually-does">What Medigap actually does</a></li><li><a href="#how-this-estimate-is-built">How this estimate is built</a></li><li><a href="#what-this-estimate-leaves-out">What this estimate leaves out</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/health-insurance-premium">Health Insurance Premium Estimator</a></li>
       <li><a href="/tools/ltc-insurance">Long-Term Care Insurance Cost Calculator</a></li>
@@ -130,5 +130,5 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body></html>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body></html>

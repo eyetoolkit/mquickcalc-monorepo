@@ -7,7 +7,7 @@
   <meta name="description" content="Compare seller fees across 6 platforms (eBay, Etsy, Amazon, Shopify, PayPal, Stripe) side-by-side. See which platform keeps the most for you.">
   <link rel="canonical" href="https://finance.mquickcalc.com/tools/multi-platform-fee-comparison">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Multi-Platform Fee Comparison","url":"https://finance.mquickcalc.com/tools/multi-platform-fee-comparison","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare seller fees across 6 platforms (eBay, Etsy, Amazon, Shopify, PayPal, Stripe) side-by-side. See which platform keeps the most for you.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Multi-Platform Fee Comparison — Free Tool | mQuickCalc Finance">
 <meta property="og:description" content="Compare seller fees across 6 platforms (eBay, Etsy, Amazon, Shopify, PayPal, Stripe) side-by-side. See which platform keeps the most for you.">
@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>🔀</div>
 <h1 class="page-title">Multi-Platform Fee Comparison</h1>
-    <p class="lede">ONE input, SIX results. Enter your sale amount once and instantly compare what you'd net on every major platform. The only calculator you need to decide where to sell.</p>
+    <p class="lede">ONE input, SIX results. Enter your sale amount once and instantly compare what you'd net on every major platform. The only calculator you need to decide where to sell.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
     <div class="calc-card">
 
       <label for="salePrice">Item sale price ($)</label>
@@ -68,26 +68,26 @@
     </div>
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How the comparison works</h2>
+<h2 id="how-the-comparison-works">How the comparison works</h2>
     <p>Each platform uses a different fee structure: percentage of sale, fixed per-item, tiered by category, or combinations thereof. This tool applies each platform's standard rate to your input sale amount. Some platforms have category-specific exceptions (e.g., eBay Books, Amazon Jewelry) — check individual calculators for fine-grained numbers.</p>
     
         <div class="prose">
-      <h2>What each column in the comparison table means</h2>
+      <h2 id="what-each-column-in-the-comparison-table-means">What each column in the comparison table means</h2>
       <p>The table ranks six selling platforms by how much you keep on the order you entered. Platform is self-explanatory. Fee percent shows the headline rate structure for that platform, such as 13.6 percent plus 0.40 for eBay, rather than a computed effective rate. Fee in dollars is the actual deduction on your inputs. Net is what you keep. The last column is the difference between your net on that row and the best net in the table, shown as a negative amount, with Best on the winning row.</p>
       <p>The fee is calculated as your item revenue multiplied by the platform percentage, plus the fixed charge. The fixed charge is added once per order, not once per item, so a quantity of ten is treated as one order of ten items. Shipping is added to the subtotal you keep but is not part of the fee base, so the percentage applies to item revenue only.</p>
       <p>The effective rate shown in the table is the fee divided by the full subtotal including shipping, which is why it can sit slightly below the headline percentage when you charge shipping.</p>
 
-      <h2>The fees this comparison does not include</h2>
+      <h2 id="the-fees-this-comparison-does-not-include">The fees this comparison does not include</h2>
       <p>The Amazon FBA row is the one to read with care. It models only the 15 percent referral fee. The FBA fulfillment fee, which varies by item size and weight and is often larger than the referral fee on small items, is not included at all. The row note says so, but the ranking does not account for it, so Amazon appearing last is not the same as Amazon being worst.</p>
       <p>None of the rows include subscription or monthly platform fees, listing fees, chargeback fees, currency conversion, or the cost of returns. Shopify Payments and Stripe both assume you are already paying for a store, and that cost does not appear anywhere in the comparison.</p>
       <p>The rates themselves are the ones this tool applies. Platforms change their fee structures regularly and vary them by category, country, and account tier, so treat the table as a consistent comparison on a fixed set of assumptions rather than a current quote. Use the individual calculators on this site when you need precision on one platform.</p>
 
-      <h2>Why the ranking changes with order size</h2>
+      <h2 id="why-the-ranking-changes-with-order-size">Why the ranking changes with order size</h2>
       <p>Every platform in the table combines a percentage with a fixed charge, except Amazon FBA which has no fixed charge at all. The percentage scales with the order; the fixed charge does not. On small orders the fixed charge dominates and the low-percentage platforms lose their advantage.</p>
       <p>On a 100 order, Stripe is cheapest at a 3.20 fee and a 96.80 net, PayPal is next at 3.48, and Shopify at 3.50. eBay takes 14.00 and Amazon 15.00. The spread between best and worst is 11.80.</p>
       <p>Drop the order to 5 and the picture shifts. Stripe still wins at a 0.45 fee, but its effective rate has risen from 3.20 to 8.90 percent, and eBay has moved to last place at a 21.60 percent effective rate, ahead of nothing. At 1,000 the fixed charges become rounding errors: Stripe's effective rate falls to 2.93 percent and eBay's to 13.64 percent. The ranking is stable across these sizes, but the effective rates are not, and a platform with a low percentage and a high fixed fee will always look worse on small orders.</p>
     </div>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>Which platform is cheapest?</h3>
     <p>On the rates this tool applies, Stripe is cheapest at every order size tested: a 3.20 fee on a 100 order, 0.45 on a 5 order, and 29.30 on a 1,000 order. But Stripe and Shopify Payments both assume you already have a store, and that cost is not in the table, so the ranking is a comparison of transaction fees only.</p>
@@ -102,7 +102,7 @@
     <h3>Why does the effective rate drop on larger orders?</h3>
     <p>Because the fixed charge is a smaller share of a bigger order. Stripe's effective rate is 8.90 percent on a 5 order, 3.20 percent on a 100 order, and 2.93 percent on a 1,000 order. The percentage component stays the same throughout; only the fixed charge's contribution shrinks.</p>
     </div>
-<div class="related-section"><h2>Related calculators</h2><div class="tool-grid"><a href="/tools/ebay-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🅴🅱️</span><div class="tc-title">eBay Fee Calculator</div></div><div class="tc-desc">Precise eBay rates by category.</div></a><a href="/tools/etsy-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🧶</span><div class="tc-title">Etsy Fee Calculator</div></div><div class="tc-desc">Etsy listing + transaction + payment.</div></a><a href="/tools/amazon-fba-revenue-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📦</span><div class="tc-title">Amazon FBA</div></div><div class="tc-desc">FBA + referral + shipping.</div></a></div></div>
+<div class="related-section"><h2 id="related-calculators">Related calculators</h2><div class="tool-grid"><a href="/tools/ebay-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🅴🅱️</span><div class="tc-title">eBay Fee Calculator</div></div><div class="tc-desc">Precise eBay rates by category.</div></a><a href="/tools/etsy-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🧶</span><div class="tc-title">Etsy Fee Calculator</div></div><div class="tc-desc">Etsy listing + transaction + payment.</div></a><a href="/tools/amazon-fba-revenue-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📦</span><div class="tc-title">Amazon FBA</div></div><div class="tc-desc">FBA + referral + shipping.</div></a></div></div>
     <p class="upd">Last updated <time datetime="2026-09-13">Sep 13, 2026</time></p>
     <p class="note" style="margin-top:22px;"></p>
     <p class="note"><a href="/">&larr; Back to all tools</a></p>
@@ -139,7 +139,7 @@
   </dl>
 </section>
 <!-- C1:VERIFY:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-the-comparison-works">How the comparison works</a></li><li><a href="#what-each-column-in-the-comparison-table-means">What each column in the comparison table means</a></li><li><a href="#the-fees-this-comparison-does-not-include">The fees this comparison does not include</a></li><li><a href="#why-the-ranking-changes-with-order-size">Why the ranking changes with order size</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -164,6 +164,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

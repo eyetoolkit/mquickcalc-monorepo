@@ -7,7 +7,7 @@
   <meta name="description" content="Free online stopwatch with lap tracking, millisecond precision, and big readable display. Start, pause, reset, and log laps.">
   <link rel="canonical" href="https://mquickcalc.com/tools/stopwatch">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Stopwatch","url":"https://mquickcalc.com/tools/stopwatch","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online stopwatch with lap tracking, millisecond precision, and big readable display. Start, pause, reset, and log laps.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
   <meta property="og:title" content="Stopwatch — Free Online Timer | mQuickCalc">
   <meta property="og:description" content="Free online stopwatch with lap tracking, millisecond precision, and big readable display. Start, pause, reset, and log laps.">
@@ -45,7 +45,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>⏱️</div>
 <h1 class="page-title">Stopwatch</h1>
-    <p class="lede">A big, clean online stopwatch. Start, pause, log laps, or reset. Millisecond precision, zero signup.</p>
+    <p class="lede">A big, clean online stopwatch. Start, pause, log laps, or reset. Millisecond precision, zero signup.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
     <div class="calc-card">
       <div style="text-align:center;padding:18px 0 8px;font-family:ui-monospace,Menlo,monospace;font-size:2.5rem;font-weight:500;letter-spacing:2px;" id="bigVal">00:00:00.000</div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;">
@@ -59,11 +59,11 @@
       </div>
     </div>
 <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How this stopwatch works</h2>
+<h2 id="how-this-stopwatch-works">How this stopwatch works</h2>
 <p>We use <code>performance.now()</code> for high-precision timing and <code>requestAnimationFrame</code> for smooth display updates. Unlike interval-based timers, the accumulated time is always correct — even if you switch browser tabs, because the math runs on real timestamps, not frame counts.</p>
-<h2>What to use it for</h2>
+<h2 id="what-to-use-it-for">What to use it for</h2>
 <p>Time yourself cooking pasta, measure a 40-yard dash, track how long you focus before checking phone again, or settle a bet. Click <strong>Lap</strong> mid-run to mark a split — every lap is appended to a list below.</p>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>How precise is this?</h3>
     <p>The display shows milliseconds. Browser tab throttling keeps actual accuracy in the ±20 ms range, which is plenty for cooking, sports training, and everyday use.</p>
@@ -77,7 +77,7 @@
     <p>When the tab is backgrounded or the machine is under load, Chrome throttles rAF. Timing itself is never affected — only how often the screen refreshes.</p>
     </div>
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/countdown-timer" class="tool-card"><div class="icon-row"><span class="emoji">⏳</span><div class="tc-title">Countdown Timer</div></div><div class="tc-desc">Count down to zero with alarm.</div></a>
         <a href="/tools/work-hours-calculator" class="tool-card"><div class="icon-row"><span class="emoji">⏰</span><div class="tc-title">Work Hours</div></div><div class="tc-desc">Add up daily work hours.</div></a>
@@ -100,9 +100,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-this-stopwatch-works">How this stopwatch works</a></li><li><a href="#what-to-use-it-for">What to use it for</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/countdown-timer">Countdown Timer</a></li>
       <li><a href="/tools/work-hours-calculator">Work Hours</a></li>
@@ -168,8 +168,8 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How precise is this?","acceptedAnswer":{"@type":"Answer","text":"The display shows milliseconds. Browser tab throttling keeps actual accuracy in the ±20 ms range, which is plenty for cooking, sports training, and everyday use."}},{"@type":"Question","name":"Will it keep running in the background?","acceptedAnswer":{"@type":"Answer","text":"Yes — elapsed time is calculated from real wall-clock timestamps, not frame counts. When you return to the tab the display catches up instantly."}},{"@type":"Question","name":"How do I record split times?","acceptedAnswer":{"@type":"Answer","text":"Click <strong>Lap</strong> while running. Each entry shows the cumulative time at that click."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Fully responsive, big buttons for fat fingers. Add to home screen for one-tap access."}},{"@type":"Question","name":"Why does the display sometimes stutter?","acceptedAnswer":{"@type":"Answer","text":"When the tab is backgrounded or the machine is under load, Chrome throttles rAF. Timing itself is never affected — only how often the screen refreshes."}}]}

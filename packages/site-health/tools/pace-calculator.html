@@ -7,7 +7,7 @@
   <meta name="description" content="Instantly convert running pace between minutes per mile, minutes per kilometer, miles per hour, and kilometers per hour. Perfect for runners and cyclists.">
   <link rel="canonical" href="https://health.mquickcalc.com/tools/pace-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pace Calculator","url":"https://health.mquickcalc.com/tools/pace-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert running/cycling pace between all common units.","author":{"@type":"Person","@id":"https://health.mquickcalc.com/#person","name":"Jim","url":"https://health.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://health.mquickcalc.com/#organization","name":"mQuickCalc Health","url":"https://health.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://health.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Pace Calculator —Convert Running Pace Units | mQuickCalc Health">
 <meta property="og:description" content="Instantly convert running pace between minutes per mile, minutes per kilometer, miles per hour, and kilometers per hour. Perfect for runners and cycli">
@@ -52,7 +52,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class='page-hero-emoji'>⏱️</div>
 <h1 class="page-title">Pace Calculator</h1>
-<p class="lede">Convert running or cycling pace between minutes per mile, minutes per kilometer, miles per hour, and kilometers per hour — all four units update instantly as you type.</p>
+<p class="lede">Convert running or cycling pace between minutes per mile, minutes per kilometer, miles per hour, and kilometers per hour — all four units update instantly as you type.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
 <div class="calc-card">
 <label for="mpm">Minutes per mile (min/mile)</label>
@@ -70,25 +70,25 @@
 </div>
     
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How pace conversion works</h2><p>All pace units interconvert via simple math: pace-min/unit = 60 / speed-unit/hour. Handles min/mile, min/km, mph, km/h. Pace = time per distance; speed = distance per time. Runners think in pace, non-runners in speed.</p>
+<h2 id="how-pace-conversion-works">How pace conversion works</h2><p>All pace units interconvert via simple math: pace-min/unit = 60 / speed-unit/hour. Handles min/mile, min/km, mph, km/h. Pace = time per distance; speed = distance per time. Runners think in pace, non-runners in speed.</p>
     <div class="prose">
-    <h2>Reading the effort bands</h2>
+    <h2 id="reading-the-effort-bands">Reading the effort bands</h2>
     <p>The effort label at the bottom is based on your pace in minutes per mile, and it is a plain description of what that pace usually means rather than a training prescription. Under 5 minutes per mile reads Elite, under 6 Very fast for an experienced runner, under 7 Fast for a regular runner, under 9 Moderate for a casual runner, under 11 Easy walk-jog, and anything slower is Brisk walking pace.</p>
     <p>The bands are deliberately coarse, because pace alone does not describe effort. A 7-minute mile is a hard threshold effort for a beginner and an easy recovery jog for a competitive runner. The same number means completely different things depending on your fitness, your distance, the terrain, and the weather, which is why heart-rate zones and perceived exertion are better guides for training decisions.</p>
     <p>What the conversion is genuinely useful for is translating between contexts. A pace set on a treadmill in kilometres per hour, a race plan in minutes per kilometre, and a training partner's minutes-per-mile are all the same speed expressed differently, and getting the conversion wrong by a few percent is the difference between hitting a goal and missing it.</p>
 
-    <h2>Why the race times look slower than you expect</h2>
+    <h2 id="why-the-race-times-look-slower-than-you-expect">Why the race times look slower than you expect</h2>
     <p>The calculator takes your current pace and holds it constant across every distance. That is a pure unit conversion, not a prediction, and it is why the marathon time from a 5-minute-mile pace looks unrealistically fast to anyone who has raced. Nobody sustains their 5 km pace for 42 kilometres.</p>
     <p>Real race times follow a fatigue curve, which is exactly what the race time predictor on this site models with the Riegel formula. If you want to know what your 5 km time implies for a marathon, use that tool. This one answers a simpler question: if you held this exact pace, how long would each distance take?</p>
     <p>Holding the pace constant is still useful. It gives you a clean baseline for planning splits, for comparing training paces across sessions, and for checking whether a target time is even plausible before you commit to it. A marathon goal that requires holding your 10 km race pace for four hours is a goal to reconsider, and this calculator makes that obvious.</p>
 
-    <h2>Practical pace arithmetic</h2>
+    <h2 id="practical-pace-arithmetic">Practical pace arithmetic</h2>
     <p>The four fields are all views of the same number, and typing into any one updates the others. Minutes per mile, minutes per kilometre, miles per hour, and kilometres per hour are connected by a single conversion factor of 1.60934 kilometres per mile, so a pace of 8:30 per mile is about 5:17 per kilometre, 7.06 miles per hour, and 11.36 kilometres per hour.</p>
     <p>Two rules of thumb make this quick without a calculator. To convert minutes per mile to minutes per kilometre, divide by 1.609. To convert a pace in seconds to a speed, divide 3600 by the pace in seconds. The second one is useful for treadmill settings, which are almost always in speed rather than pace.</p>
     <p>One caveat on treadmill running: the displayed speed assumes no air resistance and no gradient. Outdoor pace at the same speed feels harder, and a treadmill set to a one-percent incline roughly approximates the energy cost of flat outdoor running. If you are converting treadmill sessions to outdoor targets, expect the outdoor pace to feel noticeably harder at the same number.</p>
 </div>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>How do I convert minutes per mile to minutes per kilometre?</h3>
     <p>Divide the pace in minutes per mile by 1.60934. A pace of 8:30 per mile is 8.5 divided by 1.60934, which is about 5:17 per kilometre. The calculator does this automatically when you type into any of the four fields, and it uses the same 1.60934 conversion factor for speeds.</p>
     <h3>What pace is considered fast?</h3>
@@ -103,7 +103,7 @@
     <p>Both have uses. Pace is precise and reproducible, which makes it good for race planning, interval targets, and comparing sessions over time. Heart rate reflects internal effort and adapts to fatigue, heat, and altitude, which makes it better for judging whether an easy day is actually easy. Most runners use pace for structured sessions and heart rate or perceived exertion for easy and long runs.</p>
 </div>
 <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/target-heart-rate-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🎯</span><div class="tc-title">Target Heart Rate</div></div><div class="tc-desc">Simple % of max HR for fat burn, cardio, peak training.</div></a>
         <a href="/tools/calories-burned-by-distance" class="tool-card"><div class="icon-row"><span class="emoji">🛣️</span><div class="tc-title">Calories Burned by Distance</div></div><div class="tc-desc">Walk/run/cycle distance → calories — no pace needed.</div></a>
@@ -121,7 +121,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-pace-conversion-works">How pace conversion works</a></li><li><a href="#reading-the-effort-bands">Reading the effort bands</a></li><li><a href="#why-the-race-times-look-slower-than-you-expect">Why the race times look slower than you expect</a></li><li><a href="#practical-pace-arithmetic">Practical pace arithmetic</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -142,6 +142,6 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert minutes per mile to minutes per kilometre?","acceptedAnswer":{"@type":"Answer","text":"Divide the pace in minutes per mile by 1.60934. A pace of 8:30 per mile is 8.5 divided by 1.60934, which is about 5:17 per kilometre. The calculator does this automatically when you type into any of the four fields, and it uses the same 1.60934 conversion factor for speeds."}},{"@type":"Question","name":"What pace is considered fast?","acceptedAnswer":{"@type":"Answer","text":"The effort bands are based on minutes per mile: under 5 is Elite, under 6 very fast for an experienced runner, under 7 fast for a regular runner, under 9 moderate for a casual runner, under 11 an easy walk-jog, and slower than that is brisk walking pace. These are descriptions of what a pace usually means, not training prescriptions — the same pace is a hard effort for a beginner and a recovery jog for a competitor."}},{"@type":"Question","name":"Are the race times a prediction of what I can run?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator holds your pace constant across every distance, which is a unit conversion rather than a prediction. Nobody sustains their 5 km pace for 42 kilometres. For a real prediction that accounts for fatigue, use the race time predictor on this site, which applies the Riegel formula."}},{"@type":"Question","name":"How do I convert pace to treadmill speed?","acceptedAnswer":{"@type":"Answer","text":"Divide 3600 by your pace in seconds. A 9-minute mile is 540 seconds, and 3600 divided by 540 is 6.67 miles per hour. For kilometres, divide 3600 by your pace in seconds per kilometre. Note that a treadmill at a given speed feels easier than outdoor running at the same speed, because there is no air resistance; a one-percent incline roughly compensates."}},{"@type":"Question","name":"What is a good marathon pace if I run 5 km in 25 minutes?","acceptedAnswer":{"@type":"Answer","text":"Not 5-minute kilometres. Holding your 5 km pace for a marathon is not realistic, which is exactly what the constant-pace race times here will show you. Use the race time predictor for a fatigue-adjusted estimate, and then train at that pace rather than at your 5 km pace."}},{"@type":"Question","name":"Should I train by pace or by heart rate?","acceptedAnswer":{"@type":"Answer","text":"Both have uses. Pace is precise and reproducible, which makes it good for race planning, interval targets, and comparing sessions over time. Heart rate reflects internal effort and adapts to fatigue, heat, and altitude, which makes it better for judging whether an easy day is actually easy. Most runners use pace for structured sessions and heart rate or perceived exertion for easy and long runs."}}]}</script><div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

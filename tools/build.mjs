@@ -431,6 +431,43 @@ function injectP1Embeds(sitePkg) {
   }
 }
 
+// === P4 tool page upgrade: privacy strip + duo TOC + related cards ===
+// 仅 tools/*.html。幂等（含 mqc-privacy 即跳过）。TOC 锚点：前 6 个无 style 的内容 h2 自动加 slug id。
+function injectToolPageUpgrade(siteDir) {
+  const toolsDir = path.join(siteDir, 'tools');
+  if (!exists(toolsDir)) return 0;
+  const PRIVACY = '<div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div>';
+  let n = 0;
+  for (const f of walk(toolsDir).filter(p => p.endsWith('.html'))) {
+    let html = fs.readFileSync(f, 'utf8');
+    if (html.includes('mqc-privacy')) continue;
+    const seen = new Set();
+    const tocItems = [];
+    html = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, text) => {
+      if (attrs.includes('id=') || attrs.includes('style=') || tocItems.length >= 6) return m;
+      const plain = text.replace(/<[^>]+>/g, '').trim();
+      if (!plain) return m;
+      const slug = plain.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+      if (!slug || seen.has(slug)) return m;
+      seen.add(slug);
+      tocItems.push({ slug, title: plain });
+      return '<h2 id="' + slug + '"' + attrs + '>' + text + '</h2>';
+    });
+    if (!tocItems.length) continue;
+    const toc = '<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul>' +
+      tocItems.map(t => '<li><a href="#' + t.slug + '">' + t.title + '</a></li>').join('') + '</ul></nav>';
+    if (/<p class="lede">[\s\S]*?<\/p>/.test(html) && html.includes('</main>')) {
+      html = html.replace(/(<p class="lede">[\s\S]*?<\/p>)/, '$1' + PRIVACY + '<div class="mqc-duo"><div class="mqc-duo__main">');
+      html = html.replace('</main>', toc + '</div><!-- /mqc-duo --></main>');
+    } else {
+      html = html.replace(/(<p class="lede">[\s\S]*?<\/p>)/, '$1' + PRIVACY);
+    }
+    fs.writeFileSync(f, html);
+    n++;
+  }
+  return n;
+}
+
 // === ⌘K global search (P2) ===
 // 数据单一源：各站 tools/*.html 的 canonical + h1 + meta description。
 // 必须在 cacheBustSite() 之前跑 —— 生成的 js/mqc-search-data.js 才能拿到 ?v= 哈希。
@@ -514,13 +551,14 @@ for (const site of sites) {
   const p1embeds = injectP1Embeds(site.pkg);
   const searchN = genSearchData(siteDir);
   const modalN = injectSearchModal(siteDir);
+  const toolUpN = injectToolPageUpgrade(siteDir);
   const llms = genLlmstxt();
   // cache-bust 必须最后跑：p0-growth.mjs 会整页重写 all-tools.html / editorial-policy.html，
   // 若在其之前版本化，这两页的 /css/* /js/* 引用会退回无 ?v= 形态，而 _headers 里
   // /css/* 是 max-age=31536000 immutable —— 样式更新一年内不会生效（2026-12-08 线上实测）。
   const busted = cacheBustSite(siteDir);
   const r = reportSite(site);
-  console.log(`   ✅ ${site.pkg.padEnd(15)} ${r.files} 文件, ${(r.bytes/1024).toFixed(1)} KB  ${replaced ? `(replaced ${replaced} site.js refs)` : ''}  (ui-fix ${uifix} html)  (cache-busted ${busted} html)  (ad-slots ${ads}) (brand-matrix ${brands})  (p0-growth ${p0})  (p1-engage ${p1})  (p1-deep ${p1deep})  (p1-share ${p1share})  (p1-embeds ${p1embeds})  (p1-author ${p1author})  (verify-panels ${verified})  (llms.txt ×${llms}) (search-data ${searchN}) (⌘K ${modalN})  → deploy: wrangler pages deploy packages/${site.pkg} --project-name=${site.cfProject}`);
+  console.log(`   ✅ ${site.pkg.padEnd(15)} ${r.files} 文件, ${(r.bytes/1024).toFixed(1)} KB  ${replaced ? `(replaced ${replaced} site.js refs)` : ''}  (ui-fix ${uifix} html)  (cache-busted ${busted} html)  (ad-slots ${ads}) (brand-matrix ${brands})  (p0-growth ${p0})  (p1-engage ${p1})  (p1-deep ${p1deep})  (p1-share ${p1share})  (p1-embeds ${p1embeds})  (p1-author ${p1author})  (verify-panels ${verified})  (llms.txt ×${llms}) (search-data ${searchN}) (⌘K ${modalN}) (tool-up ${toolUpN})  → deploy: wrangler pages deploy packages/${site.pkg} --project-name=${site.cfProject}`);
 }
 
 // After build: regenerate sitemap.xml with real lastmod from git history

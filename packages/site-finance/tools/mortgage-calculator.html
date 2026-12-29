@@ -7,7 +7,7 @@
 <meta name="description" content="Free mortgage calculator: monthly payment, total interest, total cost, and full amortization schedule.">
 <link rel="canonical" href="https://finance.mquickcalc.com/tools/mortgage-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Calculator","url":"https://finance.mquickcalc.com/tools/mortgage-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free mortgage calculator: monthly payment, total interest, total cost, and full amortization schedule.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Mortgage Calculator — Monthly Payment & Amortization Schedule">
 <meta property="og:description" content="Calculate your monthly mortgage payment and see the full amortization schedule.">
@@ -48,7 +48,7 @@
   <div class="wrap">
     <div style="font-size:48px;line-height:1;text-align:center;margin-bottom:8px">🏡</div>
     <h1 class="page-title">Mortgage Calculator</h1>
-    <p class="lede">Calculate your monthly mortgage payment, total interest, and total cost. See the full amortization schedule — when your payments stop being mostly interest and start being mostly equity.</p>
+    <p class="lede">Calculate your monthly mortgage payment, total interest, and total cost. See the full amortization schedule — when your payments stop being mostly interest and start being mostly equity.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
 
@@ -188,17 +188,17 @@
     </div>
 
       <div class="prose">
-      <h2>How the monthly payment splits between principal and interest</h2>
+      <h2 id="how-the-monthly-payment-splits-between-principal-and-interest">How the monthly payment splits between principal and interest</h2>
       <p>The principal and interest payment is the standard amortising formula: the loan amount multiplied by the monthly rate, multiplied by one plus the monthly rate to the power of the number of months, divided by that same power minus one. The loan amount is the home price minus your down payment, and the monthly rate is the annual rate divided by 100 and then by 12.</p>
       <p>On the defaults of a 450,000 home with 20 percent down at 6.75 percent over 30 years, the loan is 360,000 and the principal and interest payment is 2,335. The headline monthly figure adds your annual property tax and insurance divided by twelve, so it only matches the principal and interest figure when both of those fields are empty.</p>
       <p>Every month the interest portion is the remaining balance multiplied by the monthly rate, and the principal portion is whatever is left of the payment. Early on, interest dominates: on the first payment of the default loan, roughly 2,025 of the 2,335 goes to interest and only about 310 reduces the balance. That ratio flips gradually, which is why the amortization schedule matters more than the headline payment.</p>
 
-      <h2>What the 20 percent equity date means</h2>
+      <h2 id="what-the-20-percent-equity-date-means">What the 20 percent equity date means</h2>
       <p>The 20 percent equity date is the month in which your remaining balance falls to 80 percent of the original home price, which is the point at which private mortgage insurance can typically be cancelled. If your down payment already covers 20 percent, the answer is the first month, Year 1 Jan.</p>
       <p>With a 10 percent down payment on a 450,000 home at 6.75 percent over 30 years, the loan is 405,000 and the balance first reaches 360,000 in month 98, which is Year 9 Feb. With 5 percent down it is Year 11 Jul, and with no down payment at all it is Year 13 Jun.</p>
       <p>The date moves with the rate as well as the deposit. Holding a 10 percent down payment and dropping the rate from 6.75 to 3 percent brings the date forward to Year 6 Jan, because less of each payment is consumed by interest and the balance falls faster. Shortening the term has the same effect: 10 percent down over 15 years reaches the threshold in Year 3 Aug.</p>
 
-      <h2>What the total cost figure includes and leaves out</h2>
+      <h2 id="what-the-total-cost-figure-includes-and-leaves-out">What the total cost figure includes and leaves out</h2>
       <p>The total cost shown is the loan principal, plus the total interest over the term, plus your annual property tax multiplied by the term in years, plus your annual insurance multiplied by the term in years. It does not include your down payment, and it does not include any mortgage insurance premium.</p>
       <p>On the default loan that is 360,000 of principal plus 480,583 of interest, for 840,583 before tax and insurance. The interest alone is more than the amount borrowed, which is normal for a 30-year loan at this rate and is the single most important number to look at when comparing terms.</p>
       <p>The term comparison is stark. The same 360,000 at 6.75 percent over 15 years gives a payment of 3,186, which is 851 a month more, but total interest of 213,421 instead of 480,583, a saving of 267,162. If you can afford the higher payment, the shorter term is the largest single lever available on this page.</p>
@@ -208,7 +208,7 @@
 <!-- P1EMBED:END -->
 <!-- P1DEEP:START -->
 <div class="p1-deep">
-<h2>Worked examples: one house, four down payments</h2>
+<h2 id="worked-examples-one-house-four-down-payments">Worked examples: one house, four down payments</h2>
 <p>These figures use the calculator's own fixed-rate formula on a $450,000 home at 6.75% over 30 years. Property tax and insurance are left empty, so the monthly payment column is principal and interest only. Values are rounded to the nearest dollar as the page displays them.</p>
 <table class="ref-table">
 <thead><tr><th>Down payment</th><th>Loan amount</th><th>Monthly P&amp;I</th><th>Total interest</th><th>20% equity date</th></tr></thead>
@@ -221,7 +221,7 @@
 </table>
 <p>Moving from 10% down to 20% down raises the cash needed by $45,000 but cuts the monthly payment by $292 and lifetime interest by $60,073 on this rate and term. The first-month interest is always the same for a given loan amount and rate, regardless of term: $405,000 × 0.0675 ÷ 12 = $2,278.13.</p>
 
-<h2>Rate and term sensitivity</h2>
+<h2 id="rate-and-term-sensitivity">Rate and term sensitivity</h2>
 <p>A loan of $360,000 (the 20%-down case above) shows how much the rate matters over 30 years:</p>
 <table class="ref-table">
 <thead><tr><th>Annual rate</th><th>Monthly P&amp;I</th><th>Total interest</th></tr></thead>
@@ -235,7 +235,7 @@
 </table>
 <p>Shortening the term cuts interest even at the same rate. On $360,000 at 6.75%, a 15-year loan costs $3,186 per month and $213,421 in total interest, compared with $2,335 and $480,583 over 30 years: $851 more each month in exchange for $267,162 less interest. The calculator lets you switch between 10, 15, 20, and 30 years and shows the trade-off immediately.</p>
 
-<h2>What extra principal payments do</h2>
+<h2 id="what-extra-principal-payments-do">What extra principal payments do</h2>
 <p>The calculator does not have an extra-payment field, but the same monthly-rate arithmetic shows why early principal is powerful. On a $300,000 loan at 6% over 30 years, the scheduled payment is $1,798.65 and total interest is $347,515. The first month's interest is $300,000 × 0.06 ÷ 12 = $1,500, so $1,500 of the $1,799 payment is interest and only $299 goes to principal.</p>
 <table class="ref-table">
 <thead><tr><th>Extra payment per month</th><th>Payoff time</th><th>Total interest</th><th>Interest saved</th></tr></thead>
@@ -304,7 +304,7 @@
   </dl>
 </section>
 <!-- C1:VERIFY:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-the-monthly-payment-splits-between-principal-and-interest">How the monthly payment splits between principal and interest</a></li><li><a href="#what-the-20-percent-equity-date-means">What the 20 percent equity date means</a></li><li><a href="#what-the-total-cost-figure-includes-and-leaves-out">What the total cost figure includes and leaves out</a></li><li><a href="#worked-examples-one-house-four-down-payments">Worked examples: one house, four down payments</a></li><li><a href="#rate-and-term-sensitivity">Rate and term sensitivity</a></li><li><a href="#what-extra-principal-payments-do">What extra principal payments do</a></li></ul></nav></div><!-- /mqc-duo --></main>
 
 <footer class="site-footer">
   <div class="wrap" style="padding:0 20px">
@@ -414,6 +414,6 @@
 })();
 </script>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

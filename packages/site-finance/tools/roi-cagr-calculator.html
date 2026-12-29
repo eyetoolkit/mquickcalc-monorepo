@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://finance.mquickcalc.com/tools/roi-cagr-calculator">
   <meta property="og:site_name" content="mQuickCalc Finance">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ROI & CAGR Calculator — Return on Investment","url":"https://finance.mquickcalc.com/tools/roi-cagr-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate total return on investment and the compound annual growth rate between two values, optionally including income such as dividends.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"What is the difference between ROI and CAGR?","acceptedAnswer":{"@type":"Answer","text":"ROI measures total percentage gain over the whole holding period, ignoring how long it took. CAGR converts the same gain into an annualized rate you can compare against other investments or against a benchmark. An investment that grows from $25,000 to $41,000 has an ROI of 64%, but if that took 6 years the CAGR is only about 8.6% per year — the honest figure to compare with an index fund."}},
@@ -63,7 +63,7 @@
 <strong>Historical arithmetic, not a forecast.</strong> ROI and CAGR describe what already happened between two values — they say nothing about the future and they ignore taxes, fees, inflation and the timing of money you added along the way. Estimates only; not investment advice. Everything is calculated in your browser.
 </div>
     <h1 class="page-title">ROI &amp; CAGR Calculator — Return on Investment</h1>
-    <p class="lede">Find total return on investment and the annualized growth rate between any two values — an investment, a house, a business or an ad campaign. Optionally include dividends, rent or other income received along the way.</p>
+    <p class="lede">Find total return on investment and the annualized growth rate between any two values — an investment, a house, a business or an ad campaign. Optionally include dividends, rent or other income received along the way.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
       <div class="row">
@@ -112,17 +112,17 @@
     </div>
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How this calculator works</h2>
+<h2 id="how-this-calculator-works">How this calculator works</h2>
     <p><strong>Return on investment</strong> is the total percentage gain over the holding period: ROI = (ending value + income received − starting value) ÷ starting value. Including income matters because distributions are part of your return even though they are no longer reflected in the current price.</p>
     <p><strong>Compound annual growth rate</strong> rescales that same journey into a per-year rate: CAGR = (ending ÷ beginning)<sup>1/years</sup> − 1. The exponent is what separates it from a simple average of yearly returns — it assumes gains compound, so each year's return builds on the last. Both values must be positive, and the periods must be equal for the annual figure to mean anything.</p>
     <p>The remaining outputs are derived for context. The growth multiple is ending divided by beginning. Average gain per year spreads the dollar gain evenly, ignoring compounding. Doubling time uses ln 2 ÷ ln(1 + CAGR), the exact version of the Rule of 72 shortcut. The real-return cell deflates the CAGR by a 3% inflation assumption, giving a rough sense of purchasing-power growth.</p>
 
-    <h2>Comparing investments honestly</h2>
+    <h2 id="comparing-investments-honestly">Comparing investments honestly</h2>
     <p>The two numbers answer different questions, and using the wrong one is the most common mistake in personal finance comparisons. ROI tells you what happened in total and is fine for a one-off purchase with an obvious start and finish. CAGR is the figure to compare against benchmarks, since indices are quoted as annualized returns; comparing a five-year total return against a one-year market return is meaningless.</p>
     <p>Volatility widens the gap between the two in ways that mislead. A portfolio that gained 50% then lost 40% has an average annual return of +5%, yet $100 becomes $150 and then $90 — a CAGR of about −5.1% a year. The more variable your returns, the further the arithmetic average sits above what you actually earned. Compare CAGR against CAGR, over identical periods, using real rather than nominal figures if the period spans years of meaningful inflation.</p>
     <p>Taxes and fees sit outside both formulas. A 10% nominal CAGR in a taxable account may be a 7% real after-tax return once capital gains and dividend taxes are paid, and expense ratios quietly subtract from the compounding base every year. For anything taxable, treat these outputs as pre-cost upper bounds.</p>
 
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <h3>What is the difference between ROI and CAGR?</h3>    <p>ROI measures total percentage gain over the whole holding period and ignores how long it took. CAGR converts the same gain into an annualized rate you can compare against other investments or against a benchmark. An investment that grows from $25,000 to $41,000 has an ROI of 64%, but if that took 6 years the CAGR is only about 8.6% per year — the honest figure to compare with an index fund. Use ROI for "did this work" and CAGR for "was this the best available use of the money."</p>
     <h3>How do I calculate CAGR?</h3>    <p>CAGR = (ending value divided by beginning value) raised to the power of 1 divided by the number of years, minus 1. For growth from $25,000 to $41,000 over 6 years: (41,000 ÷ 25,000) to the power of 1/6, minus 1, equals about 0.0859, or 8.59% per year. Both values must be positive and the periods equal, normally whole years — a fractional year such as 2.5 works fine as long as you are consistent when comparing.</p>
     <h3>Should dividends be included in ROI?</h3>    <p>Yes, if you actually received them, because they are part of your return. Add all distributions — dividends, rent, interest — using the income field before calculating. Leaving them out understates the result, sometimes severely: an index fund returning about 8% a year in price has historically delivered roughly another 1.5 to 2 percentage points in dividends, and reinvesting them is a large part of long-run compounding. If you spent the income rather than reinvesting it, include it anyway — you received value, just not compounding.</p>
@@ -131,7 +131,7 @@
     <h3>What counts as a good ROI?</h3>    <p>It depends entirely on risk and time horizon, which is why comparing raw percentages misleads. The S&P 500 has returned about 10% a year nominally since 1926, roughly 7% after inflation, so beating that sustainably is hard without taking more risk. A business investment typically needs to clear its cost of capital, often 8 to 15% depending on the firm. Cash and short-term Treasury bills sit near current money-market yields, so any ROI above that comes with risk somewhere in the structure.</p>
 
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/npv-irr-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📊</span><div class="tc-title">NPV &amp; IRR Calculator</div></div><div class="tc-desc">Net present value and internal rate of return.</div></a>
         <a href="/tools/compound-interest-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📈</span><div class="tc-title">Compound Interest</div></div><div class="tc-desc">How a single deposit grows over time.</div></a>
@@ -174,9 +174,9 @@
   </dl>
 </section>
 <!-- C1:VERIFY:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-this-calculator-works">How this calculator works</a></li><li><a href="#comparing-investments-honestly">Comparing investments honestly</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/npv-irr-calculator">NPV &amp; IRR Calculator — Net Present Value</a></li>
       <li><a href="/tools/compound-interest-calculator">Compound Interest Calculator — Final Amount &amp; APY</a></li>
@@ -199,6 +199,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

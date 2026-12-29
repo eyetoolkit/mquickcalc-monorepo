@@ -7,7 +7,7 @@
   <meta name="description" content="Calculate your exact age in years, months, and days from your birth date. Also shows your next birthday countdown and life milestone.">
   <link rel="canonical" href="https://mquickcalc.com/tools/age-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Age Calculator","url":"https://mquickcalc.com/tools/age-calculator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate your exact age in years, months, and days from your birth date. Also shows your next birthday countdown and life milestone.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Age Calculator — Free Tool | mQuickCalc">
 <meta property="og:description" content="Calculate your exact age in years, months, and days from your birth date. Also shows your next birthday countdown and life milestone.">
@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>🎂</div>
 <h1 class="page-title">Age Calculator</h1>
-    <p class="lede">Enter your birth date and get your exact age down to the day, plus a handy countdown to your next birthday. Works with any date format.</p>
+    <p class="lede">Enter your birth date and get your exact age down to the day, plus a handy countdown to your next birthday. Works with any date format.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
 
@@ -73,17 +73,17 @@
 
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How age is calculated</h2>
+<h2 id="how-age-is-calculated">How age is calculated</h2>
     <p>Age calculation sounds simple but involves a few subtle rules. The most common method subtracts the birth year from the current year, then adjusts by whether the birthday has occurred this calendar year. If today is after the birthday date, you are already the full difference in years. If today is before the birthday date, you are one year younger in whole-year terms — because you have not yet completed that trip around the sun.</p>
     <p>The algorithm used here computes the age in three steps: first it calculates the raw year difference, then it compares the month and day of the birth date against today's date to decide whether to subtract one. After the year is settled, the same logic applies to months and days: if the current day is before the birth day within the month, the month counter borrows from the previous month and the day counter becomes a positive number. This is why the result always aligns with what you would expect from counting on a calendar — the math follows the calendar structure rather than just doing simple division.</p>
     <p>Total days are calculated as the raw difference between the current timestamp and the birth timestamp, divided by the number of milliseconds in a day (86,400,000). This gives the precise elapsed days, which includes the partial day of birth and the partial day of today. For most purposes this is sufficiently accurate. Note that "total days" in this calculation represents the number of midnights crossed — it is the number of 24-hour periods elapsed, not the number of waking hours.</p>
 
-    <h2>Common use cases for age calculation</h2>
+    <h2 id="common-use-cases-for-age-calculation">Common use cases for age calculation</h2>
     <p>Age verification is legally required in many contexts: alcohol and tobacco purchases, gambling and lottery participation, age-restricted content platforms, car rental agreements, and prescription medication purchases all require proof of meeting a minimum age threshold. In the United States, the legal drinking age is 21, not 18 as in most other countries. Many online forms automatically block submission if the calculated age falls below the minimum, using today's date and the entered birthdate to make that determination.</p>
     <p>Retirement and benefits eligibility is another common use case. In the United States, full Social Security retirement age is 67 for anyone born after 1960, while Medicare eligibility begins at 65. Pension plans and 401(k) rules have their own age thresholds. Similar age gates exist in other countries for state pensions, health coverage, and senior discounts — knowing your exact age to the day helps you plan when to claim benefits.</p>
     <p>School enrollment cutoff dates create an unusual edge case in age calculation. Most public school systems set a cutoff date (often September 1 in the US, varying in other countries) for determining which grade a child enters. A child born on August 31 may be one of the oldest in their class, while one born on September 1 is one of the youngest. This has been studied extensively: children born in the older cohort within a grade tend to show slightly better academic and athletic performance in early years, though these effects diminish over time.</p>
 
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <h3>How do I calculate age in years only?</h3>
     <p>The fastest way is to subtract your birth year from the current year, then check whether your birthday has already passed this year. If it has not, subtract one more year. For example, if you were born in 1990 and today is before your birthday date in 2025, you are 34. If it is after your birthday date, you are 35. This is the standard method used in most legal and administrative contexts. It does not account for the exact day, which is why forms that ask for age rather than date of birth are considered less reliable for age verification.</p>
     <h3>Does age calculation include the current day?</h3>
@@ -101,7 +101,7 @@
     </div>
 
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid"><a href="/" class="tool-card"><div class="icon-row"><span class="emoji">📅</span><div class="tc-title">All Tools</div></div><div class="tc-desc">Back to all mQuickCalc tools.</div></a><a href="/tools/time-converter" class="tool-card"><div class="icon-row"><span class="emoji">⏱️</span><div class="tc-title">Time Converter</div></div><div class="tc-desc">Convert between time zones and units.</div></a><a href="https://health.mquickcalc.com/tools/pregnancy-due-date-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🎯</span><div class="tc-title">Due Date Calculator</div></div><div class="tc-desc">Estimate baby's arrival date.</div></a><a href="/tools/date-difference-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📆</span><div class="tc-title">Date Difference Calculator</div></div><div class="tc-desc">Days between two dates.</div></a></div>
     </div>
     <p class="upd">Last updated <time datetime="2026-09-13">September 13, 2026</time></p>
@@ -116,9 +116,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-age-is-calculated">How age is calculated</a></li><li><a href="#common-use-cases-for-age-calculation">Common use cases for age calculation</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/speed-converter">Speed Converter</a></li>
       <li><a href="/tools/time-converter">Time Converter</a></li>
@@ -152,6 +152,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>
