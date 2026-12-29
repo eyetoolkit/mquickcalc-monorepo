@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="Percentage Profit Calculator — Profit Margin | mQuickCalc">
 <meta name="twitter:description" content="Calculate profit amount, profit margin and markup from cost and price. Free, no signup.">
 <meta name="twitter:site" content="@mquickcalcfinance">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Profit Calculator","url":"https://finance.mquickcalc.com/tools/percentage-profit-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate profit amount, profit margin % and markup % from cost and selling price, or find the price for a target margin. Free, no signup, nothing uploaded.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-18","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finance.mquickcalc.com/"},{"@type":"ListItem","position":2,"name":"Percentage Profit Calculator","item":"https://finance.mquickcalc.com/tools/percentage-profit-calculator"}]}
@@ -42,7 +42,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class="page-hero-emoji">📈</div>
 <h1 class="page-title">Percentage Profit Calculator</h1>
-<p class="lede">Work out profit amount, profit margin and markup from your cost and price — or type a target margin to find the selling price you need.</p>
+<p class="lede">Work out profit amount, profit margin and markup from your cost and price — or type a target margin to find the selling price you need.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 <div class="calc-card">
   <label for="cost">Cost</label>
   <input id="cost" class="input" type="number" min="0" value="50">
@@ -66,27 +66,27 @@
   </div>
 </div>
 <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How this profit calculator works</h2>
+<h2 id="how-this-profit-calculator-works">How this profit calculator works</h2>
 <p>Profit is <code>price − cost</code>. Profit margin is <code>profit ÷ price</code> — the share of revenue that is profit. Markup is <code>profit ÷ cost</code> — how much you added on top of cost. The two percentages answer different questions, which is why buyers and sellers often disagree: the buyer thinks in margin, the seller in markup.</p>
-<h2>What to use it for</h2>
+<h2 id="what-to-use-it-for">What to use it for</h2>
 <p>Check whether a product clears your desired margin before you list it, compare two price points, or price a service against your cost basis. The target-margin box tells you the exact price that hits a margin you have in mind.</p>
     <div class="prose">
-      <h2>Margin and markup answer different questions</h2>
+      <h2 id="margin-and-markup-answer-different-questions">Margin and markup answer different questions</h2>
       <p>Profit margin is profit divided by selling price. It answers: of every dollar that comes in, how much is mine? Markup is profit divided by cost. It answers: how much did I add on top of what I paid? The same sale gives two different percentages, and confusing them is the most common pricing mistake.</p>
       <p>Take an item that costs 10 and sells for 15. The profit is 5. Margin is 5 divided by 15, or 33.3 percent. Markup is 5 divided by 10, or 50 percent. Both are correct, and they describe the same transaction from two directions.</p>
       <p>On the default inputs of 50 cost and 80 price, the profit is 30, the margin is 37.5 percent, and the markup is 60 percent. The markup will always be the larger of the two whenever the sale is profitable, because its denominator, the cost, is the smaller number.</p>
 
-      <h2>Working backwards from a target margin</h2>
+      <h2 id="working-backwards-from-a-target-margin">Working backwards from a target margin</h2>
       <p>The target margin field does not change the profit, margin, or markup figures. It computes a separate answer: the selling price you would need in order to hit that margin on the cost you entered. The formula is cost divided by one minus the target margin as a decimal.</p>
       <p>With a cost of 50 and a target margin of 30 percent, that is 50 divided by 0.70, which is 71.43. Sell at 71.43 and your margin is exactly 30 percent. The field is optional, and leaving it blank simply shows a dash in the price-for-margin result.</p>
       <p>This is the practical direction to work in. Deciding you need a 30 percent margin and deriving the price from it is harder to get wrong than picking a price and discovering afterwards that the margin came out at 22 percent.</p>
 
-      <h2>What the calculator refuses to compute</h2>
+      <h2 id="what-the-calculator-refuses-to-compute">What the calculator refuses to compute</h2>
       <p>The calculator hides the results and shows dashes when the inputs do not make sense: a cost that is not a number or is negative, or a selling price that is not a number or is zero or less. A price of zero would make margin a division by zero, so it is rejected outright rather than displayed as infinity.</p>
       <p>The markup field shows a dash when cost is zero, for the same reason. With a zero cost the entire selling price is profit, so the margin reads 100.0 percent while markup is undefined because there is no cost to express it against.</p>
       <p>Selling below cost is allowed and produces negative figures rather than an error. A cost of 50 against a price of 40 gives a profit of minus 10, a margin of minus 25.0 percent, and a markup of minus 20.0 percent. That is a real situation, usually a clearance sale, and hiding it would be less useful than showing it.</p>
     </div>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>What is the difference between profit margin and markup?</h3>
     <p>Profit margin is profit divided by selling price, so it tells you how much of every dollar of revenue is profit. Markup is profit divided by cost, so it tells you how much you added on top of what you paid. An item costing 10 and selling for 15 has a 33.3 percent margin but a 50 percent markup.</p>
@@ -144,7 +144,7 @@
   </dl>
 </section>
 <!-- C1:VERIFY:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-this-profit-calculator-works">How this profit calculator works</a></li><li><a href="#what-to-use-it-for">What to use it for</a></li><li><a href="#margin-and-markup-answer-different-questions">Margin and markup answer different questions</a></li><li><a href="#working-backwards-from-a-target-margin">Working backwards from a target margin</a></li><li><a href="#what-the-calculator-refuses-to-compute">What the calculator refuses to compute</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <footer id="site-footer" class="site-footer"></footer>
 <div id="cookiebar" class="cookiebar"><p>We currently set no tracking or advertising cookies. A single non-identifying preference is stored on your device to remember this notice. If advertising or analytics partners that set cookies are added later, we will ask for your consent first. See our <a href="/privacy#cookies">Cookie notice</a> and <a href="/privacy">Privacy Policy</a>.</p><button id="cookie-accept" class="btn">Got it</button></div>
 <script src="/js/site-core.js?v=1fe2d83d" defer></script>
@@ -194,6 +194,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
 <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

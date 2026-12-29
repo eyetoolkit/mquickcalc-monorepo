@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.4c7381e3.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Flood Insurance Cost Estimator","url":"https://cover.mquickcalc.com/tools/flood-insurance","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate annual flood insurance premiums based on your FEMA NFIP zone, building height, and replacement cost. Flood insurance is separate from home insurance.","author":{"@type":"Person","@id":"https://cover.mquickcalc.com/#person","name":"Jim","url":"https://cover.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://cover.mquickcalc.com/#organization","name":"mQuickCalc Cover","url":"https://cover.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://cover.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cover.mquickcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Flood Insurance Cost Estimator", "item": "https://cover.mquickcalc.com/tools/flood-insurance"}]}</script>
 
@@ -36,7 +36,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class="page-hero-emoji">🌊</div>
 <h1 class="page-title">Flood Insurance Cost Estimator</h1>
-<p class="lede">Estimate annual flood insurance premiums based on your FEMA NFIP zone, building height, and replacement cost. Flood insurance is separate from home insurance.</p>
+<p class="lede">Estimate annual flood insurance premiums based on your FEMA NFIP zone, building height, and replacement cost. Flood insurance is separate from home insurance.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 <div class="calc-card">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
 <div><label for="zone">FEMA flood zone</label><select id="zone" class="input">
@@ -70,19 +70,19 @@
 <h3 style="margin:16px 0 4px">Can I get private flood insurance?</h3><p style="color:var(--ink-2);margin:0">Yes — the private market has grown significantly since 2020. Private flood may be cheaper than NFIP for well-elevated homes or properties outside the riskiest zones. But private carriers don't have the same guaranteed coverage as NFIP. Always get both quotes.</p>
 </details>
 
-      <h2>Why flood insurance is a separate policy</h2>
+      <h2 id="why-flood-insurance-is-a-separate-policy">Why flood insurance is a separate policy</h2>
     <p>A standard homeowners policy does not cover flood. That exclusion has been in place since the industry standardised homeowners forms, and it is the reason flood is sold separately — in the United States, primarily through the National Flood Insurance Program for homes in participating communities, and through private carriers for those who want higher limits or faster service. The separation exists because flood risk is concentrated and correlated: a single storm produces thousands of claims at once, which is exactly the kind of risk a standard property insurer cannot absorb.</p>
     <p>Flood is also not only a coastal problem. Riverine flooding, flash flooding from intense rainfall, urban drainage failure and dam or levee failure all produce claims well inland, and a meaningful share of flood claims come from properties outside the high-risk zones. Zone X — outside the 100-year floodplain — is the most common zone in the country and still produces a large absolute number of claims, even though the per-property probability is low.</p>
 
-    <h2>How this estimate is built</h2>
+    <h2 id="how-this-estimate-is-built">How this estimate is built</h2>
     <p>The estimator starts from a zone base rate that reflects the probability of flooding: $3,000 for coastal high-hazard Zone VE, $1,200 for Zone AE, $1,100 for Zone AH, $1,000 for Zone A, $900 for shallow-flooding Zone AO, $350 for Zone X with a 0.2% to 1% annual chance, and $150 for Zone X outside flood zones. Building height relative to the Base Flood Elevation then scales it — two feet below BFE multiplies the rate by 1.6, at BFE by 1.3, four feet above by 0.7, and eight or more feet above by 0.5. Elevation is the single most powerful lever in flood pricing, because it is the strongest predictor of how much water actually enters the building.</p>
     <p>Structure coverage is priced as the base rate scaled by replacement cost relative to $500,000, and contents coverage is priced at 30% of the base rate scaled by contents value relative to $100,000. The two are added for the annual total. Note that contents coverage is priced lower per dollar than structure coverage, which reflects both the lower average severity of a contents loss and the fact that many policyholders underinsure contents.</p>
 
-    <h2>What this estimate leaves out</h2>
+    <h2 id="what-this-estimate-leaves-out">What this estimate leaves out</h2>
     <p>It does not reflect the specifics of the NFIP's current pricing approach, which moved to a risk-based methodology that uses property-level characteristics rather than zone alone: the building's first-floor elevation as surveyed, the distance to the nearest water source, the replacement cost of the structure, and the type of construction. Two houses in the same zone can now be priced very differently, and the zone-based estimate here can be off in either direction.</p>
     <p>It also does not model the coverage caps. NFIP coverage is capped, and for a high-value home the cap may not cover the full replacement cost — which is why excess flood insurance exists as a separate layer above the NFIP policy. It does not model the waiting period either: flood policies generally do not take effect for 30 days after purchase, so buying coverage when a storm is forecast does not help.</p>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>Does homeowners insurance cover flooding?</h3>
     <p>No. Flood is excluded from standard homeowners, renters and condo policies. The same is true of sewer backup and surface water in most standard forms — a separate water backup endorsement is needed for those. Only a flood policy covers flood.</p>
     <h3>Do I need flood insurance if I am not in a flood zone?</h3>
@@ -98,7 +98,7 @@
 </div>
 <div class="related-section">
       <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>Related calculators</h2>
+<h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/home-insurance-estimator" class="tool-card"><div class="icon-row"><span class="emoji">🏠</span><div class="tc-title">Home Insurance Cost Estimator</div></div><div class="tc-desc">Annual premiums by state and home value.</div></a>
         <a href="/tools/renters-insurance" class="tool-card"><div class="icon-row"><span class="emoji">🏢</span><div class="tc-title">Renters Insurance Coverage Calculator</div></div><div class="tc-desc">How much coverage you need for personal property.</div></a>
@@ -117,9 +117,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#why-flood-insurance-is-a-separate-policy">Why flood insurance is a separate policy</a></li><li><a href="#how-this-estimate-is-built">How this estimate is built</a></li><li><a href="#what-this-estimate-leaves-out">What this estimate leaves out</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/home-insurance-estimator">Home Insurance Cost Estimator</a></li>
       <li><a href="/tools/renters-insurance">Renters Insurance Coverage Calculator</a></li>
@@ -137,5 +137,5 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body></html>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body></html>

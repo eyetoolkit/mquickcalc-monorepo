@@ -7,7 +7,7 @@
   <meta name="description" content="Find what day of the week any date fell (or will fall) on, from any year in history. Also shows relative days until/since today.">
   <link rel="canonical" href="https://mquickcalc.com/tools/day-of-week-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Day of Week Calculator","url":"https://mquickcalc.com/tools/day-of-week-calculator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find what day of the week any date fell (or will fall) on, from any year in history. Also shows relative days until/since today.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
   <meta property="og:title" content="Day of Week Calculator — What Day Was That Date? | mQuickCalc">
   <meta property="og:description" content="Find what day of the week any date fell (or will fall) on, from any year in history. Also shows relative days until/since today.">
@@ -45,7 +45,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>📅</div>
 <h1 class="page-title">Day of Week Calculator</h1>
-    <p class="lede">Enter any date — past, present, or future — and we tell you what day it was. Jan 1, 2000 was a Saturday — check it.</p>
+    <p class="lede">Enter any date — past, present, or future — and we tell you what day it was. Jan 1, 2000 was a Saturday — check it.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
     <div class="calc-card">
       <label for="date">Pick a date</label>
       <input id="date" class="input" type="date" style="margin-bottom:12px;">
@@ -56,11 +56,11 @@
       </div>
     </div>
 <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How we know</h2>
+<h2 id="how-we-know">How we know</h2>
 <p>We use JavaScript's native <code>Date</code> object, which tracks days since January 1, 1970 UTC internally, then call <code>getDay()</code> (0 = Sunday through 6 = Saturday). This works for dates from roughly April 200 million BCE to 275,760 CE — everything you will ever need.</p>
-<h2>Fun day-of-week facts</h2>
+<h2 id="fun-day-of-week-facts">Fun day-of-week facts</h2>
 <p>The 13th falls on a Friday more often than any other weekday on average — 688 times per 400-year Gregorian cycle vs 684 for each other day. Jan 1, 2000 = Saturday. Jan 1, 2025 = Wednesday. Jan 1, 2100 = Friday. Fun bet: ask a friend what day their 30th birthday will be — bet before you calculate.</p>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>Leap years accounted for?</h3>
     <p>Yes — JavaScript Date handles Gregorian leap years correctly: Feb 29 only in years divisible by 4, except century years not divisible by 400.</p>
@@ -74,7 +74,7 @@
     <p>Zeller's is a manual algorithm; we use JS Date. Same result, fewer bugs.</p>
     </div>
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/week-number-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📆</span><div class="tc-title">Week Number</div></div><div class="tc-desc">ISO &amp; US week numbers.</div></a>
         <a href="/tools/age-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🎂</span><div class="tc-title">Age Calculator</div></div><div class="tc-desc">Exact age from birth date.</div></a>
@@ -97,9 +97,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-we-know">How we know</a></li><li><a href="#fun-day-of-week-facts">Fun day-of-week facts</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/week-number-calculator">Week Number Calculator</a></li>
       <li><a href="/tools/age-calculator">Age Calculator</a></li>
@@ -137,8 +137,8 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Leap years accounted for?","acceptedAnswer":{"@type":"Answer","text":"Yes — JavaScript Date handles Gregorian leap years correctly: Feb 29 only in years divisible by 4, except century years not divisible by 400."}},{"@type":"Question","name":"Julian calendar dates (pre-1582)?","acceptedAnswer":{"@type":"Answer","text":"We use Gregorian for all dates retroactively. Add 10 days (1500s) to 13 days (1900s) to convert Julian → Gregorian. Russia switched in 1918."}},{"@type":"Question","name":"Same worldwide?","acceptedAnswer":{"@type":"Answer","text":"Yes — Monday in New York is Monday in Tokyo. Day of week is universal."}},{"@type":"Question","name":"Negative diff?","acceptedAnswer":{"@type":"Answer","text":"Future dates show negative because \"days since today\" is negative — we flip the wording to \"days from now\"."}},{"@type":"Question","name":"Zeller's formula?","acceptedAnswer":{"@type":"Answer","text":"Zeller's is a manual algorithm; we use JS Date. Same result, fewer bugs."}}]}

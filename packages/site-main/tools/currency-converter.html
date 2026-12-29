@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mquickcalc.com/tools/currency-converter">
   <meta property="og:site_name" content="mQuickCalc">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Converter","url":"https://mquickcalc.com/tools/currency-converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert money between 40+ currencies with indicative mid-market exchange rates. Enter an amount, pick the currency, and see every value instantly — free, no sign-up.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do currency conversions work?","acceptedAnswer":{"@type":"Answer","text":"Every currency has a rate relative to the US dollar, so conversion between any two currencies is a simple multiplication and division. Multiply your amount by the target currency's rate, then divide by the source currency's rate. For example, to find what 100 euros is in yen when 1 USD = 0.8921 EUR and 1 USD = 157.98 JPY, compute 100 × (157.98 ÷ 0.8921), which gives about 17,709 yen. This works in reverse for any currency pair without needing a separate table for each combination."}},{"@type":"Question","name":"Are these the live exchange rates?","acceptedAnswer":{"@type":"Answer","text":"The rates shown are indicative mid-market rates sourced from exchangerate-api.com, last updated on 6 October 2026. They give you a fair reference for comparing conversions, but they are not a guarantee of the rate any provider will apply to your transaction. Exchange rates also move with markets throughout the day, so for large amounts, check the current rate before committing."}},{"@type":"Question","name":"Why does my bank show a different rate?","acceptedAnswer":{"@type":"Answer","text":"Banks and payment processors add a spread on top of the mid-market rate to cover their costs and risk. The rate published here never includes that markup, so the amount actually charged on a card, ATM withdrawal or wire transfer is usually a little worse than what you see here. Some providers also charge a fixed fee per transaction, which makes the effective rate worse again for small amounts."}},{"@type":"Question","name":"What are mid-market rates?","acceptedAnswer":{"@type":"Answer","text":"Mid-market rates are the midpoint between the buy and sell prices on the global currency market — the rate that traders exchange currencies at with each other. They are the fairest reference for comparing how much different providers charge, because every provider starts from the same mid-market number and then adds their own spread and fees on top."}},{"@type":"Question","name":"Can I convert between any two currencies?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because every currency in the table is anchored to the US dollar, any currency can be converted to any other in a single step — including currencies that rarely trade directly against each other, such as the Nigerian naira and the Thai baht. Pick both currencies above, enter an amount, and the result updates instantly."}}]}</script>
   <script type="application/ld+json">
@@ -75,7 +75,7 @@
 <main id="main-content" class="page">
   <div class="wrap">
     <h1 class="page-title">Currency Converter</h1>
-    <p class="lede">Convert money between 40+ currencies in one place. Enter an amount, pick the source currency, and the table updates as you type — no need to run the same search twice for "USD to EUR" and "EUR to USD".</p>
+    <p class="lede">Convert money between 40+ currencies in one place. Enter an amount, pick the source currency, and the table updates as you type — no need to run the same search twice for "USD to EUR" and "EUR to USD".</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card" id="calc-card">
       <label for="val">Amount</label>
@@ -119,16 +119,16 @@
   </div>
 </div>
 <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works</h2>
     <p>Every conversion on this page runs through one base currency: the US dollar. Each currency has a rate — how many units of it equal one US dollar — so converting between any two currencies is a single calculation: amount × (target rate ÷ source rate). There is no separate formula for each currency pair, because every rate is anchored to the same dollar.</p>
     <p>The rates used here are mid-market rates, the midpoint between the buy and sell prices on the global currency market. That is the rate traders use with each other, and it is the fairest reference point for comparing what different providers charge. It is not the rate you will actually get: banks, card issuers and transfer services add a spread and sometimes fees on top, so the amount charged for a real transaction is usually a little worse than the rate shown here.</p>
     <p>Rates are refreshed periodically from exchangerate-api.com; the date shown below tells you exactly when the rates on this page were last updated. Because exchange rates move with markets, always check the live rate before making a large transfer or signing a contract in a foreign currency.</p>
 
-    <h2>Real-world applications</h2>
+    <h2 id="real-world-applications">Real-world applications</h2>
     <p>Currency conversion is a daily necessity in online shopping, travel and cross-border business. When you buy from an overseas store, the price in your currency tells you what you will actually pay — and whether a bargain in dollars is still a bargain after conversion. Travelers use it to budget for trips and to spot unreasonable ATM or airport exchange rates.</p>
     <p>Freelancers and sellers earning in foreign currencies need to know what a payment is worth in their home currency before accepting a rate. E-commerce sellers pricing products for multiple markets also rely on conversion to keep margins consistent across currencies. For anything beyond a quick check, compare against your bank or card provider's actual rate, since that is the number that will appear on your statement.</p>
 
-    <h2>Common currency conversions</h2>
+    <h2 id="common-currency-conversions">Common currency conversions</h2>
     <table class="conv-table ref-table">
       <thead><tr><th>1 USD in</th><th style="text-align:right;">Value</th></tr></thead>
       <tbody>
@@ -147,7 +147,7 @@
 <!-- P1EMBED:START -->
 <p class="p1-embed-link" style="margin:18px 0 4px;font-size:13.5px;line-height:1.6"><a href="/embed/#currency-converter">Embed this calculator on your site</a> <span style="color:var(--text-dim)">— free iframe snippet, works on any site, runs in the visitor's browser.</span></p>
 <!-- P1EMBED:END -->
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <h3>How do currency conversions work?</h3>
     <p>Every currency has a rate relative to the US dollar, so conversion between any two currencies is a simple multiplication and division. Multiply your amount by the target currency's rate, then divide by the source currency's rate. For example, to find what 100 euros is in yen when 1 USD = 0.8921 EUR and 1 USD = 157.98 JPY, compute 100 × (157.98 ÷ 0.8921), which gives about 17,709 yen. This works in reverse for any currency pair without needing a separate table for each combination.</p>
     <h3>Are these the live exchange rates?</h3>
@@ -160,7 +160,7 @@
     <p>Yes. Because every currency in the table is anchored to the US dollar, any currency can be converted to any other in a single step — including currencies that rarely trade directly against each other, such as the Nigerian naira and the Thai baht. Pick both currencies above, enter an amount, and the result updates instantly.</p>
 
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
       <a class="tool-card" href="/tools/percentage-calculator"><div class="icon-row"><div class="tc-title">Percentage Calculator</div></div><div class="tc-desc">X% of Y, what % is X of Y, % change — all modes in one.</div></a>
       <a class="tool-card" href="/tools/tip-calculator"><div class="icon-row"><div class="tc-title">Tip Calculator</div></div><div class="tc-desc">Calculate tip and split the bill among friends.</div></a>
@@ -181,9 +181,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#real-world-applications">Real-world applications</a></li><li><a href="#common-currency-conversions">Common currency conversions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/percentage-calculator">Percentage Calculator</a></li>
       <li><a href="/everyday-math">📂 All Everyday Calculators</a></li>
@@ -206,7 +206,7 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>
 

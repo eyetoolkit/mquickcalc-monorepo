@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.4c7381e3.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Health Insurance Premium Estimator","url":"https://cover.mquickcalc.com/tools/health-insurance-premium","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Ballpark monthly health insurance premiums by metal tier (Bronze/Silver/Gold/Platinum), age, state, and family size. Includes government subsidy estimate.","author":{"@type":"Person","@id":"https://cover.mquickcalc.com/#person","name":"Jim","url":"https://cover.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://cover.mquickcalc.com/#organization","name":"mQuickCalc Cover","url":"https://cover.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://cover.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cover.mquickcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Health Insurance Premium Estimator", "item": "https://cover.mquickcalc.com/tools/health-insurance-premium"}]}</script>
 
@@ -41,7 +41,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class="page-hero-emoji">🛡️</div>
 <h1 class="page-title">Health Insurance Premium Estimator</h1>
-<p class="lede">Ballpark monthly health insurance premiums by metal tier (Bronze/Silver/Gold/Platinum), age, state, and family size. Includes government subsidy estimate.</p>
+<p class="lede">Ballpark monthly health insurance premiums by metal tier (Bronze/Silver/Gold/Platinum), age, state, and family size. Includes government subsidy estimate.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 <div class="calc-card">
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
@@ -81,20 +81,20 @@
 </details>
 
   <div class="prose">
-    <h2>What the metal tiers actually mean</h2>
+    <h2 id="what-the-metal-tiers-actually-mean">What the metal tiers actually mean</h2>
     <p>The Bronze, Silver, Gold and Platinum tiers are not quality ratings — they describe how the plan splits costs between you and the insurer. Bronze plans carry the lowest monthly premium and the highest deductible and out-of-pocket costs; Platinum plans do the opposite. The underlying benefit design is standardised by the Affordable Care Act, so every tier covers the same ten essential health benefits and the same preventive services at no cost sharing. What changes is the actuarial value: the share of total expected costs the plan pays on average, roughly 60% for Bronze, 70% for Silver, 80% for Gold and 90% for Platinum.</p>
     <p>Silver is the tier that matters most, for two reasons. It is the benchmark used to calculate premium tax credits, so a Silver plan is where subsidies are calibrated. And it is the only tier where cost-sharing reductions apply — if your income is below a threshold, a Silver plan is automatically upgraded with a lower deductible and lower out-of-pocket maximum. That is why a subsidised Silver plan can beat a cheaper Bronze plan badly for a lower-income household.</p>
 
-    <h2>How this estimate is built</h2>
+    <h2 id="how-this-estimate-is-built">How this estimate is built</h2>
     <p>The estimator reads a state base rate and applies an age factor, a metal-tier factor, a tobacco surcharge, and a family-size factor. Age is the dominant input: under the ACA, insurers may charge older adults up to three times what they charge a 21-year-old for the same plan, and the curve is steep through the fifties and sixties. Tobacco use adds a surcharge of up to 50% in most states, though several states have eliminated it.</p>
     <p>Family structure scales the premium because each covered person adds a rate, though children are priced lower than adults and the total is capped. Household income is used to estimate the premium tax credit, which is calculated against the benchmark Silver plan in your area and applies to any tier — meaning a household that qualifies can buy a Gold plan for close to the price of a Silver plan, because the subsidy is a fixed dollar amount.</p>
 
-    <h2>What this estimate leaves out</h2>
+    <h2 id="what-this-estimate-leaves-out">What this estimate leaves out</h2>
     <p>The biggest omission is the geographic variation within a state. Premiums are set by rating area, and the difference between a rural county and a major metro area within the same state can exceed the difference between two states. This estimator uses a state-level figure, so treat it as a starting point rather than a quote.</p>
     <p>It also does not model cost-sharing reductions, which are only available on Silver plans and only below an income threshold, and which can change the effective deductible by thousands of dollars. It does not model the annual out-of-pocket maximum, which is the number that actually determines your worst-case year, or provider networks, which determine whether your doctors are covered at all. A cheap plan with a narrow network is not a saving if you end up out of network.</p>
 </div>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>Which metal tier should I choose?</h3>
     <p>Choose based on how you expect to use the plan, not on the premium alone. If you rarely see a doctor and have savings to absorb a large deductible, Bronze minimises what you pay over a healthy year. If you have a chronic condition, take regular medication, or expect a procedure, Gold or Platinum often costs less in total because the lower cost sharing outweighs the higher premium. Silver is usually the right default when you qualify for a subsidy or cost-sharing reduction.</p>
     <h3>How do premium tax credits work?</h3>
@@ -110,7 +110,7 @@
 </div>
 <div class="related-section">
       <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>Related calculators</h2>
+<h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/medigap-cost" class="tool-card"><div class="icon-row"><span class="emoji">💊</span><div class="tc-title">Medigap (Medicare Supplement) Cost Estimator</div></div><div class="tc-desc">Medicare Supplement plans A through N costs.</div></a>
         <a href="/tools/ltc-insurance" class="tool-card"><div class="icon-row"><span class="emoji">👵</span><div class="tc-title">Long-Term Care Insurance Cost Calculator</div></div><div class="tc-desc">Buy at 55 vs 65 — early bird savings.</div></a>
@@ -129,9 +129,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#what-the-metal-tiers-actually-mean">What the metal tiers actually mean</a></li><li><a href="#how-this-estimate-is-built">How this estimate is built</a></li><li><a href="#what-this-estimate-leaves-out">What this estimate leaves out</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/medigap-cost">Medigap (Medicare Supplement) Cost Estimator</a></li>
       <li><a href="/tools/ltc-insurance">Long-Term Care Insurance Cost Calculator</a></li>
@@ -150,6 +150,6 @@
 
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

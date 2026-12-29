@@ -7,7 +7,7 @@
 <meta name="description" content="Calculate your running pace, predict race finish times for 5K, 10K, half marathon and marathon, or find the pace you need to hit a target time.">
 <link rel="canonical" href="https://mquickcalc.com/tools/running-pace-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Running Pace Calculator","url":"https://mquickcalc.com/tools/running-pace-calculator","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Running pace calculator: predict finish times for 5K, 10K, half marathon, and marathon. Calculate pace from a target time, or find your pace from a recent run.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Running Pace Calculator — 5K, 10K, Half Marathon, Marathon Pace">
 <meta property="og:description" content="Calculate your running pace and predict race finish times. Works in min/mi or min/km.">
@@ -48,7 +48,7 @@
   <div class="wrap">
     <div style="font-size:48px;line-height:1;text-align:center;margin-bottom:8px">🏃</div>
     <h1 class="page-title">Running Pace Calculator</h1>
-    <p class="lede">Enter a recent race time or your target pace to predict finish times across all standard distances. Works in minutes per mile (min/mi) or minutes per kilometre (min/km).</p>
+    <p class="lede">Enter a recent race time or your target pace to predict finish times across all standard distances. Works in minutes per mile (min/mi) or minutes per kilometre (min/km).</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
 
@@ -162,22 +162,22 @@
     </div>
 
       <div class="prose">
-      <h2>What the fatigue exponent does to your predictions</h2>
+      <h2 id="what-the-fatigue-exponent-does-to-your-predictions">What the fatigue exponent does to your predictions</h2>
       <p>Every prediction on this page comes from the Riegel formula: predicted time equals your known time multiplied by the ratio of the two distances raised to the power of 1.06. The calculator treats your input pace as the time for one kilometre, so the distance ratio is simply the target distance in kilometres, and the predicted time is your per-kilometre pace multiplied by that distance to the power of 1.06.</p>
       <p>The exponent is what makes the numbers realistic. If you could hold your 5K pace indefinitely, a 10K would take exactly twice as long and a marathon would take 8.439 times as long. Riegel says you cannot, and adds a growing penalty the further you go.</p>
       <p>Starting from a 25:00 5K, which is a 5:00 per kilometre pace, the pure multiplication would give 25:00 for another 5K, 50:00 for a 10K, 1:45:29 for a half marathon and 3:30:59 for a marathon. The formula instead gives 27:32, 57:24, 2:06:40 and 4:24:05. That is a 10.1 percent penalty at 5K, 14.8 percent at 10K, 20.1 percent at the half, and 25.2 percent at the marathon. The mile, at only 1.60934 kilometres, picks up just 2.9 percent, because it is barely further than the one-kilometre base the formula works from.</p>
 
-      <h2>Reading the pace and split figures</h2>
+      <h2 id="reading-the-pace-and-split-figures">Reading the pace and split figures</h2>
       <p>The pace figure is your time for one unit of distance, shown either per kilometre or per mile depending on the toggle at the top of the calculator. The conversion is exact: one mile is 1.60934 kilometres, so a 5:00 per kilometre pace is 186.4 seconds per mile, or 3:06 per mile.</p>
       <p>The split per kilometre row at the bottom of the results is the same pace restated for convenience, always in kilometres regardless of which unit the toggle is showing. It is the number to watch on a watch during a race.</p>
       <p>Which figure you see in the pace box depends on which mode you are in. In race time mode it is the pace implied by the finish time and distance you entered. In target pace mode it is simply the pace you typed, echoed back, because you are working forwards from a goal rather than backwards from a result.</p>
 
-      <h2>Where race predictions break down</h2>
+      <h2 id="where-race-predictions-break-down">Where race predictions break down</h2>
       <p>Riegel's exponent was fitted to performances by trained runners, so the predictions assume you have done the training for the distance you are asking about. A first-time marathoner will typically finish well behind the number this calculator produces from a 5K result, because the limiting factor is endurance rather than speed.</p>
       <p>The formula also knows nothing about your individual physiology. Runners with a higher proportion of slow-twitch fibres hold their pace better over long distances and beat the prediction; runners with a bias toward fast-twitch fibres fade more and miss it. Conditions matter too: a hilly course, heat, humidity, altitude, and a poor pacing strategy will all cost more than the model expects.</p>
       <p>Treat the numbers as orientation targets rather than guarantees. They are most reliable between 5K and half marathon for a runner with consistent training, and least reliable at the two extremes: the mile, where the distance is so close to the one-kilometre base that the exponent barely does anything, and the marathon, where the penalty is large enough that small changes in your base pace get amplified.</p>
     </div>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>Which formula does this calculator use?</h3>
     <p>Riegel's endurance formula: predicted time equals your known time multiplied by the ratio of the two distances raised to the power of 1.06. Because the calculator takes your pace as the time for one kilometre, the distance ratio reduces to the target distance in kilometres. The exponent 1.06 is the value Riegel fitted to race performances and is the same one shown in the note inside the results panel.</p>
@@ -202,7 +202,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#what-the-fatigue-exponent-does-to-your-predictions">What the fatigue exponent does to your predictions</a></li><li><a href="#reading-the-pace-and-split-figures">Reading the pace and split figures</a></li><li><a href="#where-race-predictions-break-down">Where race predictions break down</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav></div><!-- /mqc-duo --></main>
 
 <footer class="site-footer">
   <div class="wrap" style="padding:0 20px">
@@ -335,6 +335,6 @@
 })();
 </script>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

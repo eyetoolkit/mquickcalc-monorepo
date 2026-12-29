@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://finance.mquickcalc.com/tools/amortization-schedule-calculator">
   <meta property="og:site_name" content="mQuickCalc Finance">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Amortization Schedule Calculator — Full Payment Table","url":"https://finance.mquickcalc.com/tools/amortization-schedule-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Monthly loan payment plus a complete amortization table showing interest, principal and remaining balance, with optional extra payments.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"What is an amortization schedule?","acceptedAnswer":{"@type":"Answer","text":"It is a table of every scheduled payment on a loan, split into interest and principal, with the remaining balance after each one. On a fixed-rate loan the payment stays the same while the split moves: the first payment on a $300,000 30-year loan at 6% sends $1,500 to interest and about $299 to principal, while the last payment is almost entirely principal."}},
@@ -63,7 +63,7 @@
 <strong>Principal and interest only.</strong> Assumes a fixed rate, equal monthly payments and no fees. Escrow items (property tax, insurance, PMI), variable rates and the lender's own rounding are not included. Use it for planning, not as an official statement — nothing you type leaves your browser.
 </div>
     <h1 class="page-title">Amortization Schedule Calculator — Full Payment Table</h1>
-    <p class="lede">Build the complete payment table for any fixed-rate loan: how much of each payment is interest, how much actually reduces the balance, and what happens when you pay extra every month.</p>
+    <p class="lede">Build the complete payment table for any fixed-rate loan: how much of each payment is interest, how much actually reduces the balance, and what happens when you pay extra every month.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
       <div class="row">
@@ -114,16 +114,16 @@
     </div>
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How this calculator works</h2>
+<h2 id="how-this-calculator-works">How this calculator works</h2>
     <p>A fixed-rate amortizing loan uses the standard annuity formula: <strong>payment = P × r ÷ (1 − (1 + r)<sup>−n</sup>)</strong>, where P is the principal borrowed, r is the monthly rate (annual rate ÷ 12) and n is the number of payments. For $300,000 at 6% over 30 years that produces <strong>$1,798.65</strong> a month.</p>
     <p>Each row of the schedule then repeats the same three steps. Interest for the month is the current balance times the monthly rate. Whatever is left of your payment becomes principal and reduces the balance. Then the balance carries into the next row. Because the payment is fixed and the interest shrinks as the balance shrinks, the principal portion grows every month — slowly at first and quickly later. This is why half of a 30-year mortgage's term can pass with only about a quarter of the principal repaid.</p>
     <p>Extra payments simply add to the principal portion of the current row, which shortens the loop. The tool rebuilds the whole table from scratch whenever you change an input, so a negative schedule — where your payment is smaller than the monthly interest — is detected immediately and reported as never paying off rather than generating thousands of useless rows.</p>
 
-    <h2>Reading your own schedule</h2>
+    <h2 id="reading-your-own-schedule">Reading your own schedule</h2>
     <p>Three checkpoints tell you almost everything about a loan's shape. Look at payment 1: the ratio of interest to principal there is the worst it will ever be, so it sets how slowly equity builds at the start. Find the crossover month where principal first exceeds interest — on a 30-year loan it arrives around the second half of the term, which is why refinancing or selling early can feel disappointing. Finally, total up the interest column and compare it against the amount borrowed: paying more in interest than principal is normal for long-term loans, not a warning sign.</p>
     <p>The same table also decides whether refinancing is worth it. Compare the remaining rows on your existing loan against a new quote at the lower rate, then divide the closing costs by the monthly saving to get a break-even month count. If you expect to move before that point, the refinance loses money regardless of how attractive the headline rate looks.</p>
 
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <h3>What is an amortization schedule?</h3>    <p>It is a table of every scheduled payment on a loan, split into interest and principal, with the remaining balance after each one. On a fixed-rate loan the payment stays the same while the split moves: the first payment on a $300,000 30-year loan at 6% sends $1,500 to interest and about $299 to principal, while the last payment is almost entirely principal. Lenders produce one at closing, and this calculator builds the same thing from your own figures so you can test scenarios such as extra payments before committing to them.</p>
     <h3>How much does an extra $200 a month save?</h3>    <p>On a $300,000 30-year loan at 6%, adding $200 a month shortens the loan from 360 payments to roughly 279 and cuts total interest from about $347,515 to about $256,341 — about $91,000 saved, and the loan ends about 6 years 9 months early. The earlier you start, the larger the saving, because extra principal reduces the balance that every future interest charge is calculated on. Starting the same $200 in year ten instead of year one saves materially less.</p>
     <h3>Why is most of my early payment interest?</h3>    <p>Interest each month is the balance multiplied by the monthly rate, so a large balance produces a large interest charge and leaves little of the fixed payment for reducing principal. As the balance falls the interest falls with it and the principal share grows. It is arithmetic rather than a penalty: at no point is the lender taking more than the agreed rate. The practical consequence is that extra payments made early in a loan do far more work than the same payments made late, which is the whole argument for paying ahead in the first few years.</p>
@@ -132,7 +132,7 @@
     <h3>Are there penalties for paying a loan off early?</h3>    <p>Most US mortgages, auto loans and federal student loans have no prepayment penalty, so extra principal is allowed freely. Some private student loans, home equity lines and personal installment loans still contain early-payoff clauses, and loans written with precomputed interest collect the full scheduled interest no matter when you finish. Check your agreement for the exact wording, and when you do send extra money, instruct the lender in writing that it should be applied to principal rather than held as an advance payment toward next month.</p>
 
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/mortgage-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🏠</span><div class="tc-title">Mortgage Calculator</div></div><div class="tc-desc">Full PITI mortgage payment with taxes and insurance.</div></a>
         <a href="/tools/loan-calculator" class="tool-card"><div class="icon-row"><span class="emoji">💰</span><div class="tc-title">Loan Calculator</div></div><div class="tc-desc">Quick monthly payment and total interest on any loan.</div></a>
@@ -174,9 +174,9 @@
   </dl>
 </section>
 <!-- C1:VERIFY:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-this-calculator-works">How this calculator works</a></li><li><a href="#reading-your-own-schedule">Reading your own schedule</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/loan-calculator">Loan Calculator — Monthly Payment &amp; Total Interest</a></li>
       <li><a href="/tools/mortgage-calculator">Mortgage Calculator — Monthly Payment &amp; Total Cost</a></li>
@@ -199,6 +199,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

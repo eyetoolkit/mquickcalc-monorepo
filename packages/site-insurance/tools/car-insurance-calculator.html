@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.4c7381e3.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Car Insurance Premium Estimator","url":"https://cover.mquickcalc.com/tools/car-insurance-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Ballpark annual car insurance cost based on your state, age, driving record, vehicle type, and coverage level. Free, no sign-up, no data collected.","author":{"@type":"Person","@id":"https://cover.mquickcalc.com/#person","name":"Jim","url":"https://cover.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://cover.mquickcalc.com/#organization","name":"mQuickCalc Cover","url":"https://cover.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://cover.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cover.mquickcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Car Insurance Premium Estimator", "item": "https://cover.mquickcalc.com/tools/car-insurance-calculator"}]}</script>
 
@@ -41,7 +41,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class="page-hero-emoji">🛡️</div>
 <h1 class="page-title">Car Insurance Premium Estimator</h1>
-<p class="lede">Ballpark annual car insurance cost based on your state, age, driving record, vehicle type, and coverage level. Free, no sign-up, no data collected.</p>
+<p class="lede">Ballpark annual car insurance cost based on your state, age, driving record, vehicle type, and coverage level. Free, no sign-up, no data collected.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 <div class="calc-card">
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
@@ -96,19 +96,19 @@
 <h3 style="margin:16px 0 4px">Should I get full coverage or state minimum?</h3><p style="color:var(--ink-2);margin:0">Full coverage (comprehensive + collision + liability) costs about 40% more than state minimum, but protects your own vehicle regardless of who's at fault. If your car is worth more than $5,000 or you have a loan/lease, full coverage is usually worth it.</p>
 </details>
 
-      <h2>What actually drives a car insurance premium</h2>
+      <h2 id="what-actually-drives-a-car-insurance-premium">What actually drives a car insurance premium</h2>
     <p>An auto premium is built from a state base rate multiplied by a stack of rating factors. The base rate reflects the legal and medical environment of the state — the number of uninsured drivers, the cost of bodily injury claims, the state's minimum limits and how aggressively it regulates rates. That is why the same driver in the same car can pay very different amounts in different states.</p>
     <p>On top of that sit the factors you control and the ones you cannot. Age is the largest factor you cannot control: drivers under 25 are charged a substantial surcharge because actuarial data shows they crash far more often, and the surcharge falls away in steps through the late twenties. Driving record is the largest factor you can control — a single speeding ticket is a modest surcharge, an at-fault accident is larger, and a DUI conviction moves you into a different rating tier entirely. Coverage level and vehicle type then scale the result, and annual mileage adjusts it in the direction most people expect: less driving, less exposure, lower premium.</p>
 
-    <h2>How this estimate is built</h2>
+    <h2 id="how-this-estimate-is-built">How this estimate is built</h2>
     <p>The calculator reads a state base rate from the published rate table, then multiplies by five factors: an age factor, a driving-record factor, a coverage-level factor, a vehicle-type factor, and a mileage factor. Each factor is a multiplier around 1.0, so a clean record at 35 with a midsize sedan and standard coverage lands close to the state base, while a 19-year-old with a DUI in a sports car multiplies it several times over.</p>
     <p>The result is presented as a band from 0.75 to 1.3 times the calculated midpoint rather than a single number. That band exists because two insurers can quote the same risk 40% apart using identical inputs — they weight the factors differently, they use different territory definitions within a state, and they have different appetite for particular risk profiles. A single number would imply a precision the market does not have.</p>
 
-    <h2>What this estimate leaves out</h2>
+    <h2 id="what-this-estimate-leaves-out">What this estimate leaves out</h2>
     <p>It does not include credit-based insurance scores, which are used in most states and can move a premium by 50% or more in either direction. It does not include your specific vehicle's symbol — a car's make, model, year and trim determine its repair cost and theft rate, and two midsize sedans can differ by hundreds of dollars a year. It does not include continuous insurance history, prior coverage gaps, or the exact ZIP code, which is often the single most powerful territorial factor.</p>
     <p>It also cannot see discounts that are specific to a carrier's own rules: telematics or usage-based programs, defensive driving courses, low-mileage tiers, paperless billing, and multi-car or multi-policy credits. Those can be worth 10% to 30% and vary completely between carriers. Treat the number here as a planning range, then shop it.</p>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>Why is car insurance so much more expensive for young drivers?</h3>
     <p>Drivers aged 16 to 24 are involved in a disproportionate share of serious crashes, and insurance pricing is driven by the expected cost of claims rather than by individual fairness. The surcharge is steepest at 16 to 19 and falls in steps through the twenties. Adding a young driver to a parent's policy is usually far cheaper than buying them a separate one, and good-student discounts and driver-safety courses can shave a meaningful amount off the surcharge.</p>
     <h3>How much does a speeding ticket raise my premium?</h3>
@@ -124,7 +124,7 @@
 </div>
 <div class="related-section">
       <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>Related calculators</h2>
+<h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/deductible-tradeoff" class="tool-card"><div class="icon-row"><span class="emoji">⚖️</span><div class="tc-title">High vs Low Deductible Trade-off Calculator</div></div><div class="tc-desc">Math behind choosing high vs low deductible.</div></a>
         <a href="/tools/bundling-savings" class="tool-card"><div class="icon-row"><span class="emoji">🏠</span><div class="tc-title">Bundling Home + Auto Insurance Savings Calculator</div></div><div class="tc-desc">How much you save by bundling home + auto.</div></a>
@@ -143,9 +143,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#what-actually-drives-a-car-insurance-premium">What actually drives a car insurance premium</a></li><li><a href="#how-this-estimate-is-built">How this estimate is built</a></li><li><a href="#what-this-estimate-leaves-out">What this estimate leaves out</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/deductible-tradeoff">High vs Low Deductible Trade-off Calculator</a></li>
       <li><a href="/tools/bundling-savings">Bundling Home + Auto Insurance Savings Calculator</a></li>
@@ -212,6 +212,6 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",o):
 
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

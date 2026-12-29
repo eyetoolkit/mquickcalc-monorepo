@@ -7,7 +7,7 @@
   <meta name="description" content="Work out the exam score you need to hit a target course grade. Enter your current grade, target and final exam weight to see the required score.">
   <link rel="canonical" href="https://mquickcalc.com/tools/final-grade-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Final Grade Calculator","url":"https://mquickcalc.com/tools/final-grade-calculator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Work out the exam score you need to hit a target course grade. Enter your current grade, your target and how much the final exam is worth to see the required score, your best possible grade and a what-if table.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
   <meta property="og:title" content="Final Grade Calculator — What You Need on the Final Exam">
   <meta property="og:description" content="Work out the exam score you need to hit a target course grade. Enter your current grade, target and final exam weight to see the required score.">
@@ -45,7 +45,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>🎓</div>
 <h1 class="page-title">Final Grade Calculator</h1>
-    <p class="lede">Do you know what you need on the final? Put in your current grade, the target you want and how much the exam is worth — the answer is one line of arithmetic away.</p>
+    <p class="lede">Do you know what you need on the final? Put in your current grade, the target you want and how much the exam is worth — the answer is one line of arithmetic away.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
     <div class="calc-card">
       <div class="row">
         <div class="field">
@@ -81,14 +81,14 @@
     </div>
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>The formula</h2>
+<h2 id="the-formula">The formula</h2>
     <p>A course total is a <strong>weighted average</strong> of everything that has been graded. Split it into everything that already happened and the exam that has not:</p>
     <p><code>final total = current × (1 − w) + exam × w</code></p>
     <p>Here <code>w</code> is the exam weight written as a decimal, so a final worth 40% of the course is <code>w = 0.40</code> and everything before it is worth <code>1 − w = 0.60</code>. You know the target total and you want the exam score, so solve the same equation backwards:</p>
     <p><code>required exam score = (target − current × (1 − w)) ÷ w</code></p>
     <p>Two numbers fall straight out of this and they bracket what is possible. <strong>Banked already</strong> is <code>current × (1 − w)</code> — the points you cannot lose, and also your floor if the exam goes badly. <strong>Best possible total</strong> is that same banked figure plus the whole weight of the exam, <code>current × (1 − w) + 100 × w</code>. If your target sits above the best possible total, no result on the exam gets you there.</p>
 
-<h2>A worked example</h2>
+<h2 id="a-worked-example">A worked example</h2>
     <p>Say you are sitting at <strong>84%</strong>, you want to finish at <strong>85%</strong>, and the final is worth <strong>40%</strong> of the course.</p>
     <ul>
       <li>Banked: 84 × 0.60 = <strong>50.4 points</strong> are already locked in.</li>
@@ -97,10 +97,10 @@
     </ul>
     <p>So a B-grade student needs a solid B+ on the exam to move the needle by a single point, because most of the mark is already banked. Contrast that with an ambitious retake: sitting at 82% and aiming for 90% with an exam worth 30% requires (90 − 82 × 0.70) ÷ 0.30 = (90 − 57.4) ÷ 0.30 = <strong>108.7%</strong>, which is above anything the exam can deliver — the ceiling there is 57.4 + 30 = 87.4%, so reaching 90% is off the table no matter how the exam goes.</p>
 
-<h2>Limitations</h2>
+<h2 id="limitations">Limitations</h2>
     <p>This model assumes <strong>one</strong> remaining graded item. Real syllabi are messier: if homework, a project and the final are all still open, put them together as a single "remaining weight" and read the result as the average you need across everything remaining. It also assumes the percentages you enter are the ones your school actually uses — some systems keep points rather than percentages, some drop the lowest quiz score, and some curve the final.</p>
     <p>Nothing here accounts for extra credit, participation marks, rounding policies or whether your instructor rounds 89.5 up to 90. The arithmetic is exact; the inputs come from your syllabus, so read that first.</p>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>It says I need more than 100% — what does that mean?</h3>
     <p>Exactly what it sounds like: your target is beyond reach even with a perfect exam. Compare it with the "Best possible total" figure to see the highest grade you can still finish with, and check whether extra credit or a curve applies before giving up on the higher mark.</p>
@@ -114,7 +114,7 @@
     <p>No, as long as you enter the current percentage as-is. Whatever is already earned sits inside the banked figure, whether or not you can still influence it.</p>
     </div>
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/gpa-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📊</span><div class="tc-title">GPA Calculator</div></div><div class="tc-desc">Weighted GPA from letter grades and credits.</div></a>
         <a href="/tools/percentage-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🧮</span><div class="tc-title">Percentage Calculator</div></div><div class="tc-desc">X% of Y, % change and ratio modes.</div></a>
@@ -137,9 +137,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#the-formula">The formula</a></li><li><a href="#a-worked-example">A worked example</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/gpa-calculator">GPA Calculator</a></li>
       <li><a href="/tools/percentage-calculator">Percentage Calculator</a></li>
@@ -245,8 +245,8 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"It says I need more than 100% — what does that mean?","acceptedAnswer":{"@type":"Answer","text":"Exactly what it sounds like: your target is beyond reach even with a perfect exam. Compare it with the \"Best possible total\" figure to see the highest grade you can still finish with, and check whether extra credit or a curve applies before giving up on the higher mark."}},{"@type":"Question","name":"What if I have several assignments left, not just a final?","acceptedAnswer":{"@type":"Answer","text":"Add their weights together and enter the total as the exam weight. The number you get back is the average score you need across everything remaining, which is often more useful than looking at each item separately."}},{"@type":"Question","name":"Does it handle letter grades?","acceptedAnswer":{"@type":"Answer","text":"Convert to percentages first, using your own school's scale. A common US default is A 93, A− 90, B+ 87, B 83, B− 80, C+ 77, C 73, C− 70, but plenty of institutions use 90/80/70 instead."}},{"@type":"Question","name":"Do teachers round up?","acceptedAnswer":{"@type":"Answer","text":"Some do, some do not, and the cutoff varies — 89.5 becomes 90 at some schools and stays a B+ at others. Ask rather than assume, and treat anything within about half a point of a boundary as genuinely borderline."}},{"@type":"Question","name":"My current grade includes participation I cannot change. Does that matter?","acceptedAnswer":{"@type":"Answer","text":"No, as long as you enter the current percentage as-is. Whatever is already earned sits inside the banked figure, whether or not you can still influence it."}}]}

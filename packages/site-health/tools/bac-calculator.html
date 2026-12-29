@@ -7,7 +7,7 @@
   <meta name="description" content="Estimate your blood alcohol content (BAC) from drinks consumed, body weight, and time elapsed. Uses the Widmark formula.">
   <link rel="canonical" href="https://health.mquickcalc.com/tools/bac-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BAC Calculator (Blood Alcohol)","url":"https://health.mquickcalc.com/tools/bac-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate your blood alcohol content (BAC) from drinks consumed, body weight, and time elapsed. Uses the Widmark formula.","author":{"@type":"Person","@id":"https://health.mquickcalc.com/#person","name":"Jim","url":"https://health.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://health.mquickcalc.com/#organization","name":"mQuickCalc Health","url":"https://health.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://health.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="BAC Calculator (Blood Alcohol) — Free Tool | mQuickCalc Health">
 <meta property="og:description" content="Estimate your blood alcohol content (BAC) from drinks consumed, body weight, and time elapsed. Uses the Widmark formula.">
@@ -47,7 +47,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>🍺</div>
 <h1 class="page-title">BAC Calculator (Blood Alcohol)</h1>
-    <p class="lede">How many drinks puts you over the driving limit? This tool estimates BAC using the standard Widmark formula. For education only — never drink and drive.</p>
+    <p class="lede">How many drinks puts you over the driving limit? This tool estimates BAC using the standard Widmark formula. For education only — never drink and drive.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
 
@@ -90,28 +90,28 @@
 
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How the Widmark formula works</h2>
+<h2 id="how-the-widmark-formula-works">How the Widmark formula works</h2>
     <p>BAC = grams of alcohol ÷ (body water fraction × body weight in grams) − 0.015 × hours elapsed. The body metabolizes roughly 15mg% of alcohol per hour — about one standard drink per hour.</p>
     
     
 <div class="prose">
-    <h2>What counts as one standard drink</h2>
+    <h2 id="what-counts-as-one-standard-drink">What counts as one standard drink</h2>
     <p>The calculator assumes each drink contains 14 grams of pure ethanol. That is roughly a 1.5-ounce shot of 40 percent spirit, a 5-ounce glass of 12 percent wine, or a 12-ounce bottle of 5 percent beer. Those three look nothing alike in a glass, but they deliver the same amount of alcohol, which is the only quantity that matters for the estimate.</p>
     <p>This is where most people's intuition fails. A heavy-handed pour of spirits, a large-format craft beer at 8 percent, or a generous serving of 14 percent wine can each be close to two standard drinks. Entering the number of glasses rather than the number of standard drinks is the single most common way to underestimate the result, and it biases the estimate in the dangerous direction.</p>
     <p>When in doubt, count by volume and strength rather than by container. Multiply the volume in ounces by the alcohol percentage and divide by 0.6 to get standard drinks — a 16-ounce beer at 7 percent is about 1.9 standard drinks, not one.</p>
 
-    <h2>How weight and sex enter the formula</h2>
+    <h2 id="how-weight-and-sex-enter-the-formula">How weight and sex enter the formula</h2>
     <p>The calculation divides the alcohol by your body's water content, because ethanol distributes into water rather than into fat or bone. This calculator uses 0.68 for males and 0.55 for females as the fraction of body mass that is water, then applies the Widmark relationship and subtracts 0.015 percent per hour for elimination.</p>
     <p>A concrete example shows the scale. Three standard drinks, two hours ago, for a 70 kg male: 14 times 3 is 42 grams, divided by 0.68 times 70 (47.6), which gives 0.882, then divided by 10 to get a peak of about 0.088 percent. Two hours of elimination removes 0.030, leaving roughly 0.058 percent. The same three drinks for a 70 kg female use a denominator of 38.5 instead of 47.6, giving a peak near 0.109 percent and a current value near 0.079 percent.</p>
     <p>The difference is not a statement about tolerance or about drinking behaviour. It follows from average body composition: at the same body weight, females on average carry a smaller fraction of body water, so the same amount of alcohol is more concentrated. Individual variation around those averages is substantial, which is exactly why the number should never be treated as a measurement.</p>
 
-    <h2>What this estimate does not capture</h2>
+    <h2 id="what-this-estimate-does-not-capture">What this estimate does not capture</h2>
     <p>The model assumes absorption is complete and instantaneous, which is never true. Food in the stomach slows absorption considerably, so a drink with a meal produces a lower and later peak than the same drink on an empty stomach. Drinking three drinks in twenty minutes also produces a far higher peak than the same three spread over three hours, because elimination cannot keep up.</p>
     <p>The elimination rate is an average with a wide spread. The 0.015 percent per hour figure sits in the middle of a range that runs from roughly 0.010 to 0.020 across individuals, and it is affected by liver health, genetics, medications, and habitual drinking. Someone at the low end clears alcohol meaningfully slower than the calculator assumes.</p>
     <p>Most importantly, the estimate says nothing about impairment. Reaction time, judgement, and coordination degrade at blood alcohol concentrations well below the legal thresholds in most jurisdictions, and fatigue, dehydration, and medication can make a low reading feel like a high one. Do not use this number to decide whether to drive, to operate machinery, or to judge whether someone else is safe — the only defensible answer to those questions is no.</p>
 </div>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>How accurate is this BAC estimate?</h3>
     <p>It is a rough planning estimate, not a measurement. It uses the Widmark formula with average body-water fractions and an average elimination rate, and it ignores food, drinking speed, medications, and individual variation in liver enzyme activity. Real blood alcohol concentration can differ from the estimate by a meaningful margin in either direction.</p>
     <h3>What does the tool treat as one drink?</h3>
@@ -126,7 +126,7 @@
     <p>No. Never. Legal blood alcohol limits are a floor for criminal liability, not a threshold for safety, and impairment of reaction time and judgement begins well below them. The estimate here is not a measurement and cannot account for your individual physiology, fatigue, or medications. If you have been drinking, do not drive.</p>
 </div>
 <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid"><a href="/tools/sleep-calculator" class="tool-card"><div class="icon-row"><span class="emoji">⏰</span><div class="tc-title">Sleep Calculator</div></div><div class="tc-desc">Optimal sleep cycles and wake times.</div></a><a href="/tools/water-intake-calculator" class="tool-card"><div class="icon-row"><span class="emoji">💧</span><div class="tc-title">Water Intake</div></div><div class="tc-desc">Stay hydrated — alcohol dehydrates.</div></a><a href="/tools/target-heart-rate-calculator" class="tool-card"><div class="icon-row"><span class="emoji">💗</span><div class="tc-title">Target Heart Rate</div></div><div class="tc-desc">Max HR and Karvonen training zones.</div></a></div>
     </div>
     <p class="upd">Last updated <time datetime="2026-09-13">September 13, 2026</time></p>
@@ -142,7 +142,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-the-widmark-formula-works">How the Widmark formula works</a></li><li><a href="#what-counts-as-one-standard-drink">What counts as one standard drink</a></li><li><a href="#how-weight-and-sex-enter-the-formula">How weight and sex enter the formula</a></li><li><a href="#what-this-estimate-does-not-capture">What this estimate does not capture</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -173,6 +173,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.4c7381e3.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Travel Insurance Cost Estimator","url":"https://cover.mquickcalc.com/tools/travel-insurance","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate what a single-trip travel insurance policy might cost based on trip cost, length, traveller age, destination region, plan level, deductible and add-ons.","author":{"@type":"Person","@id":"https://cover.mquickcalc.com/#person","name":"Jim","url":"https://cover.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://cover.mquickcalc.com/#organization","name":"mQuickCalc Cover","url":"https://cover.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://cover.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cover.mquickcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Travel Insurance Cost Estimator", "item": "https://cover.mquickcalc.com/tools/travel-insurance"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to use the Travel Insurance Cost Estimator", "step": [{"@type": "HowToStep", "name": "Enter the trip", "text": "Fill in the non-refundable trip cost per traveller, how many travellers there are and how many days the trip lasts."}, {"@type": "HowToStep", "name": "Describe the traveller and destination", "text": "Select the age of the oldest traveller and the destination region."}, {"@type": "HowToStep", "name": "Choose plan and add-ons", "text": "Pick a plan level, a deductible and any add-ons such as adventure sports or cancel-for-any-reason."}, {"@type": "HowToStep", "name": "Read the estimate and coverage checklist", "text": "Review the premium range and the coverage limits to look for when you get real quotes."}]}</script>
@@ -36,7 +36,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class="page-hero-emoji">✈️</div>
 <h1 class="page-title">Travel Insurance Cost Estimator</h1>
-<p class="lede">An orientation-level estimate of what a single-trip travel policy could cost, plus the coverage limits worth checking before you buy one.</p>
+<p class="lede">An orientation-level estimate of what a single-trip travel policy could cost, plus the coverage limits worth checking before you buy one.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 <div class="calc-card">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
   <div><label for="cost">Non-refundable trip cost per traveller ($)</label><input id="cost" class="input" type="number" min="0" step="50" value="3500"></div>
@@ -90,7 +90,7 @@
 <div id="coverageWrap"></div>
 
 <div style="margin-top:28px">
-<h2>How travel insurance premiums are priced</h2>
+<h2 id="how-travel-insurance-premiums-are-priced">How travel insurance premiums are priced</h2>
 <p>Most single-trip policies price somewhere between <strong>4% and 10% of the insured trip cost</strong>, and four variables move that number around more than anything else.</p>
 <ul>
   <li><strong>Age of the oldest traveller.</strong> Claims risk rises steeply after 60. A traveller in their sixties commonly pays 1.5× what a traveller in their thirties pays for the same itinerary, and past roughly 75 many carriers cap cover or decline new single-trip business entirely.</li>
@@ -100,7 +100,7 @@
 </ul>
 <p>What you actually buy falls into four buckets: <strong>trip cancellation and interruption</strong> (the prepaid, non-refundable money), <strong>emergency medical</strong> (treatment abroad, where your domestic plan usually stops paying), <strong>medical evacuation</strong> (transport to adequate care or home, which can reach six figures), and <strong>baggage and delay</strong>. Add-ons such as adventure-sports cover and cancel-for-any-reason are priced on top.</p>
 
-<h2>A worked example</h2>
+<h2 id="a-worked-example">A worked example</h2>
 <p>Two travellers, ten days in Europe, $3,500 of non-refundable cost each, oldest traveller 34, comprehensive plan, $250 deductible, no add-ons. The base rate is 6.0% of trip cost:</p>
 <ul>
   <li>Per traveller: 3,500 × 0.060 = <strong>$210</strong>. No age loading (34 sits in the base band), no destination loading for Europe, and ten days is inside the no-loading window.</li>
@@ -110,13 +110,13 @@
 <p>Add cancel-for-any-reason and the per-traveller figure becomes 210 × 1.40 = $294, or $588 for the party — worth comparing against the trip cost, because CFAR generally reimburses 50% to 75% rather than 100%.</p>
 <p>Change the trip to a four-day domestic break costing $1,200 for a 68-year-old on the essential plan with a $500 deductible and the arithmetic shifts sharply: 1,200 × 0.032 × 1.45 (age) × 0.85 (domestic) × 0.90 (deductible) ≈ <strong>$43</strong>.</p>
 
-<h2>What these policies typically exclude</h2>
+<h2 id="what-these-policies-typically-exclude">What these policies typically exclude</h2>
 <p>Read the exclusions before you rely on the headline number. <strong>Pre-existing conditions</strong> are excluded unless you buy the waiver, and the waiver itself is time-limited. <strong>Adventure and hazardous activities</strong> — scuba beyond a certified depth, off-piste skiing, mountaineering above a stated altitude, motorsports — are excluded without an endorsement. Claims arising from <strong>alcohol or drugs</strong>, from travelling against government advice, or from events that were already known or foreseeable when you bought the policy are generally declined. Epidemic wording varies by insurer, and standard trip-cancellation cover only pays for the specific <strong>named reasons</strong> listed in the policy — changing your mind is not one of them.</p>
 
-<h2>Limitations of this estimate</h2>
+<h2 id="limitations-of-this-estimate">Limitations of this estimate</h2>
 <p>The multipliers here are illustrative, calibrated to commonly cited market ranges, and they are applied multiplicatively for transparency. Real carriers use their own tables, apply their own rounding, and weight factors differently — some barely load for trip length, others load heavily for travellers over 70. Annual multi-trip plans, cruise-specific cover and adventure-only policies are not modelled at all. Nothing here reflects a specific insurer's filing or your insurability.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <div class="faq-list">
 <h3>How much does travel insurance usually cost?</h3>
 <p>Single-trip policies commonly land somewhere between 4% and 10% of the insured trip cost. A $4,000 trip therefore often prices between roughly $160 and $400. Age is the single biggest driver: travellers in their sixties and seventies routinely pay 1.5 to 2.5 times what a traveller in their thirties pays for the same itinerary.</p>
@@ -134,7 +134,7 @@
   
     <div class="related-section">
       <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>Related calculators</h2>
+<h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/deductible-tradeoff" class="tool-card"><div class="icon-row"><span class="emoji">⚖️</span><div class="tc-title">Deductible Trade-off</div></div><div class="tc-desc">Higher deductible vs lower premium.</div></a>
         <a href="/tools/health-insurance-premium" class="tool-card"><div class="icon-row"><span class="emoji">🏥</span><div class="tc-title">Health Insurance Premium</div></div><div class="tc-desc">ACA tiers, age loading and subsidy estimate.</div></a>
@@ -155,7 +155,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-travel-insurance-premiums-are-priced">How travel insurance premiums are priced</a></li><li><a href="#a-worked-example">A worked example</a></li><li><a href="#what-these-policies-typically-exclude">What these policies typically exclude</a></li><li><a href="#limitations-of-this-estimate">Limitations of this estimate</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -272,6 +272,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

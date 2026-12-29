@@ -7,7 +7,7 @@
   <meta name="description" content="Count the business days between two dates, excluding weekends and US federal holidays.">
   <link rel="canonical" href="https://mquickcalc.com/tools/business-days-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Business Days Calculator","url":"https://mquickcalc.com/tools/business-days-calculator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Count the business days between two dates, excluding weekends and US federal holidays. Choose which weekdays count as working days, add your own closures, and include or exclude the end date.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
   <meta property="og:title" content="Business Days Calculator — Working Days Between Two Dates">
   <meta property="og:description" content="Count the business days between two dates, excluding weekends and US federal holidays.">
@@ -45,7 +45,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>🗓️</div>
 <h1 class="page-title">Business Days Calculator</h1>
-    <p class="lede">How many working days are there between two dates? Count Monday–Friday (or any weekly pattern), subtract holidays, and see exactly which days were removed.</p>
+    <p class="lede">How many working days are there between two dates? Count Monday–Friday (or any weekly pattern), subtract holidays, and see exactly which days were removed.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
     <div class="calc-card">
       <div class="row">
         <div class="field">
@@ -98,18 +98,18 @@
     </div>
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How business days are counted</h2>
+<h2 id="how-business-days-are-counted">How business days are counted</h2>
     <p>A business day is any date that survives two filters. First the date has to fall on a weekday you have ticked as working. Then it has to avoid the holiday list. Everything else is removed:</p>
     <p><code>business days = calendar days − off-week days − federal holidays − extra closures</code></p>
     <p>The loop is deliberately simple: we walk one calendar day at a time from the start date to the end date and count what passes both filters. That is slower than a formula based on week arithmetic, but it is the only way to stay correct once holidays enter the picture — holidays land on different weekdays every year, so there is no clean closed-form shortcut.</p>
     <p>Dates are handled in UTC rather than local time. Counting in local time breaks twice a year wherever daylight saving applies, because one day per year is only 23 hours long and the difference divided by 24 hours lands a fraction short. UTC avoids that entirely.</p>
 
-<h2>A worked example</h2>
+<h2 id="a-worked-example">A worked example</h2>
     <p>Take <strong>Thu 1 January 2026</strong> to <strong>Sat 31 January 2026</strong> inclusive, with a Monday–Friday week and US federal holidays switched on.</p>
     <p>The span is <strong>31 calendar days</strong>. Of those, <strong>22</strong> fall on a Monday through Friday and <strong>9</strong> are weekend days (5 Saturdays and 4 Sundays). January 2026 contains two federal holidays: <strong>New Year's Day</strong> on Thursday 1 January and <strong>Martin Luther King Jr. Day</strong> on Monday 19 January — both fall on working days, so both count as removals. Result: 22 − 2 = <strong>20 business days</strong>.     <p>Switch the end date off and the answer stays 20: 31 January is a Saturday, so removing it takes away a day that was never in the working-day pool. Inclusive versus exclusive only changes the result when the end date is itself a working day — end the same span on Friday 30 January with exclusive counting and you drop a real working day, leaving 19.</p>
     <p>Start instead on 2 January and keep 31 January as the end date: New Year's Day now falls outside the span, so only MLK Day is subtracted — 30 calendar days, 21 weekdays, 1 holiday, giving 20 business days again.</p></p>
 
-<h2>Which holidays are excluded</h2>
+<h2 id="which-holidays-are-excluded">Which holidays are excluded</h2>
     <p>The built-in list follows the US federal schedule, using the same observance rules the government applies: when a fixed-date holiday falls on a Saturday it is observed on the preceding Friday, and when it falls on a Sunday it is observed on the following Monday.</p>
     <ul>
       <li><strong>Fixed dates:</strong> New Year's Day (1 Jan), Juneteenth (19 Jun), Independence Day (4 Jul), Veterans Day (11 Nov), Christmas Day (25 Dec).</li>
@@ -117,10 +117,10 @@
       <li><strong>Start dates honoured:</strong> MLK Day from 1986 and Juneteenth from 2022 are not applied to earlier years.</li>
     </ul>
 
-<h2>Limitations</h2>
+<h2 id="limitations">Limitations</h2>
     <p>This is a US-centric count. State holidays (such as Texas Rifles Day or Virginia's Lee-Jackson Day) and non-US public holidays are not included — list them in the extra-dates field instead. Bank or religious calendars that move with the lunar cycle are not modelled either.</p>
     <p>Half-days and holiday-eve early closes are whole days here. A contract that says "ten business days" may also start counting on the following working day rather than on the date of the agreement itself, and some jurisdictions exclude the start day while others exclude holidays only if they fall within the term. When the date genuinely matters legally, check the wording of the contract and confirm against an official calendar.</p>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>Is the end date included?</h3>
     <p>You decide. With "Include the end date" ticked, a Monday-to-Friday span counts 5 days; untick it and the same span counts 4. Inclusive counting is the more common convention for "how many working days do I have", exclusive is the convention for measuring elapsed intervals.</p>
@@ -134,7 +134,7 @@
     <p>A year is 52 whole weeks plus one spare day — two in a leap year — so the weekday count is either 260 or 261 depending on which weekday those spare days land on. 2026 starts on a Thursday and has <strong>261 weekdays</strong>; after the eleven federal holidays that leaves <strong>250</strong>. Leap years are not automatically higher: 2028 starts on a Saturday, so both spare days are weekend days and the total is back to 260 before holidays.</p>
     </div>
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/date-difference-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📅</span><div class="tc-title">Date Difference</div></div><div class="tc-desc">Days, weeks, months, years between two dates.</div></a>
         <a href="/tools/work-hours-calculator" class="tool-card"><div class="icon-row"><span class="emoji">⏰</span><div class="tc-title">Work Hours</div></div><div class="tc-desc">Clock-in / clock-out timesheets.</div></a>
@@ -157,7 +157,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-business-days-are-counted">How business days are counted</a></li><li><a href="#a-worked-example">A worked example</a></li><li><a href="#which-holidays-are-excluded">Which holidays are excluded</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -344,8 +344,8 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the end date included?","acceptedAnswer":{"@type":"Answer","text":"You decide. With \"Include the end date\" ticked, a Monday-to-Friday span counts 5 days; untick it and the same span counts 4. Inclusive counting is the more common convention for \"how many working days do I have\", exclusive is the convention for measuring elapsed intervals."}},{"@type":"Question","name":"Why is my count one lower than my payroll system says?","acceptedAnswer":{"@type":"Answer","text":"Usually one of three things: your system includes a state holiday we do not carry, it treats the start date differently, or it counts a holiday that fell on a weekend as observed on a working day. Add the missing date to the extra field and the two will agree."}},{"@type":"Question","name":"Does it handle the Sunday–Thursday working week?","acceptedAnswer":{"@type":"Answer","text":"Yes — uncheck Saturday and Sunday, then tick Sunday and leave Monday to Thursday ticked. Any weekly pattern works, including six-day schedules."}},{"@type":"Question","name":"What about leap years?","acceptedAnswer":{"@type":"Answer","text":"They are handled automatically. 2028 has 366 days, and 29 February counts as a business day if it lands on a working weekday. Nothing special is required from you."}},{"@type":"Question","name":"How many business days are in a typical year?","acceptedAnswer":{"@type":"Answer","text":"A year is 52 whole weeks plus one spare day — two in a leap year — so the weekday count is either 260 or 261 depending on which weekday those spare days land on. 2026 starts on a Thursday and has 261 weekdays; after the eleven federal holidays that leaves 250. Leap years are not automatically higher: 2028 starts on a Saturday, so both spare days are weekend days and the total is back to 260 before holidays."}}]}

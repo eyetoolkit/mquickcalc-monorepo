@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="Ideal Heart Rate Calculator — Zone 1–5 | mQuickCalc Health">
 <meta name="twitter:description" content="Find your max heart rate and 5 training zones by age. Free, no signup, nothing uploaded.">
 <meta name="twitter:site" content="@mquickcalchealth">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ideal Heart Rate Calculator","url":"https://health.mquickcalc.com/tools/ideal-heart-rate-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate max heart rate and Zone 1–5 training ranges from your age using the Karvonen method. Free, no signup, nothing uploaded.","author":{"@type":"Person","@id":"https://health.mquickcalc.com/#person","name":"Jim","url":"https://health.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://health.mquickcalc.com/#organization","name":"mQuickCalc Health","url":"https://health.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://health.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-18","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://health.mquickcalc.com/"},{"@type":"ListItem","position":2,"name":"Ideal Heart Rate Calculator","item":"https://health.mquickcalc.com/tools/ideal-heart-rate-calculator"}]}
@@ -42,7 +42,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class="page-hero-emoji">❤️</div>
 <h1 class="page-title">Ideal Heart Rate Calculator</h1>
-<p class="lede">Estimate your maximum heart rate and the five training zones from your age. Add your resting heart rate for sharper Karvonen-based zones.</p>
+<p class="lede">Estimate your maximum heart rate and the five training zones from your age. Add your resting heart rate for sharper Karvonen-based zones.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 <div class="calc-card">
   <label for="age">Age (years)</label>
   <input id="age" class="input" type="number" min="10" max="100" value="30">
@@ -72,26 +72,26 @@
   </div>
 </div>
 <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How this heart-rate calculator works</h2>
+<h2 id="how-this-heart-rate-calculator-works">How this heart-rate calculator works</h2>
 <p>It estimates your maximum with <code>207 − 0.7 × age</code>, then applies the Karvonen method: each zone is a percentage of your heart-rate reserve (max minus resting) added back to your resting rate. Without a resting number it falls back to a percentage of max, which is the simpler and less individualized version.</p>
-<h2>What to use it for</h2>
+<h2 id="what-to-use-it-for">What to use it for</h2>
 <p>Set a target heart-rate band for a run, cycle, or cardio class so you know whether you are in fat-burning, endurance, or intensity territory. It is a planning tool, not a diagnosis.</p>
-    <h2>What each of the five zones is for</h2>
+    <h2 id="what-each-of-the-five-zones-is-for">What each of the five zones is for</h2>
     <p>The five zones are bands of effort, each defined as a percentage range. Zone 1 at 50 to 60 percent is recovery work — easy enough to hold a conversation, useful for warming up and for days when you are tired. Zone 2 at 60 to 70 percent is the aerobic base band, where most of the fat-oxidation and mitochondrial adaptation happens, and it is where the bulk of an endurance plan's volume belongs.</p>
     <p>Zone 3 at 70 to 80 percent is still aerobic but noticeably harder; it is the grey zone that is easy to over-use. Zone 4 at 80 to 90 percent is threshold territory, where lactate starts accumulating faster than you can clear it, and where race-pace work and tempo runs live. Zone 5 at 90 to 100 percent is near-maximal, sustainable only in short bursts, and is where interval and sprint work sits.</p>
     <p>The percentage is applied to your heart-rate reserve rather than to your maximum, which is why the same zone can sit at very different absolute beat counts for two people of the same age. The reserve approach means a fitter person with a lower resting rate gets a wider, more accurate band than a simple percentage of maximum would give them.</p>
 
-    <h2>Why adding your resting heart rate changes the numbers</h2>
+    <h2 id="why-adding-your-resting-heart-rate-changes-the-numbers">Why adding your resting heart rate changes the numbers</h2>
     <p>Without a resting value the calculator falls back to a plain percentage of your estimated maximum, which is the older and cruder method. With a resting value it uses the Karvonen method: it takes your heart-rate reserve (maximum minus resting) and applies the zone percentage to that, then adds your resting rate back. The same percentage therefore lands at a different absolute beat count.</p>
     <p>A worked example makes the size of the difference obvious. Take a 30-year-old: the formula gives a maximum of 207 minus 21, which is 186 bpm. With a resting rate of 60, the reserve is 126, so Zone 2 runs from 60 plus 0.6 times 126 (about 136) to 60 plus 0.7 times 126 (about 148). Without the resting value, Zone 2 is simply 60 to 70 percent of 186, or about 112 to 130. That is a gap of more than 20 beats at the bottom of the band.</p>
     <p>Neither version is wrong; they answer different questions. The reserve method is better for an individual because it accounts for fitness, and it is the one to use if you know your resting rate. Measure it properly first: sit or lie quietly for five minutes in the morning before caffeine, and take the average of several days rather than a single reading.</p>
 
-    <h2>Where a formula-based maximum breaks down</h2>
+    <h2 id="where-a-formula-based-maximum-breaks-down">Where a formula-based maximum breaks down</h2>
     <p>The 207 minus 0.7 times age equation is a regression line through population data, and like any regression it has scatter. Individual true maxima deviate from it by roughly 10 to 15 beats in either direction, so a 30-year-old whose real maximum is 198 will find the estimate 12 beats too low, and the top of their Zone 5 will be unreachable. The older 220 minus age rule is worse, particularly for older adults, which is why this calculator uses the newer form.</p>
     <p>Even a perfect maximum estimate would not make the zones exact. Heart rate drifts with hydration, heat, altitude, caffeine, illness, sleep debt, and emotional stress, so the same pace can produce a different heart rate on a different day. Heart rate is a proxy for effort, not a measurement of it, and experienced athletes learn to cross-check it against how hard they actually feel.</p>
     <p>Medications change the picture entirely. Beta-blockers and some other cardiac drugs cap heart rate, which makes both the maximum estimate and the zone bands meaningless without adjustment. If you are on any heart medication, have a known cardiac condition, or feel unwell during exercise, talk to a clinician before using heart-rate targets to drive training.</p>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>How is my maximum heart rate estimated?</h3>
     <p>This tool uses 207 minus 0.7 times your age, which tracks the true maximum more closely across ages than the older 220 minus age rule. It is still an estimate — your real maximum can be off by 10 to 15 beats, which is why the top of Zone 5 sometimes feels out of reach and other times feels too easy.</p>
     <h3>What are the five heart-rate zones?</h3>
@@ -126,7 +126,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-18">2026-11-18</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-this-heart-rate-calculator-works">How this heart-rate calculator works</a></li><li><a href="#what-to-use-it-for">What to use it for</a></li><li><a href="#what-each-of-the-five-zones-is-for">What each of the five zones is for</a></li><li><a href="#why-adding-your-resting-heart-rate-changes-the-numbers">Why adding your resting heart rate changes the numbers</a></li><li><a href="#where-a-formula-based-maximum-breaks-down">Where a formula-based maximum breaks down</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <footer id="site-footer" class="site-footer"></footer>
 <div id="cookiebar" class="cookiebar"><p>We currently set no tracking or advertising cookies. A single non-identifying preference is stored on your device to remember this notice. If advertising or analytics partners that set cookies are added later, we will ask for your consent first. See our <a href="/privacy#cookies">Cookie notice</a> and <a href="/privacy">Privacy Policy</a>.</p><button id="cookie-accept" class="btn">Got it</button></div>
 <script src="/js/site-core.js?v=1fe2d83d" defer></script>
@@ -182,6 +182,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
 <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=a155901b"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

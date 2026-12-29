@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://finance.mquickcalc.com/tools/npv-irr-calculator">
   <meta property="og:site_name" content="mQuickCalc Finance">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NPV & IRR Calculator — Net Present Value and Rate of Return","url":"https://finance.mquickcalc.com/tools/npv-irr-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate net present value, internal rate of return, profitability index and payback period from a series of periodic cash flows.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"What does NPV tell me?","acceptedAnswer":{"@type":"Answer","text":"Net present value is the value today of all future cash flows minus what you pay now, discounted at your required rate of return. Positive NPV means the project beats that required return and adds value; negative means it destroys value. For a project costing $100,000 returning $30,000, $40,000, $50,000 and $60,000 over four years, discounted at 10%, NPV is about +$38,877 — accept."}},
@@ -63,7 +63,7 @@
 <strong>Model output, not a forecast.</strong> NPV and IRR depend entirely on the cash flows and discount rate you enter — the rate you choose can flip a project from good to bad. Enter flows one per period, at equal spacing (usually years). Estimates only; not investment advice. Everything runs in your browser.
 </div>
     <h1 class="page-title">NPV &amp; IRR Calculator — Net Present Value and Rate of Return</h1>
-    <p class="lede">Enter what a project costs today and what it returns period by period. Get net present value, internal rate of return, profitability index and payback period — plus a table showing every flow discounted back to today.</p>
+    <p class="lede">Enter what a project costs today and what it returns period by period. Get net present value, internal rate of return, profitability index and payback period — plus a table showing every flow discounted back to today.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
       <div class="row">
@@ -110,16 +110,16 @@
     </div>
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How this calculator works</h2>
+<h2 id="how-this-calculator-works">How this calculator works</h2>
     <p><strong>Net present value</strong> discounts every future cash flow back to today and subtracts the initial outlay. The formula is NPV = Σ F<sub>t</sub> ÷ (1 + r)<sup>t</sup>, where F<sub>t</sub> is the cash flow in period t and r is your discount rate. The initial investment sits at t = 0, so it is added at full value with no discounting. Positive NPV means the project beats your required return; zero means it exactly matches it; negative means it destroys value relative to simply leaving the money in your next-best option.</p>
     <p><strong>Internal rate of return</strong> is the one number that makes NPV equal zero. There is no closed-form solution for a general cash flow series, so this calculator searches for it numerically: it scans discount rates from −99% upward for a sign change in NPV, then bisects repeatedly to narrow the rate to within a fraction of a basis point. Search matters rather than formula: IRR can be absent when flows never change sign, and there can be more than one IRR when they change sign repeatedly.</p>
     <p><strong>Profitability index</strong> divides the present value of future flows by the initial cost, ranking projects by value per dollar invested. <strong>Payback</strong> counts how many periods of nominal cash flow are needed to recover the outlay — it ignores the time value of money, which is exactly why it is shown alongside NPV rather than instead of it.</p>
 
-    <h2>Choosing inputs that mean something</h2>
+    <h2 id="choosing-inputs-that-mean-something">Choosing inputs that mean something</h2>
     <p>The discount rate is doing most of the work in any NPV calculation, and it should be an opportunity cost rather than a guess. A company uses its weighted average cost of capital for average-risk projects and a premium for riskier ones; an individual compares against what the same money would earn elsewhere at comparable risk. Test sensitivity by re-running at several rates — a project whose NPV swings from strongly positive to strongly negative between 8% and 15% deserves more scrutiny than the size of its headline return suggests.</p>
     <p>Cash flows should be incremental and after tax, counting only what changes because you took the project. Two mistakes dominate real-world models: including sunk costs already spent before the decision, and forgetting working capital or maintenance spending that arrives mid-project. Uneven spacing is another trap — if your flows are monthly rather than yearly, either convert the period count into years or treat each row as one month and use a monthly discount rate.</p>
 
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <h3>What does NPV tell me?</h3>    <p>Net present value is the value today of all future cash flows minus what you pay now, discounted at your required rate of return. Positive NPV means the project beats that required return and adds value; negative means it destroys value even if the nominal cash returned exceeds what you spent. For a project costing $100,000 and returning $30,000, $40,000, $50,000 and $60,000 over four years, discounted at 10%, NPV is about +$38,877 — accept it. Raise the discount rate to 25% and NPV turns slightly negative, showing that the same physical project is simply not worth doing against a higher opportunity cost.</p>
     <h3>What is the difference between NPV and IRR?</h3>    <p>NPV answers "does this beat my required return," giving a dollar figure. IRR answers "what return exactly," giving a percentage — the discount rate at which NPV equals zero. IRR is easier to compare against a hurdle rate and easier to communicate, but it assumes interim cash flows can be reinvested at the IRR itself, which is often unrealistic, and it can misbehave when flows change sign more than once. When NPV and IRR rankings disagree between two projects, the NPV ranking is the one that maximizes value.</p>
     <h3>What discount rate should I use?</h3>    <p>Use your opportunity cost: the return you would earn on the next best use of the same money at similar risk. For a company that is usually the weighted average cost of capital, adjusted upward for project-specific risk. For an individual it might be the return on a broad index fund or the interest rate on the debt used to fund the purchase. Higher risk means a higher discount rate, which lowers NPV — that is the mechanism, not a penalty. Compare sensitivity across rates rather than trusting one figure.</p>
@@ -128,7 +128,7 @@
     <h3>Are these the same as the Excel NPV and IRR functions?</h3>    <p>IRR matches Excel closely, since both search numerically for the root. Excel's NPV function is subtly different: it assumes the first value in the range belongs to period 1, so a very common error is to include the initial outflow inside the range and thereby discount it. Here the outflow is entered separately as the investment at time zero and is never discounted. This calculator additionally reports the simple payback period, which Excel's NPV function does not calculate.</p>
 
     <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/roi-cagr-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🚀</span><div class="tc-title">ROI &amp; CAGR Calculator</div></div><div class="tc-desc">Return on investment and annualized growth rate.</div></a>
         <a href="/tools/break-even-calculator" class="tool-card"><div class="icon-row"><span class="emoji">📊</span><div class="tc-title">Break-Even Calculator</div></div><div class="tc-desc">How many units you need to sell to break even.</div></a>
@@ -171,9 +171,9 @@
   </dl>
 </section>
 <!-- C1:VERIFY:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-this-calculator-works">How this calculator works</a></li><li><a href="#choosing-inputs-that-mean-something">Choosing inputs that mean something</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/roi-cagr-calculator">ROI &amp; CAGR Calculator — Return on Investment</a></li>
       <li><a href="/tools/break-even-calculator">Break-even Calculator — Units to Cover Costs</a></li>
@@ -196,6 +196,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

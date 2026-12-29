@@ -7,7 +7,7 @@
   <meta name="description" content="Calculate the exact number of days, weeks, months, and years between two dates. Also find weekdays between dates.">
   <link rel="canonical" href="https://mquickcalc.com/tools/date-difference-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Date Difference Calculator","url":"https://mquickcalc.com/tools/date-difference-calculator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate the exact number of days, weeks, months, and years between two dates. Also find weekdays between dates.","author":{"@type":"Person","@id":"https://mquickcalc.com/#person","name":"Jim","url":"https://mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://mquickcalc.com/#organization","name":"mQuickCalc","url":"https://mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Date Difference Calculator — Free Tool | mQuickCalc">
 <meta property="og:description" content="Calculate the exact number of days, weeks, months, and years between two dates. Also find weekdays between dates.">
@@ -47,7 +47,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>📅</div>
 <h1 class="page-title">Date Difference Calculator</h1>
-    <p class="lede">From today to your birthday, from hire date to retirement — instantly see the gap between any two dates in every unit.</p>
+    <p class="lede">From today to your birthday, from hire date to retirement — instantly see the gap between any two dates in every unit.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
     <div class="calc-card">
 
       <label for="date1">Start date</label>
@@ -74,27 +74,27 @@
     </div>
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How date counting works</h2>
+<h2 id="how-date-counting-works">How date counting works</h2>
     <p>The tool subtracts two Unix timestamps (in milliseconds) and divides by 86,400,000 to get days. Years and months are computed by comparing calendar positions rather than raw days — this is why "1 year" is always 12 calendar months even in a leap year. The "include end date" toggle handles the common off-by-one question.</p>
     
         <div class="prose">
-      <h2>What each result figure actually counts</h2>
+      <h2 id="what-each-result-figure-actually-counts">What each result figure actually counts</h2>
       <p>The headline number is the day count. It takes the two dates, subtracts them, divides by 86,400,000 milliseconds, and rounds to the nearest whole day. If the include end date box is ticked, one extra day is added, because a range from 1 March to 3 March covers three calendar days, not two.</p>
       <p>Total weeks is simply the day count divided by seven, shown to one decimal place. It is a convenience figure rather than a separate calculation, so a 10-day gap reads as 1.4 weeks.</p>
       <p>Weekdays only counts the Monday-to-Friday days inside the range. It walks the calendar one day at a time from the start date and tallies every day whose weekday index is neither 0 (Sunday) nor 6 (Saturday). Saturdays + Sundays is then the day count minus the weekday count, floored at zero, so the two figures always add back up to the headline.</p>
       <p>Months and years are the two figures that behave differently from the rest, and they are the ones most likely to surprise you.</p>
 
-      <h2>Why the month and year figures ignore the day count</h2>
+      <h2 id="why-the-month-and-year-figures-ignore-the-day-count">Why the month and year figures ignore the day count</h2>
       <p>The month and year figures are not derived from the day count at all. They compare calendar positions: the year figure is the end year minus the start year, and the month figure is the end month minus the start month. If the end day of the month is earlier than the start day, the month figure drops by one, because the final month has not completed. If that pushes the month figure below zero, the year figure drops by one and twelve months are added back.</p>
       <p>This is why a full calendar year reads as 365 days but only 11 months. From 1 January 2026 to 31 December 2026 the day count is 365, but the month comparison gives 11 minus 0, and because the 31st is not earlier than the 1st no correction applies. The gap is genuinely eleven months and thirty days, not twelve months, and the calculator will not round it up for you.</p>
       <p>The same rule explains why 31 January to 1 March reads as 1 month rather than 2. The raw month difference is 2, but the end day (1) is earlier than the start day (31), so it drops to 1. Treat the month and year figures as completed calendar months and years, and use the day count whenever you need an exact span.</p>
 
-      <h2>Weekdays are not business days</h2>
+      <h2 id="weekdays-are-not-business-days">Weekdays are not business days</h2>
       <p>The weekday count knows nothing about holidays. It counts every Monday to Friday in the range, including public holidays, company shutdowns, and any other day you would not actually be working. For a rough sense of elapsed working time that is usually close enough, but it will overstate the figure whenever your range crosses a holiday-heavy period.</p>
       <p>If you need true business days, subtract the holidays that fall on weekdays inside your range from the weekday figure shown here. For a single country that is usually a handful of days a year; for a range spanning several countries it is not worth attempting by hand.</p>
       <p>One more thing worth knowing: the include end date toggle changes the weekday count as well as the day count. With the box ticked the final day is walked and counted if it is a weekday; unticked, the walk stops one day earlier. The two figures stay consistent with each other either way, so the day count and the weekday count never disagree about how many days they are describing.</p>
     </div>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>Does the calculator count the end date?</h3>
     <p>By default yes. The include end date box is ticked on load, which adds one day to the span and includes the final day in the weekday walk. Unticking it gives the exclusive count, the same convention as subtracting two dates in a spreadsheet. For 1 March to 3 March, ticked gives 3 days and unticked gives 2.</p>
@@ -109,7 +109,7 @@
     <h3>Does daylight saving time change the result?</h3>
     <p>No. Both dates are read as local midnight, and the day count rounds to the nearest whole day, so a 23-hour or 25-hour day caused by a clock change is absorbed by the rounding. The month, year, and weekday figures all work on local calendar components, which is exactly what you want when you are asking about calendar dates rather than elapsed hours.</p>
     </div>
-<div class="related-section"><h2>Related calculators</h2><div class="tool-grid"><a href="/tools/age-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🎂</span><div class="tc-title">Age Calculator</div></div><div class="tc-desc">Your exact age from birth date.</div></a><a href="/tools/time-converter" class="tool-card"><div class="icon-row"><span class="emoji">⏰</span><div class="tc-title">Time Converter</div></div><div class="tc-desc">Time zone and duration converter.</div></a><a href="https://health.mquickcalc.com/tools/sleep-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🔔</span><div class="tc-title">Sleep Calculator</div></div><div class="tc-desc">Best sleep/wake times.</div></a></div></div>
+<div class="related-section"><h2 id="related-calculators">Related calculators</h2><div class="tool-grid"><a href="/tools/age-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🎂</span><div class="tc-title">Age Calculator</div></div><div class="tc-desc">Your exact age from birth date.</div></a><a href="/tools/time-converter" class="tool-card"><div class="icon-row"><span class="emoji">⏰</span><div class="tc-title">Time Converter</div></div><div class="tc-desc">Time zone and duration converter.</div></a><a href="https://health.mquickcalc.com/tools/sleep-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🔔</span><div class="tc-title">Sleep Calculator</div></div><div class="tc-desc">Best sleep/wake times.</div></a></div></div>
     <p class="upd">Last updated <time datetime="2026-09-13">Sep 13, 2026</time></p>
     <p class="note" style="margin-top:22px;"></p>
     <p class="note"><a href="/">&larr; Back to all tools</a></p>
@@ -123,7 +123,7 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-date-counting-works">How date counting works</a></li><li><a href="#what-each-result-figure-actually-counts">What each result figure actually counts</a></li><li><a href="#why-the-month-and-year-figures-ignore-the-day-count">Why the month and year figures ignore the day count</a></li><li><a href="#weekdays-are-not-business-days">Weekdays are not business days</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -148,6 +148,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=9fbf8201"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

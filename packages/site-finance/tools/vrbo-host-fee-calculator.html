@@ -7,7 +7,7 @@
   <meta name="description" content="Estimate Vrbo pay-per-booking commission and payment processing fees to see your net host payout.">
   <link rel="canonical" href="https://finance.mquickcalc.com/tools/vrbo-host-fee-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/site.css?v=459d4108">
+  <link rel="stylesheet" href="/css/site.css?v=a7152402">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Vrbo Host Fee Calculator","url":"https://finance.mquickcalc.com/tools/vrbo-host-fee-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate Vrbo pay-per-booking commission and payment processing fees to see your net host payout.","author":{"@type":"Person","@id":"https://finance.mquickcalc.com/#person","name":"Jim","url":"https://finance.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://finance.mquickcalc.com/#organization","name":"mQuickCalc Finance","url":"https://finance.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://finance.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <meta property="og:title" content="Vrbo Host Fee Calculator — Free Tool | mQuickCalc Finance">
 <meta property="og:description" content="Estimate Vrbo pay-per-booking commission and payment processing fees to see your net host payout.">
@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class='page-hero-emoji'>🏖️</div>
 <h1 class="page-title">Vrbo Host Fee Calculator</h1>
-    <p class="lede">Vrbo uses a pay-per-booking fee structure: you pay a percentage of the booking, plus a payment processing fee. See your net in seconds.</p>
+    <p class="lede">Vrbo uses a pay-per-booking fee structure: you pay a percentage of the booking, plus a payment processing fee. See your net in seconds.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 
     <div class="calc-card">
 
@@ -85,27 +85,27 @@
 
 
     <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>How Vrbo fees work</h2>
+<h2 id="how-vrbo-fees-work">How Vrbo fees work</h2>
     <p>Vrbo hosts on the pay-per-booking plan pay a commission (typically 5-14% depending on market + whether you use Vrbo's payment platform) plus payment processing if you use Vrbo Payments. Rates vary by country and time of year.</p>
     
     
     <div class="prose">
-      <h2>The two fees that come out of a Vrbo booking</h2>
+      <h2 id="the-two-fees-that-come-out-of-a-vrbo-booking">The two fees that come out of a Vrbo booking</h2>
       <p>Two separate deductions apply, and they are calculated differently. The commission is a straight percentage of the gross booking value. The payment processing fee is a percentage of the same gross, plus a flat per-booking charge that is added once regardless of how many nights are in the booking.</p>
       <p>On the default inputs of 180 per night for 7 nights, the gross is 1,260. At 8 percent the commission is 100.80. The processing fee at 3 percent is 37.80, and the 0.50 per-booking charge brings it to 38.30. Your net is 1,120.90 and the effective rate is 11.04 percent.</p>
       <p>Note that the flat charge is folded into the processing fee rather than shown separately. If you set the per-booking fee to zero, the same booking gives a processing fee of 37.80, a net of 1,121.40, and an effective rate of exactly 11.00 percent, which is the 8 percent commission plus the 3 percent processing rate.</p>
 
-      <h2>Why the fixed per-booking fee matters more on short stays</h2>
+      <h2 id="why-the-fixed-per-booking-fee-matters-more-on-short-stays">Why the fixed per-booking fee matters more on short stays</h2>
       <p>The percentage components scale with the booking value. The flat charge does not. That means the effective rate rises as the booking gets smaller, and falls as it gets larger.</p>
       <p>On the default 180 per night, one night gives a gross of 180, a commission of 14.40, and a processing fee of 5.90 including the 0.50 flat charge. The effective rate is 11.28 percent. Seven nights gives 11.04 percent, and thirty nights gives 11.01 percent. The spread is small at a 0.50 fixed fee, but the same arithmetic applies at any fixed amount, and it becomes the dominant term on cheap one-night bookings.</p>
       <p>This is why the per-booking field is worth setting accurately rather than leaving at a guess. If your agreement has no flat charge, set it to zero and the effective rate collapses to the sum of your two percentages. If it has a larger one, short stays will look noticeably worse than the headline rates suggest.</p>
 
-      <h2>What the effective rate is measuring</h2>
+      <h2 id="what-the-effective-rate-is-measuring">What the effective rate is measuring</h2>
       <p>The effective rate is the commission plus the processing fee, divided by the gross, as a percentage. Unlike the Airbnb calculator on this site, where commission is a flat percentage of the same base and the effective rate is therefore constant, the flat charge here makes the effective rate depend on the booking size.</p>
       <p>That is the whole point of showing it. The headline percentages, 8 percent and 3 percent, sum to 11 percent and suggest that is what you lose. The effective rate tells you what you actually lose on this particular booking, which is 11.04 percent at the defaults and higher on short stays.</p>
       <p>The gross line is there so you can verify the base. It should be your nightly rate multiplied by your nights. If it reads zero, one of those inputs is empty or not a number.</p>
     </div>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <div class="faq-list">
     <h3>What are the two fees on a Vrbo booking?</h3>
     <p>A commission, calculated as a percentage of the gross booking value, and a payment processing fee, calculated as a percentage of the same gross plus a flat per-booking charge. On the defaults of 180 for 7 nights that is 100.80 of commission and 38.30 of processing, leaving 1,120.90 of a 1,260 gross.</p>
@@ -121,7 +121,7 @@
     <p>No. There is no tax field. If you owe occupancy tax, VAT, or a local levy, it comes out of the net figure shown here, so treat the result as pre-tax.</p>
     </div>
 <div class="related-section">
-      <h2>Related calculators</h2>
+      <h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid"><a href="/tools/airbnb-host-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🏡</span><div class="tc-title">Airbnb Host Fee</div></div><div class="tc-desc">Airbnb host-only vs split-fee.</div></a><a href="/tools/booking-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">🛏️</span><div class="tc-title">Booking.com Fee</div></div><div class="tc-desc">Booking.com commission calculator.</div></a><a href="/tools/paypal-fee-calculator" class="tool-card"><div class="icon-row"><span class="emoji">💳</span><div class="tc-title">PayPal Fee</div></div><div class="tc-desc">Payment processing alternatives.</div></a></div>
     </div>
     <p class="upd">Last updated <time datetime="2026-09-13">September 13, 2026</time></p>
@@ -160,7 +160,7 @@
   </dl>
 </section>
 <!-- C1:VERIFY:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#how-vrbo-fees-work">How Vrbo fees work</a></li><li><a href="#the-two-fees-that-come-out-of-a-vrbo-booking">The two fees that come out of a Vrbo booking</a></li><li><a href="#why-the-fixed-per-booking-fee-matters-more-on-short-stays">Why the fixed per-booking fee matters more on short stays</a></li><li><a href="#what-the-effective-rate-is-measuring">What the effective rate is measuring</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
   <h2>See also</h2>
   <ul>
@@ -185,6 +185,6 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=51a9b3c1"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body>
 </html>

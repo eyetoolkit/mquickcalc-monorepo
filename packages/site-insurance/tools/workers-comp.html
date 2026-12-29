@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.4c7381e3.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="stylesheet" href="/css/site.css?v=459d4108">
+<link rel="stylesheet" href="/css/site.css?v=a7152402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Workers' Compensation Premium Calculator","url":"https://cover.mquickcalc.com/tools/workers-comp","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate workers' compensation insurance premiums per employee and total annual cost based on your industry code and payroll.","author":{"@type":"Person","@id":"https://cover.mquickcalc.com/#person","name":"Jim","url":"https://cover.mquickcalc.com/about","sameAs":["https://github.com/eyetoolkit"]},"publisher":{"@type":"Organization","@id":"https://cover.mquickcalc.com/#organization","name":"mQuickCalc Cover","url":"https://cover.mquickcalc.com/","logo":{"@type":"ImageObject","url":"https://cover.mquickcalc.com/favicon.svg"},"sameAs":["https://github.com/eyetoolkit"]},"datePublished":"2026-11-10","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cover.mquickcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Workers' Compensation Premium Calculator", "item": "https://cover.mquickcalc.com/tools/workers-comp"}]}</script>
 
@@ -36,7 +36,7 @@
 <main id="main-content" class="page"><div class="wrap">
 <div class="page-hero-emoji">👷</div>
 <h1 class="page-title">Workers' Compensation Premium Calculator</h1>
-<p class="lede">Estimate workers' compensation insurance premiums per employee and total annual cost based on your industry code and payroll.</p>
+<p class="lede">Estimate workers' compensation insurance premiums per employee and total annual cost based on your industry code and payroll.</p><div class="mqc-privacy" role="note" aria-label="Privacy promise"><span class="mqc-privacy__item"><span class="dot"></span>Runs 100% in your browser</span><span class="mqc-privacy__item"><span class="dot"></span>No sign-up, no API key</span><span class="mqc-privacy__item"><span class="dot"></span>Your input is never uploaded</span></div><div class="mqc-duo"><div class="mqc-duo__main">
 <div class="calc-card">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
 <div><label for="industry">Industry (class code)</label><select id="industry" class="input">
@@ -66,20 +66,20 @@
 </details>
 
   <div class="prose">
-    <h2>Why workers' compensation is not optional</h2>
+    <h2 id="why-workers-compensation-is-not-optional">Why workers' compensation is not optional</h2>
     <p>Workers' compensation is a statutory no-fault system: an employee who is injured on the job receives medical care and a portion of lost wages regardless of who was at fault, and in exchange the employee gives up the right to sue the employer for negligence. It is compulsory in nearly every state the moment you have a single employee, and the penalties for not carrying it are severe — fines, a stop-work order, personal liability for the employer's part of the claim, and in some states criminal exposure.</p>
     <p>Because it is statutory, the benefits are defined by state law, not by the policy. That means the same injury produces different payouts in different states, and the rates reflect it. The premium is calculated on payroll, not on headcount or revenue, and the rate per hundred dollars of payroll is set by the classification of the work — which is why a software company and a roofing company with identical payroll pay premiums that differ by a factor of thirty or more.</p>
 
-    <h2>How this estimate is built</h2>
+    <h2 id="how-this-estimate-is-built">How this estimate is built</h2>
     <p>The estimator multiplies your total payroll — annual payroll per employee times the number of employees — and divides by 100, then applies a rate per hundred dollars of payroll for your industry classification. The rates used are $0.35 for software, $1.85 for retail, $2.15 for restaurants, $3.20 for healthcare, $5.40 for landscaping, $9.50 for electrical work, $11.80 for freight, and $13.20 for construction. The construction rate is high because falls, struck-by accidents and machinery injuries are frequent and severe.</p>
     <p>It then divides by headcount to show the cost per employee and by twelve for a monthly figure. The per-employee figure is the more useful number for a small business, because it tells you the true cost of adding a hire — and it is worth comparing against the industry rate, since a classification that is wrong in either direction costs you money every year.</p>
 
-    <h2>What this estimate leaves out</h2>
+    <h2 id="what-this-estimate-leaves-out">What this estimate leaves out</h2>
     <p>It does not model the experience modification rate, which is the single most powerful adjustment in workers' compensation pricing. An experience mod of 1.00 is average; a business with a good claims history earns a mod below 1.00 and pays less, while one with a bad history pays more, sometimes by 50% or more. A single serious claim can raise your mod for three years and cost far more than the claim itself.</p>
     <p>It does not model the classification code, which is assigned by the insurer based on the actual work performed, and which can be wrong — a clerical employee who occasionally visits a job site, a driver who also loads trucks, or a supervisor who does hands-on work can all be misclassified, and the error is usually in the employer's favour until an audit finds it. It does not model owner exclusion, which determines whether the owner is covered, or the minimum premium, which matters for very small payrolls.</p>
 </div>
 
-    <h2>Frequently asked questions</h2><div class="faq-list">
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-list">
     <h3>Is workers' compensation required for one employee?</h3>
     <p>In almost every state, yes, from the first employee. A few states exempt employers with very few employees, and some states allow certain officers or owners to opt out, but the general rule is that the obligation starts with the first hire. The penalties for not carrying it are severe and personal — the owner can be personally liable for the claim.</p>
     <h3>How is workers' compensation premium calculated?</h3>
@@ -95,7 +95,7 @@
 </div>
 <div class="related-section">
       <div class="ad-slot ad-incontent" data-ad="incontent"></div>
-<h2>Related calculators</h2>
+<h2 id="related-calculators">Related calculators</h2>
       <div class="tool-grid">
         <a href="/tools/business-liability" class="tool-card"><div class="icon-row"><span class="emoji">🏢</span><div class="tc-title">Business Liability Insurance Premium Estimator</div></div><div class="tc-desc">General liability costs by business type.</div></a>
         <a href="/tools/cyber-insurance" class="tool-card"><div class="icon-row"><span class="emoji">💻</span><div class="tc-title">Cyber Insurance Cost Estimator (B2B)</div></div><div class="tc-desc">Ransomware and breach coverage costs.</div></a>
@@ -113,9 +113,9 @@
 <!-- P1AUTHOR:START -->
 <p class="p1-author" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-dim)">Written by <a href="/about" rel="author">Jim</a> · Published <time datetime="2026-11-10">2026-11-10</time> · Last updated <time datetime="2026-12-29">2026-12-29</time></p>
 <!-- P1AUTHOR:END -->
-</main>
+<nav class="mqc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#why-workers-compensation-is-not-optional">Why workers' compensation is not optional</a></li><li><a href="#how-this-estimate-is-built">How this estimate is built</a></li><li><a href="#what-this-estimate-leaves-out">What this estimate leaves out</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#related-calculators">Related calculators</a></li><li><a href="#see-also">See also</a></li></ul></nav></div><!-- /mqc-duo --></main>
 <section class="see-also">
-  <h2>See also</h2>
+  <h2 id="see-also">See also</h2>
   <ul>
       <li><a href="/tools/business-liability">Business Liability Insurance Premium Estimator</a></li>
       <li><a href="/tools/cyber-insurance">Cyber Insurance Cost Estimator (B2B)</a></li>
@@ -132,5 +132,5 @@
 </script>
 <div class="ad-slot ad-sticky-mobile" data-ad="mobile"></div>
   <script src="/js/site-uifix.js?v=b7adb11b" defer></script>
-<!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
-<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script></body></html>
+<dialog id="search-modal" class="search-modal" aria-label="Search tools" data-src="/js/mqc-search-data.js?v=05769246"><div class="search-card"><div class="search-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search calculators..." autocomplete="off" aria-label="Search tools" spellcheck="false"/><kbd class="search-kbd">esc</kbd></div><ul class="search-results" id="search-results" role="listbox"></ul><div class="search-empty" id="search-empty" hidden>No calculators match your search.</div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div></dialog><script src="/js/mqc-search-modal.js?v=8188effc" defer></script><!-- P1SHARE:START --><script src="/js/p1-share.js?v=12c4b411" defer></script><!-- P1SHARE:END -->
+</body></html>
